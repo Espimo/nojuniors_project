@@ -16,3 +16,10 @@ npm-debug.log*
 # Temporary files
 *.tmp
 *.temp
+
+# Documentación y notas privadas
+project_360_overview.txt
+*.md.local
+notes/
+.private/
+docs/arquitectura.txt
