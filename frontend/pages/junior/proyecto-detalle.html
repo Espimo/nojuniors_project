@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalle del Proyecto - NoJuniors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <style>
+    .project-detail-layout {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: var(--space-8);
+    }
+    
+    @media (max-width: 1024px) {
+      .project-detail-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .project-header {
+      background: white;
+      border-radius: var(--radius-2xl);
+      border: 1px solid var(--gray-200);
+      padding: var(--space-8);
+      margin-bottom: var(--space-6);
+    }
+    
+    .project-header-top {
+      display: flex;
+      gap: var(--space-6);
+      margin-bottom: var(--space-6);
+    }
+    
+    .company-logo-large {
+      width: 80px;
+      height: 80px;
+      background: var(--primary-100);
+      border-radius: var(--radius-xl);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      color: var(--primary-700);
+      flex-shrink: 0;
+    }
+    
+    .project-header-info {
+      flex: 1;
+    }
+    
+    .project-title-large {
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      margin-bottom: var(--space-2);
+    }
+    
+    .project-company-link {
+      color: var(--primary-600);
+      font-weight: 500;
+      text-decoration: none;
+    }
+    
+    .project-company-link:hover {
+      text-decoration: underline;
+    }
+    
+    .project-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-4);
+      padding-top: var(--space-6);
+      border-top: 1px solid var(--gray-200);
+    }
+    
+    @media (max-width: 768px) {
+      .project-meta-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    .meta-item {
+      text-align: center;
+      padding: var(--space-4);
+      background: var(--gray-50);
+      border-radius: var(--radius-lg);
+    }
+    
+    .meta-item-icon {
+      font-size: 24px;
+      margin-bottom: var(--space-2);
+    }
+    
+    .meta-item-value {
+      font-weight: 600;
+      margin-bottom: var(--space-1);
+    }
+    
+    .meta-item-label {
+      font-size: var(--text-xs);
+      color: var(--gray-600);
+    }
+    
+    .project-section {
+      background: white;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--gray-200);
+      padding: var(--space-6);
+      margin-bottom: var(--space-6);
+    }
+    
+    .project-section-title {
+      font-size: var(--text-lg);
+      font-weight: 600;
+      margin-bottom: var(--space-4);
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+    
+    .milestone-list {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .milestone-item {
+      display: flex;
+      gap: var(--space-4);
+      padding: var(--space-4) 0;
+      border-bottom: 1px solid var(--gray-100);
+    }
+    
+    .milestone-item:last-child {
+      border-bottom: none;
+    }
+    
+    .milestone-number {
+      width: 32px;
+      height: 32px;
+      background: var(--primary-100);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      color: var(--primary-700);
+      flex-shrink: 0;
+    }
+    
+    .milestone-content h4 {
+      font-weight: 600;
+      margin-bottom: var(--space-1);
+    }
+    
+    .milestone-content p {
+      font-size: var(--text-sm);
+      color: var(--gray-600);
+    }
+    
+    .sidebar-sticky {
+      position: sticky;
+      top: calc(var(--navbar-height) + var(--space-6));
+    }
+    
+    .apply-card {
+      background: white;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--gray-200);
+      padding: var(--space-6);
+      margin-bottom: var(--space-6);
+    }
+    
+    .match-card {
+      background: linear-gradient(135deg, var(--success-50), var(--primary-50));
+      border-radius: var(--radius-xl);
+      padding: var(--space-6);
+      text-align: center;
+      margin-bottom: var(--space-6);
+    }
+    
+    .match-score-large {
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--success-600);
+      margin-bottom: var(--space-2);
+    }
+    
+    .match-label {
+      font-weight: 600;
+      color: var(--gray-700);
+      margin-bottom: var(--space-4);
+    }
+    
+    .match-skills {
+      text-align: left;
+    }
+    
+    .match-skills p {
+      font-size: var(--text-sm);
+      color: var(--gray-600);
+      margin-bottom: var(--space-2);
+    }
+    
+    .skill-match {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: var(--text-sm);
+      margin-bottom: var(--space-1);
+    }
+    
+    .skill-match.matched {
+      color: var(--success-600);
+    }
+    
+    .skill-match.missing {
+      color: var(--gray-400);
+    }
+    
+    .company-card {
+      background: white;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--gray-200);
+      padding: var(--space-6);
+    }
+    
+    .company-info {
+      display: flex;
+      gap: var(--space-4);
+      margin-bottom: var(--space-4);
+    }
+    
+    .company-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-3);
+      margin-top: var(--space-4);
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--gray-100);
+    }
+    
+    .company-stat {
+      text-align: center;
+    }
+    
+    .company-stat-value {
+      font-size: var(--text-lg);
+      font-weight: 700;
+      color: var(--primary-600);
+    }
+    
+    .company-stat-label {
+      font-size: var(--text-xs);
+      color: var(--gray-600);
+    }
+    
+    /* Apply Modal */
+    .apply-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-4);
+    }
+    
+    .apply-modal.active {
+      display: flex;
+    }
+    
+    .apply-modal-content {
+      background: white;
+      border-radius: var(--radius-2xl);
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    
+    .apply-modal-header {
+      padding: var(--space-6);
+      border-bottom: 1px solid var(--gray-200);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .apply-modal-body {
+      padding: var(--space-6);
+    }
+    
+    .apply-modal-footer {
+      padding: var(--space-6);
+      border-top: 1px solid var(--gray-200);
+      display: flex;
+      justify-content: flex-end;
+      gap: var(--space-3);
+    }
+    
+    .already-applied {
+      background: var(--primary-50);
+      border: 1px solid var(--primary-200);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      text-align: center;
+    }
+    
+    .already-applied h4 {
+      color: var(--primary-700);
+      margin-bottom: var(--space-2);
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <button class="btn-icon btn-ghost" onclick="toggleSidebar()">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+        <a href="dashboard.html" class="navbar-brand">NoJuniors</a>
+      </div>
+      
+      <div class="flex items-center gap-4">
+        <div class="dropdown">
+          <button class="flex items-center gap-2" onclick="toggleDropdown(event)">
+            <div class="avatar">MG</div>
+            <span class="text-sm font-medium hidden md:inline">María García</span>
+          </button>
+          <div class="dropdown-menu">
+            <a href="perfil.html" class="dropdown-item">Mi perfil</a>
+            <a href="certificados.html" class="dropdown-item">Certificados</a>
+            <div class="dropdown-divider"></div>
+            <a href="#" class="dropdown-item" onclick="logout()">Cerrar sesión</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <li class="sidebar-section">Principal</li>
+      <li><a href="dashboard.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </a></li>
+      <li><a href="proyectos.html" class="sidebar-link active">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        Explorar proyectos
+      </a></li>
+      <li><a href="aplicaciones.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+        Mis aplicaciones
+      </a></li>
+      <li class="sidebar-section">Apprenticeship</li>
+      <li><a href="apprenticeship.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+        Mi apprenticeship
+      </a></li>
+      <li class="sidebar-section">Cuenta</li>
+      <li><a href="perfil.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Mi perfil
+      </a></li>
+      <li><a href="certificados.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+        Certificados
+      </a></li>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <a href="proyectos.html" class="btn btn-ghost btn-sm mb-6">← Volver a proyectos</a>
+    
+    <div class="project-detail-layout">
+      <!-- Main Content -->
+      <div class="project-main">
+        <!-- Header -->
+        <div class="project-header">
+          <div class="project-header-top">
+            <div class="company-logo-large" id="companyLogo">TS</div>
+            <div class="project-header-info">
+              <h1 class="project-title-large" id="projectTitle">Desarrollo Frontend Dashboard</h1>
+              <p class="mb-2">
+                <a href="#" class="project-company-link" id="companyName">Tech Startup SL</a>
+                <span class="badge badge-success ml-2">✓ Verificada</span>
+              </p>
+              <div class="flex flex-wrap gap-2 mt-3" id="projectTags">
+                <span class="badge badge-primary">Frontend</span>
+                <span class="tag">React</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">Tailwind</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="project-meta-grid">
+            <div class="meta-item">
+              <div class="meta-item-icon">📅</div>
+              <div class="meta-item-value" id="metaDuration">4 meses</div>
+              <div class="meta-item-label">Duración</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-item-icon">⏰</div>
+              <div class="meta-item-value" id="metaHours">15h/sem</div>
+              <div class="meta-item-label">Dedicación</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-item-icon">💻</div>
+              <div class="meta-item-value">Remoto</div>
+              <div class="meta-item-label">Modalidad</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-item-icon">🎓</div>
+              <div class="meta-item-value" id="metaApplicants">8</div>
+              <div class="meta-item-label">Aplicantes</div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Description -->
+        <div class="project-section">
+          <h2 class="project-section-title">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            Descripción del proyecto
+          </h2>
+          <div class="text-gray-700" id="projectDescription">
+            <p class="mb-4">Buscamos un/a estudiante para desarrollar el frontend de nuestra aplicación de gestión interna. El proyecto consiste en crear una interfaz moderna y responsive utilizando React y TypeScript.</p>
+            <p class="mb-4">Trabajarás directamente con nuestro equipo de producto y diseño, participando en las daily meetings y sprints de desarrollo. Tendrás acceso a mentoring semanal con nuestro Tech Lead.</p>
+            <p>Es una excelente oportunidad para ganar experiencia real en un entorno startup dinámico, trabajando con tecnologías modernas y metodologías ágiles.</p>
+          </div>
+        </div>
+        
+        <!-- Requirements -->
+        <div class="project-section">
+          <h2 class="project-section-title">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+            Requisitos
+          </h2>
+          <ul class="list-disc pl-5 text-gray-700" id="projectRequirements">
+            <li class="mb-2">Conocimientos sólidos de React y JavaScript/TypeScript</li>
+            <li class="mb-2">Familiaridad con HTML, CSS y diseño responsive</li>
+            <li class="mb-2">Conocimientos básicos de Git y control de versiones</li>
+            <li class="mb-2">Disponibilidad de 15 horas semanales</li>
+            <li>Nivel de inglés intermedio para documentación técnica</li>
+          </ul>
+        </div>
+        
+        <!-- Milestones -->
+        <div class="project-section">
+          <h2 class="project-section-title">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 6v6l4 2"/></svg>
+            Milestones del proyecto
+          </h2>
+          <ul class="milestone-list" id="milestoneList">
+            <li class="milestone-item">
+              <div class="milestone-number">1</div>
+              <div class="milestone-content">
+                <h4>Onboarding y setup</h4>
+                <p>Configuración del entorno, acceso a repositorios y familiarización con el proyecto. Duración: 2 semanas.</p>
+              </div>
+            </li>
+            <li class="milestone-item">
+              <div class="milestone-number">2</div>
+              <div class="milestone-content">
+                <h4>Desarrollo de componentes base</h4>
+                <p>Crear la biblioteca de componentes UI siguiendo el design system. Duración: 4 semanas.</p>
+              </div>
+            </li>
+            <li class="milestone-item">
+              <div class="milestone-number">3</div>
+              <div class="milestone-content">
+                <h4>Integración con API</h4>
+                <p>Conectar los componentes con el backend y gestionar el estado. Duración: 4 semanas.</p>
+              </div>
+            </li>
+            <li class="milestone-item">
+              <div class="milestone-number">4</div>
+              <div class="milestone-content">
+                <h4>Testing y documentación</h4>
+                <p>Escribir tests, documentar componentes y preparar la entrega final. Duración: 2 semanas.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        
+        <!-- What you'll learn -->
+        <div class="project-section">
+          <h2 class="project-section-title">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            Lo que aprenderás
+          </h2>
+          <ul class="list-disc pl-5 text-gray-700">
+            <li class="mb-2">Desarrollo frontend profesional con React y TypeScript</li>
+            <li class="mb-2">Trabajo en equipo con metodologías ágiles (Scrum)</li>
+            <li class="mb-2">Design systems y arquitectura de componentes</li>
+            <li class="mb-2">Testing y buenas prácticas de desarrollo</li>
+            <li>Comunicación técnica y documentación</li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- Sidebar -->
+      <div class="sidebar-sticky">
+        <!-- Match Score -->
+        <div class="match-card">
+          <div class="match-score-large" id="matchScore">85%</div>
+          <div class="match-label">de compatibilidad con tu perfil</div>
+          <div class="match-skills">
+            <p>Skills que coinciden:</p>
+            <div class="skill-match matched">✓ React</div>
+            <div class="skill-match matched">✓ JavaScript</div>
+            <div class="skill-match matched">✓ CSS</div>
+            <div class="skill-match missing">○ TypeScript</div>
+          </div>
+        </div>
+        
+        <!-- Apply Card -->
+        <div class="apply-card">
+          <div id="applySection">
+            <button class="btn btn-primary btn-lg w-full mb-3" onclick="openApplyModal()">
+              Aplicar a este proyecto
+            </button>
+            <p class="text-xs text-gray-500 text-center">Tu aplicación será revisada por la empresa en las próximas 48-72h</p>
+          </div>
+          
+          <div id="appliedSection" class="already-applied hidden">
+            <h4>✓ Ya has aplicado</h4>
+            <p class="text-sm">Aplicaste el 15 de enero de 2024</p>
+            <a href="aplicaciones.html" class="btn btn-secondary btn-sm mt-3">Ver mis aplicaciones</a>
+          </div>
+        </div>
+        
+        <!-- Company Card -->
+        <div class="company-card">
+          <h3 class="font-semibold mb-4">Sobre la empresa</h3>
+          <div class="company-info">
+            <div class="company-logo-large" style="width: 48px; height: 48px; font-size: 16px;">TS</div>
+            <div>
+              <h4 class="font-semibold" id="companyNameSidebar">Tech Startup SL</h4>
+              <p class="text-sm text-gray-600" id="companyIndustry">Tecnología / SaaS</p>
+            </div>
+          </div>
+          <p class="text-sm text-gray-600" id="companyDescription">
+            Startup tecnológica enfocada en soluciones SaaS para PYMEs. Equipo de 15 personas trabajando en remoto desde España.
+          </p>
+          <div class="company-stats">
+            <div class="company-stat">
+              <div class="company-stat-value" id="companyEmployees">15</div>
+              <div class="company-stat-label">empleados</div>
+            </div>
+            <div class="company-stat">
+              <div class="company-stat-value" id="companyApprenticeships">3</div>
+              <div class="company-stat-label">apprenticeships</div>
+            </div>
+            <div class="company-stat">
+              <div class="company-stat-value" id="companyRating">4.8</div>
+              <div class="company-stat-label">valoración</div>
+            </div>
+            <div class="company-stat">
+              <div class="company-stat-value">Madrid</div>
+              <div class="company-stat-label">ubicación</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Apply Modal -->
+  <div class="apply-modal" id="applyModal">
+    <div class="apply-modal-content">
+      <div class="apply-modal-header">
+        <h2>Aplicar al proyecto</h2>
+        <button class="btn-icon btn-ghost" onclick="closeApplyModal()">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="apply-modal-body">
+        <div class="alert alert-info mb-6">
+          <strong>💡 Consejo:</strong> Las empresas valoran las motivaciones específicas. Explica por qué te interesa este proyecto en particular.
+        </div>
+        
+        <form id="applyForm">
+          <div class="form-group">
+            <label class="form-label required">Carta de motivación</label>
+            <p class="form-hint">Explica por qué te interesa este proyecto y qué puedes aportar (min. 100 caracteres)</p>
+            <textarea class="form-textarea" id="coverLetter" rows="6" placeholder="Me interesa este proyecto porque..." required minlength="100" maxlength="1000">Me interesa especialmente este proyecto porque combina mis conocimientos en React con la oportunidad de aprender TypeScript en un entorno real de trabajo. 
+
+He estado estudiando desarrollo frontend durante el último año y he realizado varios proyectos personales, pero busco la experiencia de trabajar en un equipo profesional y aprender las mejores prácticas de la industria.
+
+Creo que puedo aportar mi entusiasmo por aprender, mi capacidad de trabajo en equipo y mi conocimiento sólido de React y CSS.</textarea>
+            <p class="form-hint text-right"><span id="letterCount">0</span>/1000</p>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Enlace a portfolio/GitHub (opcional)</label>
+            <input type="url" class="form-input" id="portfolioLink" placeholder="https://github.com/tu-usuario">
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label required">Disponibilidad para empezar</label>
+            <select class="form-select" id="availability" required>
+              <option value="">Selecciona disponibilidad</option>
+              <option value="immediate" selected>Inmediatamente</option>
+              <option value="1week">En 1 semana</option>
+              <option value="2weeks">En 2 semanas</option>
+              <option value="1month">En 1 mes</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label class="checkbox-container">
+              <input type="checkbox" required checked>
+              <span class="checkmark"></span>
+              <span>Confirmo que la información de mi perfil está actualizada</span>
+            </label>
+          </div>
+        </form>
+      </div>
+      <div class="apply-modal-footer">
+        <button class="btn btn-secondary" onclick="closeApplyModal()">Cancelar</button>
+        <button class="btn btn-primary" onclick="submitApplication()">Enviar aplicación</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../js/mockdata.js"></script>
+  <script>
+    let currentProject = null;
+    
+    // Get project ID from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const projectId = urlParams.get('id') || 'proj_001';
+    
+    // Load project data
+    function loadProject() {
+      currentProject = getProjectById(projectId);
+      if (!currentProject) {
+        currentProject = MOCK_DATA.projects[0];
+      }
+      
+      const company = getCompanyById(currentProject.companyId);
+      const currentUser = getCurrentUser() || MOCK_DATA.users.juniors[0];
+      const userSkills = currentUser.skills || ['React', 'JavaScript', 'CSS'];
+      const matchScore = calculateMatchScore(userSkills, currentProject.skillsRequired);
+      
+      // Check if already applied
+      const userApplications = getApplicationsByJuniorId(currentUser.id);
+      const hasApplied = userApplications.some(a => a.projectId === currentProject.id);
+      
+      // Update UI
+      document.getElementById('projectTitle').textContent = currentProject.title;
+      document.getElementById('companyLogo').textContent = company?.avatar || 'NA';
+      document.getElementById('companyName').textContent = company?.companyName || 'Empresa';
+      document.getElementById('metaDuration').textContent = `${currentProject.durationMonths} meses`;
+      document.getElementById('metaHours').textContent = `${currentProject.hoursPerWeek}h/sem`;
+      document.getElementById('matchScore').textContent = `${matchScore}%`;
+      
+      // Update company sidebar
+      document.getElementById('companyNameSidebar').textContent = company?.companyName || 'Empresa';
+      document.getElementById('companyDescription').textContent = company?.description || '';
+      document.getElementById('companyEmployees').textContent = company?.employeeCount || '10';
+      
+      // Update tags
+      document.getElementById('projectTags').innerHTML = `
+        <span class="badge ${getAreaBadgeClass(currentProject.area)}">${getAreaLabel(currentProject.area)}</span>
+        ${currentProject.skillsRequired.slice(0, 4).map(skill => `<span class="tag">${skill}</span>`).join('')}
+      `;
+      
+      // Update milestones
+      const milestones = getMilestonesByProjectId(currentProject.id);
+      if (milestones.length > 0) {
+        document.getElementById('milestoneList').innerHTML = milestones.map((m, i) => `
+          <li class="milestone-item">
+            <div class="milestone-number">${i + 1}</div>
+            <div class="milestone-content">
+              <h4>${m.title}</h4>
+              <p>${m.description}</p>
+            </div>
+          </li>
+        `).join('');
+      }
+      
+      // Show/hide apply section
+      if (hasApplied) {
+        document.getElementById('applySection').classList.add('hidden');
+        document.getElementById('appliedSection').classList.remove('hidden');
+      }
+    }
+    
+    function openApplyModal() {
+      document.getElementById('applyModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    
+    function closeApplyModal() {
+      document.getElementById('applyModal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    
+    function submitApplication() {
+      const coverLetter = document.getElementById('coverLetter').value;
+      if (coverLetter.length < 100) {
+        alert('La carta de motivación debe tener al menos 100 caracteres');
+        return;
+      }
+      
+      // Simulate submission
+      closeApplyModal();
+      document.getElementById('applySection').classList.add('hidden');
+      document.getElementById('appliedSection').classList.remove('hidden');
+      
+      showToast('¡Aplicación enviada con éxito! Te notificaremos cuando la empresa responda.', 'success');
+    }
+    
+    // Letter count
+    document.getElementById('coverLetter')?.addEventListener('input', function() {
+      document.getElementById('letterCount').textContent = this.value.length;
+    });
+    
+    // Initialize
+    loadProject();
+    
+    // Set initial letter count
+    const letterField = document.getElementById('coverLetter');
+    if (letterField) {
+      document.getElementById('letterCount').textContent = letterField.value.length;
+    }
+    
+    // Close modal on outside click
+    document.getElementById('applyModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeApplyModal();
+      }
+    });
+  </script>
+</body>
+</html>

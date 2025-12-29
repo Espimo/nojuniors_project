@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro - NoJuniors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .auth-container {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-8) var(--space-4);
+      background: linear-gradient(135deg, var(--primary-50), var(--secondary-50));
+    }
+    
+    .auth-card {
+      background: white;
+      border-radius: var(--radius-2xl);
+      padding: var(--space-8);
+      width: 100%;
+      max-width: 500px;
+      box-shadow: var(--shadow-xl);
+    }
+    
+    .auth-header {
+      text-align: center;
+      margin-bottom: var(--space-8);
+    }
+    
+    .auth-logo {
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary-600), var(--secondary-600));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: var(--space-4);
+    }
+    
+    .auth-title {
+      font-size: var(--text-xl);
+      margin-bottom: var(--space-2);
+    }
+    
+    .auth-subtitle {
+      color: var(--gray-500);
+      font-size: var(--text-sm);
+    }
+    
+    .user-type-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-4);
+      margin-bottom: var(--space-6);
+    }
+    
+    .user-type-option {
+      padding: var(--space-4);
+      border: 2px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+      text-align: center;
+      transition: all var(--transition-fast);
+    }
+    
+    .user-type-option:hover {
+      border-color: var(--primary-300);
+    }
+    
+    .user-type-option.selected {
+      border-color: var(--primary-500);
+      background: var(--primary-50);
+    }
+    
+    .user-type-option input {
+      display: none;
+    }
+    
+    .user-type-icon {
+      font-size: 32px;
+      margin-bottom: var(--space-2);
+    }
+    
+    .user-type-label {
+      font-weight: 600;
+      color: var(--gray-800);
+    }
+    
+    .user-type-desc {
+      font-size: var(--text-xs);
+      color: var(--gray-500);
+      margin-top: var(--space-1);
+    }
+    
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-4);
+    }
+    
+    @media (max-width: 480px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .auth-footer {
+      text-align: center;
+      margin-top: var(--space-6);
+      padding-top: var(--space-6);
+      border-top: 1px solid var(--gray-200);
+    }
+    
+    .auth-footer p {
+      font-size: var(--text-sm);
+      color: var(--gray-600);
+    }
+    
+    .auth-footer a {
+      color: var(--primary-600);
+      font-weight: 500;
+    }
+    
+    .password-requirements {
+      font-size: var(--text-xs);
+      color: var(--gray-500);
+      margin-top: var(--space-1);
+    }
+    
+    .success-message {
+      text-align: center;
+      display: none;
+    }
+    
+    .success-message.show {
+      display: block;
+    }
+    
+    .success-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto var(--space-4);
+      background: var(--success-100);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .success-icon svg {
+      width: 40px;
+      height: 40px;
+      color: var(--success-600);
+    }
+  </style>
+</head>
+<body>
+  <!-- Simple Navbar -->
+  <nav class="navbar">
+    <div class="container flex items-center justify-between">
+      <a href="../../index.html" class="navbar-brand">NoJuniors</a>
+      <a href="login.html" class="btn btn-secondary btn-sm">Iniciar sesión</a>
+    </div>
+  </nav>
+
+  <!-- Auth Container -->
+  <div class="auth-container">
+    <div class="auth-card">
+      <!-- Form Content -->
+      <div id="formContent">
+        <div class="auth-header">
+          <div class="auth-logo">NoJuniors</div>
+          <h1 class="auth-title">Crea tu cuenta</h1>
+          <p class="auth-subtitle">Únete a la comunidad de apprenticeships en España</p>
+        </div>
+        
+        <!-- User Type Selector -->
+        <div class="user-type-selector">
+          <label class="user-type-option selected" id="juniorOption">
+            <input type="radio" name="userType" value="junior" checked>
+            <div class="user-type-icon">👨‍🎓</div>
+            <div class="user-type-label">Soy Junior</div>
+            <div class="user-type-desc">Busco experiencia profesional</div>
+          </label>
+          <label class="user-type-option" id="empresaOption">
+            <input type="radio" name="userType" value="empresa">
+            <div class="user-type-icon">🏢</div>
+            <div class="user-type-label">Soy Empresa</div>
+            <div class="user-type-desc">Busco talento junior</div>
+          </label>
+        </div>
+        
+        <form id="registerForm" onsubmit="handleRegister(event)">
+          <!-- Junior Fields -->
+          <div id="juniorFields">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="firstName">Nombre *</label>
+                <input type="text" id="firstName" class="form-input" placeholder="Tu nombre">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="lastName">Apellidos *</label>
+                <input type="text" id="lastName" class="form-input" placeholder="Tus apellidos">
+              </div>
+            </div>
+          </div>
+          
+          <!-- Empresa Fields -->
+          <div id="empresaFields" style="display: none;">
+            <div class="form-group">
+              <label class="form-label" for="companyName">Nombre de la empresa *</label>
+              <input type="text" id="companyName" class="form-input" placeholder="Nombre de tu empresa">
+            </div>
+          </div>
+          
+          <!-- Common Fields -->
+          <div class="form-group">
+            <label class="form-label" for="email">Email *</label>
+            <input type="email" id="email" class="form-input" placeholder="tu@email.com" required>
+            <p class="form-hint" id="emailHint">Usa tu email universitario si eres estudiante</p>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="password">Contraseña *</label>
+            <input type="password" id="password" class="form-input" placeholder="Mínimo 8 caracteres" required minlength="8">
+            <p class="password-requirements">Mínimo 8 caracteres, una mayúscula y un número</p>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="confirmPassword">Confirmar contraseña *</label>
+            <input type="password" id="confirmPassword" class="form-input" placeholder="Repite tu contraseña" required>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-checkbox">
+              <input type="checkbox" required>
+              <span class="text-sm">Acepto los <a href="../public/terminos.html" class="text-primary">términos y condiciones</a> y la <a href="../public/privacidad.html" class="text-primary">política de privacidad</a></span>
+            </label>
+          </div>
+          
+          <button type="submit" class="btn btn-primary w-full">Crear cuenta</button>
+        </form>
+        
+        <div class="auth-footer">
+          <p>¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a></p>
+        </div>
+      </div>
+      
+      <!-- Success Message -->
+      <div id="successMessage" class="success-message">
+        <div class="success-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M5 13l4 4L19 7"/>
+          </svg>
+        </div>
+        <h2 class="mb-2">¡Cuenta creada!</h2>
+        <p class="text-gray-600 mb-6">Te hemos enviado un email de verificación. Revisa tu bandeja de entrada y haz clic en el enlace para activar tu cuenta.</p>
+        <a href="login.html" class="btn btn-primary">Ir a iniciar sesión</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../js/mockdata.js"></script>
+  <script>
+    // Get user type from URL params
+    const urlParams = new URLSearchParams(window.location.search);
+    const typeParam = urlParams.get('type');
+    
+    if (typeParam === 'empresa') {
+      selectUserType('empresa');
+    }
+    
+    // Handle user type selection
+    document.querySelectorAll('.user-type-option').forEach(option => {
+      option.addEventListener('click', function() {
+        const value = this.querySelector('input').value;
+        selectUserType(value);
+      });
+    });
+    
+    function selectUserType(type) {
+      document.querySelectorAll('.user-type-option').forEach(opt => {
+        opt.classList.remove('selected');
+        opt.querySelector('input').checked = false;
+      });
+      
+      const selectedOption = document.getElementById(type + 'Option');
+      selectedOption.classList.add('selected');
+      selectedOption.querySelector('input').checked = true;
+      
+      // Show/hide relevant fields
+      document.getElementById('juniorFields').style.display = type === 'junior' ? 'block' : 'none';
+      document.getElementById('empresaFields').style.display = type === 'empresa' ? 'block' : 'none';
+      document.getElementById('emailHint').textContent = type === 'junior' 
+        ? 'Usa tu email universitario si eres estudiante' 
+        : 'Usa tu email corporativo';
+    }
+    
+    function handleRegister(event) {
+      event.preventDefault();
+      
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      
+      if (password !== confirmPassword) {
+        alert('Las contraseñas no coinciden');
+        return;
+      }
+      
+      // Simulate registration
+      document.getElementById('formContent').style.display = 'none';
+      document.getElementById('successMessage').classList.add('show');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Facturación - NoJuniors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <style>
+    .page-header {
+      margin-bottom: var(--space-8);
+    }
+    
+    .billing-grid {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: var(--space-8);
+      align-items: start;
+    }
+    
+    @media (max-width: 1024px) {
+      .billing-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .section-card {
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-xl);
+      padding: var(--space-6);
+      margin-bottom: var(--space-6);
+    }
+    
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-4);
+    }
+    
+    .section-title {
+      font-size: var(--text-lg);
+      font-weight: 600;
+    }
+    
+    .plan-card {
+      background: linear-gradient(135deg, var(--primary-50), var(--secondary-50));
+      border: 2px solid var(--primary-200);
+      border-radius: var(--radius-xl);
+      padding: var(--space-6);
+      margin-bottom: var(--space-6);
+    }
+    
+    .plan-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: var(--space-4);
+    }
+    
+    .plan-name {
+      font-size: var(--text-xl);
+      font-weight: 700;
+      color: var(--primary-700);
+    }
+    
+    .plan-price {
+      text-align: right;
+    }
+    
+    .plan-price-value {
+      font-size: var(--text-3xl);
+      font-weight: 700;
+      color: var(--gray-900);
+    }
+    
+    .plan-price-period {
+      font-size: var(--text-sm);
+      color: var(--gray-600);
+    }
+    
+    .plan-features {
+      margin-bottom: var(--space-4);
+    }
+    
+    .plan-feature {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin-bottom: var(--space-2);
+      font-size: var(--text-sm);
+    }
+    
+    .plan-feature svg {
+      color: var(--success-500);
+      flex-shrink: 0;
+    }
+    
+    .usage-bar {
+      margin-top: var(--space-4);
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--primary-200);
+    }
+    
+    .usage-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: var(--text-sm);
+      margin-bottom: var(--space-2);
+    }
+    
+    .usage-progress {
+      height: 8px;
+      background: var(--primary-200);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+    
+    .usage-progress-fill {
+      height: 100%;
+      background: var(--primary-500);
+      border-radius: var(--radius-full);
+    }
+    
+    .payment-method-card {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      padding: var(--space-4);
+      background: var(--gray-50);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--gray-200);
+    }
+    
+    .card-icon {
+      width: 48px;
+      height: 32px;
+      background: linear-gradient(135deg, #1a1f71, #00579f);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: var(--text-xs);
+    }
+    
+    .card-info {
+      flex: 1;
+    }
+    
+    .card-number {
+      font-weight: 500;
+      margin-bottom: var(--space-1);
+    }
+    
+    .card-expiry {
+      font-size: var(--text-sm);
+      color: var(--gray-600);
+    }
+    
+    .next-billing {
+      background: var(--warning-50);
+      border: 1px solid var(--warning-200);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      margin-top: var(--space-4);
+    }
+    
+    .next-billing-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-weight: 500;
+      color: var(--warning-800);
+      margin-bottom: var(--space-2);
+    }
+    
+    .next-billing-details {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .next-billing-date {
+      font-size: var(--text-sm);
+      color: var(--warning-700);
+    }
+    
+    .next-billing-amount {
+      font-size: var(--text-lg);
+      font-weight: 700;
+      color: var(--warning-800);
+    }
+    
+    .invoices-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    
+    .invoices-table th,
+    .invoices-table td {
+      padding: var(--space-3) var(--space-4);
+      text-align: left;
+      border-bottom: 1px solid var(--gray-100);
+    }
+    
+    .invoices-table th {
+      font-weight: 500;
+      font-size: var(--text-sm);
+      color: var(--gray-500);
+      background: var(--gray-50);
+    }
+    
+    .invoices-table tr:hover {
+      background: var(--gray-50);
+    }
+    
+    .invoice-status {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+      padding: var(--space-1) var(--space-2);
+      border-radius: var(--radius-full);
+      font-size: var(--text-xs);
+      font-weight: 500;
+    }
+    
+    .invoice-status.paid {
+      background: var(--success-100);
+      color: var(--success-700);
+    }
+    
+    .invoice-status.pending {
+      background: var(--warning-100);
+      color: var(--warning-700);
+    }
+    
+    .plans-comparison {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-4);
+      margin-top: var(--space-6);
+    }
+    
+    @media (max-width: 768px) {
+      .plans-comparison {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .comparison-card {
+      background: white;
+      border: 2px solid var(--gray-200);
+      border-radius: var(--radius-xl);
+      padding: var(--space-6);
+      text-align: center;
+      transition: all 0.2s;
+    }
+    
+    .comparison-card:hover {
+      border-color: var(--primary-300);
+    }
+    
+    .comparison-card.current {
+      border-color: var(--primary-500);
+      background: var(--primary-50);
+    }
+    
+    .comparison-card.recommended {
+      border-color: var(--secondary-500);
+      position: relative;
+    }
+    
+    .comparison-card.recommended::before {
+      content: 'Recomendado';
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--secondary-500);
+      color: white;
+      padding: var(--space-1) var(--space-3);
+      border-radius: var(--radius-full);
+      font-size: var(--text-xs);
+      font-weight: 600;
+    }
+    
+    .comparison-name {
+      font-size: var(--text-lg);
+      font-weight: 600;
+      margin-bottom: var(--space-2);
+    }
+    
+    .comparison-price {
+      font-size: var(--text-3xl);
+      font-weight: 700;
+      margin-bottom: var(--space-4);
+    }
+    
+    .comparison-price span {
+      font-size: var(--text-base);
+      font-weight: 400;
+      color: var(--gray-500);
+    }
+    
+    .comparison-features {
+      text-align: left;
+      margin-bottom: var(--space-6);
+    }
+    
+    .comparison-feature {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin-bottom: var(--space-2);
+      font-size: var(--text-sm);
+    }
+    
+    .comparison-feature svg {
+      color: var(--success-500);
+      flex-shrink: 0;
+    }
+    
+    .billing-address {
+      background: var(--gray-50);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+    }
+    
+    .billing-address p {
+      margin-bottom: var(--space-1);
+      font-size: var(--text-sm);
+    }
+    
+    .billing-address .company-name {
+      font-weight: 600;
+      font-size: var(--text-base);
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <button class="btn-icon btn-ghost" onclick="toggleSidebar()">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+        <a href="dashboard.html" class="navbar-brand">NoJuniors</a>
+        <span class="badge badge-secondary">Empresa</span>
+      </div>
+      
+      <div class="flex items-center gap-4">
+        <div class="dropdown">
+          <button class="flex items-center gap-2" onclick="toggleDropdown(event)">
+            <div class="avatar" style="background: var(--secondary-100); color: var(--secondary-700);">TS</div>
+            <span class="text-sm font-medium hidden md:inline">Tech Startup SL</span>
+          </button>
+          <div class="dropdown-menu">
+            <a href="configuracion.html" class="dropdown-item">Configuración</a>
+            <a href="facturacion.html" class="dropdown-item">Facturación</a>
+            <div class="dropdown-divider"></div>
+            <a href="#" class="dropdown-item" onclick="logout()">Cerrar sesión</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <li class="sidebar-section">Principal</li>
+      <li><a href="dashboard.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </a></li>
+      
+      <li class="sidebar-section">Proyectos</li>
+      <li><a href="publicar-proyecto.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Publicar proyecto
+      </a></li>
+      <li><a href="mis-proyectos.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        Mis proyectos
+      </a></li>
+      <li><a href="aplicantes.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Aplicantes
+      </a></li>
+      
+      <li class="sidebar-section">Apprenticeships</li>
+      <li><a href="apprenticeships.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+        Activos
+      </a></li>
+      <li><a href="talento.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        Buscar talento
+      </a></li>
+      
+      <li class="sidebar-section">Cuenta</li>
+      <li><a href="facturacion.html" class="sidebar-link active">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        Facturación
+      </a></li>
+      <li><a href="configuracion.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Configuración
+      </a></li>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Page Header -->
+    <div class="page-header">
+      <h1>Facturación</h1>
+      <p class="text-gray-600">Gestiona tu suscripción, método de pago y facturas</p>
+    </div>
+    
+    <div class="billing-grid">
+      <!-- Left Column -->
+      <div>
+        <!-- Current Plan -->
+        <div class="plan-card">
+          <div class="plan-header">
+            <div>
+              <div class="plan-name">📦 Plan Básico</div>
+              <span class="badge badge-success">Activo</span>
+            </div>
+            <div class="plan-price">
+              <div class="plan-price-value">€350</div>
+              <div class="plan-price-period">por junior/mes</div>
+            </div>
+          </div>
+          
+          <div class="plan-features">
+            <div class="plan-feature">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Hasta 2 proyectos simultáneos</span>
+            </div>
+            <div class="plan-feature">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Acceso a pool de juniors verificados</span>
+            </div>
+            <div class="plan-feature">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Tracking de milestones y horas</span>
+            </div>
+            <div class="plan-feature">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Certificación verificada</span>
+            </div>
+          </div>
+          
+          <div class="usage-bar">
+            <div class="usage-label">
+              <span>Proyectos activos</span>
+              <span><strong>2</strong> de 2</span>
+            </div>
+            <div class="usage-progress">
+              <div class="usage-progress-fill" style="width: 100%;"></div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Plans Comparison -->
+        <div class="section-card">
+          <h2 class="section-title mb-2">Cambiar de plan</h2>
+          <p class="text-gray-600 text-sm">Elige el plan que mejor se adapte a tus necesidades</p>
+          
+          <div class="plans-comparison">
+            <!-- Basic Plan -->
+            <div class="comparison-card current">
+              <div class="comparison-name">Básico</div>
+              <div class="comparison-price">€350<span>/junior</span></div>
+              <div class="comparison-features">
+                <div class="comparison-feature">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>2 proyectos activos</span>
+                </div>
+                <div class="comparison-feature">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Soporte email</span>
+                </div>
+                <div class="comparison-feature">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Certificación básica</span>
+                </div>
+              </div>
+              <button class="btn btn-secondary w-full" disabled>Plan actual</button>
+            </div>
+            
+            <!-- Professional Plan -->
+            <div class="comparison-card recommended">
+              <div class="comparison-name">Profesional</div>
+              <div class="comparison-price">€300<span>/junior</span></div>
+              <div class="comparison-features">
+                <div class="comparison-feature">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>5 proyectos activos</span>
+                </div>
+                <div class="comparison-feature">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Matching prioritario</span>
+                </div>
+                <div class="comparison-feature">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Soporte prioritario</span>
+                </div>
+              </div>
+              <button class="btn btn-primary w-full" onclick="upgradePlan('professional')">Mejorar plan</button>
+            </div>
+            
+            <!-- Enterprise Plan -->
+            <div class="comparison-card">
+              <div class="comparison-name">Enterprise</div>
+              <div class="comparison-price">Custom</div>
+              <div class="comparison-features">
+                <div class="comparison-feature">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Proyectos ilimitados</span>
+                </div>
+                <div class="comparison-feature">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Account manager</span>
+                </div>
+                <div class="comparison-feature">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>API y integraciones</span>
+                </div>
+              </div>
+              <button class="btn btn-secondary w-full" onclick="contactSales()">Contactar ventas</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Invoices -->
+        <div class="section-card">
+          <div class="section-header">
+            <h2 class="section-title">Historial de facturas</h2>
+            <button class="btn btn-secondary btn-sm">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Exportar todo
+            </button>
+          </div>
+          
+          <table class="invoices-table">
+            <thead>
+              <tr>
+                <th>Factura</th>
+                <th>Fecha</th>
+                <th>Concepto</th>
+                <th>Importe</th>
+                <th>Estado</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#INV-2025-0012</td>
+                <td>1 Ene 2025</td>
+                <td>Apprenticeship - 2 juniors</td>
+                <td>€700,00</td>
+                <td><span class="invoice-status paid">✓ Pagada</span></td>
+                <td><button class="btn btn-secondary btn-sm">PDF</button></td>
+              </tr>
+              <tr>
+                <td>#INV-2024-0089</td>
+                <td>1 Dic 2024</td>
+                <td>Apprenticeship - 2 juniors</td>
+                <td>€700,00</td>
+                <td><span class="invoice-status paid">✓ Pagada</span></td>
+                <td><button class="btn btn-secondary btn-sm">PDF</button></td>
+              </tr>
+              <tr>
+                <td>#INV-2024-0076</td>
+                <td>1 Nov 2024</td>
+                <td>Apprenticeship - 1 junior</td>
+                <td>€350,00</td>
+                <td><span class="invoice-status paid">✓ Pagada</span></td>
+                <td><button class="btn btn-secondary btn-sm">PDF</button></td>
+              </tr>
+              <tr>
+                <td>#INV-2024-0063</td>
+                <td>1 Oct 2024</td>
+                <td>Apprenticeship - 1 junior</td>
+                <td>€350,00</td>
+                <td><span class="invoice-status paid">✓ Pagada</span></td>
+                <td><button class="btn btn-secondary btn-sm">PDF</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      
+      <!-- Right Column -->
+      <div>
+        <!-- Payment Method -->
+        <div class="section-card">
+          <div class="section-header">
+            <h2 class="section-title">Método de pago</h2>
+            <button class="btn btn-secondary btn-sm" onclick="changePaymentMethod()">Cambiar</button>
+          </div>
+          
+          <div class="payment-method-card">
+            <div class="card-icon">VISA</div>
+            <div class="card-info">
+              <div class="card-number">•••• •••• •••• 4242</div>
+              <div class="card-expiry">Caduca: 12/2026</div>
+            </div>
+          </div>
+          
+          <div class="next-billing">
+            <div class="next-billing-header">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Próximo cobro
+            </div>
+            <div class="next-billing-details">
+              <span class="next-billing-date">1 de febrero, 2025</span>
+              <span class="next-billing-amount">€700,00</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Billing Address -->
+        <div class="section-card">
+          <div class="section-header">
+            <h2 class="section-title">Datos de facturación</h2>
+            <button class="btn btn-secondary btn-sm" onclick="editBillingAddress()">Editar</button>
+          </div>
+          
+          <div class="billing-address">
+            <p class="company-name">Tech Startup SL</p>
+            <p>CIF: B12345678</p>
+            <p>Calle Innovación 42, 3º</p>
+            <p>28013 Madrid, España</p>
+            <p>facturacion@techstartup.es</p>
+          </div>
+        </div>
+        
+        <!-- Help -->
+        <div class="section-card" style="background: var(--gray-50);">
+          <h3 class="font-medium mb-2">¿Necesitas ayuda?</h3>
+          <p class="text-sm text-gray-600 mb-4">Si tienes alguna pregunta sobre tu facturación, estamos aquí para ayudarte.</p>
+          <a href="../../pages/public/contacto.html" class="btn btn-secondary w-full">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Contactar soporte
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../../js/mockdata.js"></script>
+  <script>
+    function upgradePlan(plan) {
+      showToast('Redirigiendo al proceso de pago...', 'info');
+      // Would redirect to Stripe checkout
+    }
+    
+    function contactSales() {
+      showToast('Nuestro equipo de ventas contactará contigo pronto', 'success');
+    }
+    
+    function changePaymentMethod() {
+      showToast('Redirigiendo a la gestión de pagos...', 'info');
+      // Would redirect to Stripe customer portal
+    }
+    
+    function editBillingAddress() {
+      showToast('Funcionalidad de edición disponible próximamente', 'info');
+    }
+    
+    // Auto-login as empresa for demo
+    const empresaUser = MOCK_DATA.users.empresas[0];
+    setCurrentUser(empresaUser);
+  </script>
+</body>
+</html>

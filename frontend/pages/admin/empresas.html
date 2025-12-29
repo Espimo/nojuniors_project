@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de Empresas - Admin NoJuniors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <style>
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-6);
+    }
+    
+    .filters-bar {
+      display: flex;
+      gap: var(--space-4);
+      margin-bottom: var(--space-6);
+      flex-wrap: wrap;
+    }
+    
+    .search-box {
+      flex: 1;
+      min-width: 250px;
+      position: relative;
+    }
+    
+    .search-box input {
+      width: 100%;
+      padding: var(--space-3) var(--space-4) var(--space-3) var(--space-10);
+      border: 1px solid var(--gray-300);
+      border-radius: var(--radius-lg);
+    }
+    
+    .search-box svg {
+      position: absolute;
+      left: var(--space-3);
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gray-400);
+    }
+    
+    .filter-select {
+      padding: var(--space-3) var(--space-4);
+      border: 1px solid var(--gray-300);
+      border-radius: var(--radius-lg);
+      background: white;
+      min-width: 150px;
+    }
+    
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-4);
+      margin-bottom: var(--space-6);
+    }
+    
+    @media (max-width: 1024px) {
+      .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    .stat-card {
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+    
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+    
+    .stat-value {
+      font-size: var(--text-2xl);
+      font-weight: 700;
+    }
+    
+    .stat-label {
+      font-size: var(--text-sm);
+      color: var(--gray-600);
+    }
+    
+    .empresas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: var(--space-6);
+    }
+    
+    .empresa-card {
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      transition: all 0.2s;
+    }
+    
+    .empresa-card:hover {
+      border-color: var(--primary-300);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .empresa-header {
+      padding: var(--space-6);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    
+    .empresa-info {
+      display: flex;
+      gap: var(--space-4);
+    }
+    
+    .empresa-logo {
+      width: 60px;
+      height: 60px;
+      border-radius: var(--radius-xl);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    
+    .empresa-name {
+      font-size: var(--text-lg);
+      font-weight: 600;
+      margin-bottom: var(--space-1);
+    }
+    
+    .empresa-cif {
+      font-size: var(--text-sm);
+      color: var(--gray-500);
+      margin-bottom: var(--space-2);
+    }
+    
+    .empresa-sector {
+      font-size: var(--text-sm);
+      color: var(--gray-600);
+    }
+    
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+      padding: var(--space-1) var(--space-2);
+      border-radius: var(--radius-full);
+      font-size: var(--text-xs);
+      font-weight: 500;
+    }
+    
+    .status-badge.verified {
+      background: var(--success-100);
+      color: var(--success-700);
+    }
+    
+    .status-badge.pending {
+      background: var(--warning-100);
+      color: var(--warning-700);
+    }
+    
+    .status-badge.suspended {
+      background: var(--error-100);
+      color: var(--error-700);
+    }
+    
+    .empresa-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-3);
+      padding: var(--space-4) var(--space-6);
+      background: var(--gray-50);
+      text-align: center;
+    }
+    
+    .empresa-stat-value {
+      font-size: var(--text-xl);
+      font-weight: 700;
+      color: var(--primary-600);
+    }
+    
+    .empresa-stat-label {
+      font-size: var(--text-xs);
+      color: var(--gray-600);
+    }
+    
+    .empresa-footer {
+      padding: var(--space-4) var(--space-6);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--gray-100);
+    }
+    
+    .empresa-plan {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: var(--text-sm);
+    }
+    
+    .plan-badge {
+      padding: var(--space-1) var(--space-2);
+      border-radius: var(--radius-md);
+      font-size: var(--text-xs);
+      font-weight: 600;
+    }
+    
+    .plan-badge.basic {
+      background: var(--gray-100);
+      color: var(--gray-700);
+    }
+    
+    .plan-badge.professional {
+      background: var(--primary-100);
+      color: var(--primary-700);
+    }
+    
+    .plan-badge.enterprise {
+      background: var(--secondary-100);
+      color: var(--secondary-700);
+    }
+    
+    .action-buttons {
+      display: flex;
+      gap: var(--space-2);
+    }
+    
+    .admin-badge {
+      background: var(--error-100);
+      color: var(--error-700);
+      padding: var(--space-1) var(--space-2);
+      border-radius: var(--radius-md);
+      font-size: var(--text-xs);
+      font-weight: 600;
+    }
+    
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-2);
+      margin-top: var(--space-8);
+    }
+    
+    .pagination-btn {
+      padding: var(--space-2) var(--space-3);
+      border: 1px solid var(--gray-300);
+      border-radius: var(--radius-md);
+      background: white;
+      cursor: pointer;
+    }
+    
+    .pagination-btn.active {
+      background: var(--primary-500);
+      color: white;
+      border-color: var(--primary-500);
+    }
+    
+    /* Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .modal-overlay.open {
+      display: flex;
+    }
+    
+    .modal {
+      background: white;
+      border-radius: var(--radius-xl);
+      max-width: 700px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-6);
+      border-bottom: 1px solid var(--gray-100);
+    }
+    
+    .modal-title {
+      font-size: var(--text-xl);
+      font-weight: 600;
+    }
+    
+    .modal-body {
+      padding: var(--space-6);
+    }
+    
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: var(--space-3);
+      padding: var(--space-6);
+      border-top: 1px solid var(--gray-100);
+    }
+    
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-4);
+    }
+    
+    .detail-item {
+      padding: var(--space-3);
+      background: var(--gray-50);
+      border-radius: var(--radius-lg);
+    }
+    
+    .detail-label {
+      font-size: var(--text-xs);
+      color: var(--gray-500);
+      margin-bottom: var(--space-1);
+    }
+    
+    .detail-value {
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <button class="btn-icon btn-ghost" onclick="toggleSidebar()">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+        <a href="dashboard.html" class="navbar-brand">NoJuniors</a>
+        <span class="admin-badge">Admin</span>
+      </div>
+      
+      <div class="flex items-center gap-4">
+        <div class="dropdown">
+          <button class="flex items-center gap-2" onclick="toggleDropdown(event)">
+            <div class="avatar" style="background: var(--error-100); color: var(--error-700);">AD</div>
+            <span class="text-sm font-medium hidden md:inline">Admin</span>
+          </button>
+          <div class="dropdown-menu">
+            <a href="settings.html" class="dropdown-item">Configuración</a>
+            <div class="dropdown-divider"></div>
+            <a href="#" class="dropdown-item" onclick="logout()">Cerrar sesión</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <li class="sidebar-section">Principal</li>
+      <li><a href="dashboard.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </a></li>
+      
+      <li class="sidebar-section">Usuarios</li>
+      <li><a href="juniors.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Juniors
+      </a></li>
+      <li><a href="empresas.html" class="sidebar-link active">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+        Empresas
+      </a></li>
+      
+      <li class="sidebar-section">Contenido</li>
+      <li><a href="proyectos.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        Proyectos
+      </a></li>
+      <li><a href="apprenticeships.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+        Apprenticeships
+      </a></li>
+      
+      <li class="sidebar-section">Partners</li>
+      <li><a href="universidades.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        Universidades
+      </a></li>
+      
+      <li class="sidebar-section">Sistema</li>
+      <li><a href="settings.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Configuración
+      </a></li>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Page Header -->
+    <div class="page-header">
+      <div>
+        <h1>Gestión de Empresas</h1>
+        <p class="text-gray-600">Administra las empresas registradas en la plataforma</p>
+      </div>
+      <button class="btn btn-primary">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Exportar CSV
+      </button>
+    </div>
+    
+    <!-- Stats Row -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-icon" style="background: var(--secondary-100); color: var(--secondary-600);">🏢</div>
+        <div>
+          <div class="stat-value">342</div>
+          <div class="stat-label">Total empresas</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background: var(--success-100); color: var(--success-600);">✓</div>
+        <div>
+          <div class="stat-value">298</div>
+          <div class="stat-label">Verificadas</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background: var(--warning-100); color: var(--warning-600);">⏳</div>
+        <div>
+          <div class="stat-value">38</div>
+          <div class="stat-label">Pendientes</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background: var(--primary-100); color: var(--primary-600);">💰</div>
+        <div>
+          <div class="stat-value">€65,450</div>
+          <div class="stat-label">MRR Total</div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Filters -->
+    <div class="filters-bar">
+      <div class="search-box">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" placeholder="Buscar por nombre, CIF o sector...">
+      </div>
+      <select class="filter-select">
+        <option value="">Todos los estados</option>
+        <option value="verified">Verificada</option>
+        <option value="pending">Pendiente</option>
+        <option value="suspended">Suspendida</option>
+      </select>
+      <select class="filter-select">
+        <option value="">Todos los planes</option>
+        <option value="basic">Básico</option>
+        <option value="professional">Profesional</option>
+        <option value="enterprise">Enterprise</option>
+      </select>
+      <select class="filter-select">
+        <option value="">Todos los sectores</option>
+        <option value="tech">Tecnología</option>
+        <option value="marketing">Marketing</option>
+        <option value="consulting">Consultoría</option>
+        <option value="ecommerce">E-commerce</option>
+      </select>
+    </div>
+    
+    <!-- Empresas Grid -->
+    <div class="empresas-grid">
+      <!-- Empresa 1 -->
+      <div class="empresa-card">
+        <div class="empresa-header">
+          <div class="empresa-info">
+            <div class="empresa-logo" style="background: var(--secondary-100); color: var(--secondary-700);">TS</div>
+            <div>
+              <h3 class="empresa-name">Tech Startup SL</h3>
+              <p class="empresa-cif">CIF: B12345678</p>
+              <p class="empresa-sector">Tecnología / Software</p>
+            </div>
+          </div>
+          <span class="status-badge verified">✓ Verificada</span>
+        </div>
+        <div class="empresa-stats">
+          <div>
+            <div class="empresa-stat-value">5</div>
+            <div class="empresa-stat-label">Proyectos</div>
+          </div>
+          <div>
+            <div class="empresa-stat-value">8</div>
+            <div class="empresa-stat-label">Apprenticeships</div>
+          </div>
+          <div>
+            <div class="empresa-stat-value">€700</div>
+            <div class="empresa-stat-label">MRR</div>
+          </div>
+        </div>
+        <div class="empresa-footer">
+          <div class="empresa-plan">
+            <span class="plan-badge basic">Básico</span>
+            <span class="text-gray-500">2 proyectos activos</span>
+          </div>
+          <div class="action-buttons">
+            <button class="btn btn-secondary btn-sm" onclick="viewEmpresa(1)">Ver</button>
+            <button class="btn btn-primary btn-sm" onclick="editEmpresa(1)">Editar</button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Empresa 2 -->
+      <div class="empresa-card">
+        <div class="empresa-header">
+          <div class="empresa-info">
+            <div class="empresa-logo" style="background: var(--primary-100); color: var(--primary-700);">DC</div>
+            <div>
+              <h3 class="empresa-name">DataCorp Analytics</h3>
+              <p class="empresa-cif">CIF: B87654321</p>
+              <p class="empresa-sector">Data / Analytics</p>
+            </div>
+          </div>
+          <span class="status-badge verified">✓ Verificada</span>
+        </div>
+        <div class="empresa-stats">
+          <div>
+            <div class="empresa-stat-value">12</div>
+            <div class="empresa-stat-label">Proyectos</div>
+          </div>
+          <div>
+            <div class="empresa-stat-value">15</div>
+            <div class="empresa-stat-label">Apprenticeships</div>
+          </div>
+          <div>
+            <div class="empresa-stat-value">€1,500</div>
+            <div class="empresa-stat-label">MRR</div>
+          </div>
+        </div>
+        <div class="empresa-footer">
+          <div class="empresa-plan">
+            <span class="plan-badge professional">Profesional</span>
+            <span class="text-gray-500">5 proyectos activos</span>
+          </div>
+          <div class="action-buttons">
+            <button class="btn btn-secondary btn-sm" onclick="viewEmpresa(2)">Ver</button>
+            <button class="btn btn-primary btn-sm" onclick="editEmpresa(2)">Editar</button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Empresa 3 -->
+      <div class="empresa-card">
+        <div class="empresa-header">
+          <div class="empresa-info">
+            <div class="empresa-logo" style="background: var(--warning-100); color: var(--warning-700);">DA</div>
+            <div>
+              <h3 class="empresa-name">Digital Agency Pro</h3>
+              <p class="empresa-cif">CIF: B11223344</p>
+              <p class="empresa-sector">Marketing / Publicidad</p>
+            </div>
+          </div>
+          <span class="status-badge pending">⏳ Pendiente</span>
+        </div>
+        <div class="empresa-stats">
+          <div>
+            <div class="empresa-stat-value">0</div>
+            <div class="empresa-stat-label">Proyectos</div>
+          </div>
+          <div>
+            <div class="empresa-stat-value">0</div>
+            <div class="empresa-stat-label">Apprenticeships</div>
+          </div>
+          <div>
+            <div class="empresa-stat-value">-</div>
+            <div class="empresa-stat-label">MRR</div>
+          </div>
+        </div>
+        <div class="empresa-footer">
+          <div class="empresa-plan">
+            <span class="text-gray-500">Sin plan activo</span>
+          </div>
+          <div class="action-buttons">
+            <button class="btn btn-success btn-sm" onclick="verifyEmpresa(3)">Verificar</button>
+            <button class="btn btn-secondary btn-sm" onclick="viewEmpresa(3)">Ver</button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Empresa 4 -->
+      <div class="empresa-card">
+        <div class="empresa-header">
+          <div class="empresa-info">
+            <div class="empresa-logo" style="background: var(--success-100); color: var(--success-700);">IL</div>
+            <div>
+              <h3 class="empresa-name">Innovation Labs</h3>
+              <p class="empresa-cif">CIF: B99887766</p>
+              <p class="empresa-sector">Consultoría / I+D</p>
+            </div>
+          </div>
+          <span class="status-badge verified">✓ Verificada</span>
+        </div>
+        <div class="empresa-stats">
+          <div>
+            <div class="empresa-stat-value">25</div>
+            <div class="empresa-stat-label">Proyectos</div>
+          </div>
+          <div>
+            <div class="empresa-stat-value">42</div>
+            <div class="empresa-stat-label">Apprenticeships</div>
+          </div>
+          <div>
+            <div class="empresa-stat-value">€4,200</div>
+            <div class="empresa-stat-label">MRR</div>
+          </div>
+        </div>
+        <div class="empresa-footer">
+          <div class="empresa-plan">
+            <span class="plan-badge enterprise">Enterprise</span>
+            <span class="text-gray-500">Ilimitado</span>
+          </div>
+          <div class="action-buttons">
+            <button class="btn btn-secondary btn-sm" onclick="viewEmpresa(4)">Ver</button>
+            <button class="btn btn-primary btn-sm" onclick="editEmpresa(4)">Editar</button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Empresa 5 -->
+      <div class="empresa-card">
+        <div class="empresa-header">
+          <div class="empresa-info">
+            <div class="empresa-logo" style="background: var(--error-100); color: var(--error-700);">FS</div>
+            <div>
+              <h3 class="empresa-name">Fashion Store SL</h3>
+              <p class="empresa-cif">CIF: B55443322</p>
+              <p class="empresa-sector">E-commerce / Retail</p>
+            </div>
+          </div>
+          <span class="status-badge suspended">🚫 Suspendida</span>
+        </div>
+        <div class="empresa-stats">
+          <div>
+            <div class="empresa-stat-value">2</div>
+            <div class="empresa-stat-label">Proyectos</div>
+          </div>
+          <div>
+            <div class="empresa-stat-value">0</div>
+            <div class="empresa-stat-label">Apprenticeships</div>
+          </div>
+          <div>
+            <div class="empresa-stat-value">€0</div>
+            <div class="empresa-stat-label">MRR</div>
+          </div>
+        </div>
+        <div class="empresa-footer">
+          <div class="empresa-plan">
+            <span class="text-gray-500 text-sm">Suspendida por impago</span>
+          </div>
+          <div class="action-buttons">
+            <button class="btn btn-success btn-sm" onclick="reactivateEmpresa(5)">Reactivar</button>
+            <button class="btn btn-secondary btn-sm" onclick="viewEmpresa(5)">Ver</button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Empresa 6 -->
+      <div class="empresa-card">
+        <div class="empresa-header">
+          <div class="empresa-info">
+            <div class="empresa-logo" style="background: var(--primary-100); color: var(--primary-700);">FT</div>
+            <div>
+              <h3 class="empresa-name">FinTech Solutions</h3>
+              <p class="empresa-cif">CIF: B66778899</p>
+              <p class="empresa-sector">Fintech / Banca</p>
+            </div>
+          </div>
+          <span class="status-badge verified">✓ Verificada</span>
+        </div>
+        <div class="empresa-stats">
+          <div>
+            <div class="empresa-stat-value">8</div>
+            <div class="empresa-stat-label">Proyectos</div>
+          </div>
+          <div>
+            <div class="empresa-stat-value">12</div>
+            <div class="empresa-stat-label">Apprenticeships</div>
+          </div>
+          <div>
+            <div class="empresa-stat-value">€1,200</div>
+            <div class="empresa-stat-label">MRR</div>
+          </div>
+        </div>
+        <div class="empresa-footer">
+          <div class="empresa-plan">
+            <span class="plan-badge professional">Profesional</span>
+            <span class="text-gray-500">4 proyectos activos</span>
+          </div>
+          <div class="action-buttons">
+            <button class="btn btn-secondary btn-sm" onclick="viewEmpresa(6)">Ver</button>
+            <button class="btn btn-primary btn-sm" onclick="editEmpresa(6)">Editar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Pagination -->
+    <div class="pagination">
+      <button class="pagination-btn">←</button>
+      <button class="pagination-btn active">1</button>
+      <button class="pagination-btn">2</button>
+      <button class="pagination-btn">3</button>
+      <span>...</span>
+      <button class="pagination-btn">35</button>
+      <button class="pagination-btn">→</button>
+    </div>
+  </main>
+
+  <!-- View Modal -->
+  <div class="modal-overlay" id="viewModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title">Detalles de Empresa</h2>
+        <button class="btn-icon btn-ghost" onclick="closeModal()">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="empresa-logo" style="width: 80px; height: 80px; font-size: 2rem; background: var(--secondary-100); color: var(--secondary-700);">TS</div>
+          <div>
+            <h3 class="text-xl font-bold">Tech Startup SL</h3>
+            <p class="text-gray-600">CIF: B12345678</p>
+            <span class="status-badge verified mt-2">✓ Verificada</span>
+          </div>
+        </div>
+        
+        <div class="detail-grid">
+          <div class="detail-item">
+            <div class="detail-label">Sector</div>
+            <div class="detail-value">Tecnología / Software</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Tamaño</div>
+            <div class="detail-value">51-200 empleados</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Web</div>
+            <div class="detail-value"><a href="#" class="text-primary-600">techstartup.es</a></div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Email</div>
+            <div class="detail-value">admin@techstartup.es</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Plan actual</div>
+            <div class="detail-value"><span class="plan-badge basic">Básico</span></div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Registro</div>
+            <div class="detail-value">15 Oct 2024</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Proyectos totales</div>
+            <div class="detail-value">5</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Apprenticeships</div>
+            <div class="detail-value">8 (2 activos)</div>
+          </div>
+        </div>
+        
+        <div class="mt-6 p-4 bg-gray-50 rounded-lg">
+          <h4 class="font-medium mb-2">Contacto principal</h4>
+          <p class="text-sm">Carlos Mentor</p>
+          <p class="text-sm text-gray-600">carlos@techstartup.es</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal()">Cerrar</button>
+        <button class="btn btn-primary" onclick="editEmpresa(1)">Editar empresa</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../js/mockdata.js"></script>
+  <script>
+    function viewEmpresa(id) {
+      document.getElementById('viewModal').classList.add('open');
+    }
+    
+    function closeModal() {
+      document.getElementById('viewModal').classList.remove('open');
+    }
+    
+    function editEmpresa(id) {
+      showToast('Abriendo editor de empresa...', 'info');
+    }
+    
+    function verifyEmpresa(id) {
+      showToast('Empresa verificada correctamente', 'success');
+    }
+    
+    function reactivateEmpresa(id) {
+      showToast('Empresa reactivada correctamente', 'success');
+    }
+    
+    // Auto-login as admin for demo
+    const adminUser = MOCK_DATA.users.admins[0];
+    setCurrentUser(adminUser);
+  </script>
+</body>
+</html>

@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Publicar Proyecto - NoJuniors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <style>
+    .form-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .form-card {
+      background: white;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--gray-200);
+      padding: var(--space-8);
+      margin-bottom: var(--space-6);
+    }
+    
+    .form-section-title {
+      font-size: var(--text-lg);
+      font-weight: 600;
+      margin-bottom: var(--space-6);
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+    
+    .form-section-number {
+      width: 32px;
+      height: 32px;
+      background: var(--primary-100);
+      color: var(--primary-700);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: var(--text-sm);
+    }
+    
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-4);
+    }
+    
+    @media (max-width: 640px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .form-full {
+      grid-column: 1 / -1;
+    }
+    
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+    
+    .skill-tag {
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--radius-full);
+      font-size: var(--text-sm);
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 1px solid var(--gray-200);
+      background: white;
+    }
+    
+    .skill-tag:hover {
+      border-color: var(--primary-300);
+      background: var(--primary-50);
+    }
+    
+    .skill-tag.selected {
+      background: var(--primary-100);
+      border-color: var(--primary-400);
+      color: var(--primary-700);
+    }
+    
+    .selected-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-top: var(--space-3);
+      min-height: 40px;
+      padding: var(--space-3);
+      background: var(--gray-50);
+      border-radius: var(--radius-lg);
+    }
+    
+    .selected-skill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+      padding: var(--space-1) var(--space-3);
+      background: var(--primary-500);
+      color: white;
+      border-radius: var(--radius-full);
+      font-size: var(--text-sm);
+    }
+    
+    .selected-skill button {
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+      opacity: 0.7;
+      font-size: 16px;
+      line-height: 1;
+    }
+    
+    .selected-skill button:hover {
+      opacity: 1;
+    }
+    
+    .milestone-item {
+      display: flex;
+      gap: var(--space-4);
+      padding: var(--space-4);
+      background: var(--gray-50);
+      border-radius: var(--radius-lg);
+      margin-bottom: var(--space-3);
+    }
+    
+    .milestone-number {
+      width: 32px;
+      height: 32px;
+      background: var(--primary-100);
+      color: var(--primary-700);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    
+    .milestone-content {
+      flex: 1;
+    }
+    
+    .milestone-actions {
+      display: flex;
+      gap: var(--space-2);
+    }
+    
+    .add-milestone-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      width: 100%;
+      padding: var(--space-3);
+      background: var(--gray-100);
+      border: 2px dashed var(--gray-300);
+      border-radius: var(--radius-lg);
+      color: var(--gray-600);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .add-milestone-btn:hover {
+      background: var(--primary-50);
+      border-color: var(--primary-300);
+      color: var(--primary-600);
+    }
+    
+    .form-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-6);
+      background: white;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--gray-200);
+    }
+    
+    .preview-card {
+      background: var(--gray-50);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      margin-top: var(--space-4);
+    }
+    
+    .preview-label {
+      font-size: var(--text-sm);
+      color: var(--gray-600);
+      margin-bottom: var(--space-2);
+    }
+    
+    .compensation-preview {
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      color: var(--primary-600);
+    }
+    
+    .char-counter {
+      font-size: var(--text-sm);
+      color: var(--gray-500);
+      text-align: right;
+      margin-top: var(--space-1);
+    }
+    
+    .page-header {
+      margin-bottom: var(--space-8);
+    }
+    
+    .page-header h1 {
+      margin-bottom: var(--space-2);
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <button class="btn-icon btn-ghost" onclick="toggleSidebar()">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+        <a href="dashboard.html" class="navbar-brand">NoJuniors</a>
+        <span class="badge badge-secondary">Empresa</span>
+      </div>
+      
+      <div class="flex items-center gap-4">
+        <div class="dropdown">
+          <button class="flex items-center gap-2" onclick="toggleDropdown(event)">
+            <div class="avatar" style="background: var(--secondary-100); color: var(--secondary-700);">TS</div>
+            <span class="text-sm font-medium hidden md:inline">Tech Startup SL</span>
+          </button>
+          <div class="dropdown-menu">
+            <a href="configuracion.html" class="dropdown-item">Configuración</a>
+            <a href="facturacion.html" class="dropdown-item">Facturación</a>
+            <div class="dropdown-divider"></div>
+            <a href="#" class="dropdown-item" onclick="logout()">Cerrar sesión</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <li class="sidebar-section">Principal</li>
+      <li><a href="dashboard.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </a></li>
+      
+      <li class="sidebar-section">Proyectos</li>
+      <li><a href="publicar-proyecto.html" class="sidebar-link active">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Publicar proyecto
+      </a></li>
+      <li><a href="mis-proyectos.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        Mis proyectos
+      </a></li>
+      <li><a href="aplicantes.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Aplicantes
+      </a></li>
+      
+      <li class="sidebar-section">Apprenticeships</li>
+      <li><a href="apprenticeships.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+        Activos
+      </a></li>
+      <li><a href="talento.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        Buscar talento
+      </a></li>
+      
+      <li class="sidebar-section">Cuenta</li>
+      <li><a href="facturacion.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        Facturación
+      </a></li>
+      <li><a href="configuracion.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Configuración
+      </a></li>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="form-container">
+      <!-- Page Header -->
+      <div class="page-header">
+        <h1>Publicar nuevo proyecto</h1>
+        <p class="text-gray-600">Completa los detalles para publicar tu proyecto y atraer al mejor talento universitario.</p>
+      </div>
+      
+      <!-- Section 1: Basic Info -->
+      <div class="form-card">
+        <h2 class="form-section-title">
+          <span class="form-section-number">1</span>
+          Información básica
+        </h2>
+        
+        <div class="form-grid">
+          <div class="form-group form-full">
+            <label class="form-label">Título del proyecto *</label>
+            <input type="text" class="form-input" placeholder="Ej: Desarrollo Frontend Dashboard Analytics" maxlength="80">
+            <p class="form-hint">Sé específico y descriptivo. Máximo 80 caracteres.</p>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Categoría *</label>
+            <select class="form-input">
+              <option value="">Selecciona una categoría</option>
+              <option value="frontend">Desarrollo Frontend</option>
+              <option value="backend">Desarrollo Backend</option>
+              <option value="fullstack">Fullstack Development</option>
+              <option value="mobile">Desarrollo Mobile</option>
+              <option value="data">Data Science / Analytics</option>
+              <option value="design">UX/UI Design</option>
+              <option value="devops">DevOps / Cloud</option>
+              <option value="ai">AI / Machine Learning</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Modalidad *</label>
+            <select class="form-input">
+              <option value="remote">100% Remoto</option>
+              <option value="hybrid">Híbrido</option>
+              <option value="onsite">Presencial</option>
+            </select>
+          </div>
+          
+          <div class="form-group form-full">
+            <label class="form-label">Descripción del proyecto *</label>
+            <textarea class="form-input" rows="6" id="description" placeholder="Describe el proyecto, los objetivos, el contexto del equipo y lo que aprenderá el junior..." maxlength="2000"></textarea>
+            <div class="char-counter"><span id="descCount">0</span>/2000</div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Section 2: Requirements -->
+      <div class="form-card">
+        <h2 class="form-section-title">
+          <span class="form-section-number">2</span>
+          Requisitos y habilidades
+        </h2>
+        
+        <div class="form-group">
+          <label class="form-label">Habilidades técnicas requeridas *</label>
+          <p class="form-hint mb-4">Selecciona las tecnologías y herramientas necesarias para el proyecto.</p>
+          
+          <div class="skill-tags" id="skillTags">
+            <span class="skill-tag" data-skill="JavaScript">JavaScript</span>
+            <span class="skill-tag" data-skill="TypeScript">TypeScript</span>
+            <span class="skill-tag" data-skill="React">React</span>
+            <span class="skill-tag" data-skill="Vue.js">Vue.js</span>
+            <span class="skill-tag" data-skill="Angular">Angular</span>
+            <span class="skill-tag" data-skill="Node.js">Node.js</span>
+            <span class="skill-tag" data-skill="Python">Python</span>
+            <span class="skill-tag" data-skill="Django">Django</span>
+            <span class="skill-tag" data-skill="Java">Java</span>
+            <span class="skill-tag" data-skill="Spring Boot">Spring Boot</span>
+            <span class="skill-tag" data-skill="PostgreSQL">PostgreSQL</span>
+            <span class="skill-tag" data-skill="MongoDB">MongoDB</span>
+            <span class="skill-tag" data-skill="AWS">AWS</span>
+            <span class="skill-tag" data-skill="Docker">Docker</span>
+            <span class="skill-tag" data-skill="Git">Git</span>
+            <span class="skill-tag" data-skill="Figma">Figma</span>
+            <span class="skill-tag" data-skill="HTML/CSS">HTML/CSS</span>
+            <span class="skill-tag" data-skill="Tailwind CSS">Tailwind CSS</span>
+            <span class="skill-tag" data-skill="Next.js">Next.js</span>
+            <span class="skill-tag" data-skill="GraphQL">GraphQL</span>
+          </div>
+          
+          <div class="selected-skills" id="selectedSkills">
+            <span class="text-sm text-gray-400">Selecciona al menos 2 habilidades</span>
+          </div>
+        </div>
+        
+        <div class="form-grid mt-6">
+          <div class="form-group">
+            <label class="form-label">Nivel de experiencia requerido *</label>
+            <select class="form-input">
+              <option value="beginner">Principiante (0-1 año)</option>
+              <option value="intermediate" selected>Intermedio (1-2 años)</option>
+              <option value="advanced">Avanzado (2+ años)</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Idioma requerido *</label>
+            <select class="form-input">
+              <option value="es">Español</option>
+              <option value="en">Inglés</option>
+              <option value="both">Español e Inglés</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="form-group mt-4">
+          <label class="form-label">Requisitos adicionales</label>
+          <textarea class="form-input" rows="3" placeholder="Otros requisitos o preferencias (ej: disponibilidad horaria específica, conocimientos de dominio, etc.)"></textarea>
+        </div>
+      </div>
+      
+      <!-- Section 3: Duration & Compensation -->
+      <div class="form-card">
+        <h2 class="form-section-title">
+          <span class="form-section-number">3</span>
+          Duración y compensación
+        </h2>
+        
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Duración del proyecto *</label>
+            <select class="form-input" id="duration">
+              <option value="3">3 meses</option>
+              <option value="4" selected>4 meses</option>
+              <option value="5">5 meses</option>
+              <option value="6">6 meses</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Horas semanales *</label>
+            <select class="form-input" id="hours">
+              <option value="10">10 horas/semana</option>
+              <option value="15">15 horas/semana</option>
+              <option value="20" selected>20 horas/semana</option>
+              <option value="25">25 horas/semana</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Compensación mensual (€) *</label>
+            <input type="number" class="form-input" id="compensation" value="300" min="200" max="600" step="50">
+            <p class="form-hint">Rango recomendado: 200€ - 600€/mes</p>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Fecha de inicio estimada *</label>
+            <input type="date" class="form-input" id="startDate">
+          </div>
+        </div>
+        
+        <div class="preview-card">
+          <div class="preview-label">Resumen de compensación</div>
+          <div class="compensation-preview" id="compensationPreview">300€/mes · 20h/semana · 4 meses</div>
+          <p class="text-sm text-gray-600 mt-2">Total estimado: <strong id="totalCompensation">1.200€</strong></p>
+        </div>
+      </div>
+      
+      <!-- Section 4: Milestones -->
+      <div class="form-card">
+        <h2 class="form-section-title">
+          <span class="form-section-number">4</span>
+          Milestones del proyecto
+        </h2>
+        <p class="form-hint mb-4">Define los hitos principales del proyecto para estructurar el aprendizaje y el seguimiento.</p>
+        
+        <div id="milestonesList">
+          <div class="milestone-item">
+            <div class="milestone-number">1</div>
+            <div class="milestone-content">
+              <div class="form-group mb-2">
+                <input type="text" class="form-input" placeholder="Título del milestone" value="Onboarding y setup">
+              </div>
+              <div class="form-group">
+                <textarea class="form-input" rows="2" placeholder="Descripción y entregables">Configuración del entorno de desarrollo, acceso a repositorios, primera reunión de kick-off.</textarea>
+              </div>
+            </div>
+            <div class="milestone-actions">
+              <button class="btn-icon btn-ghost" title="Eliminar">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              </button>
+            </div>
+          </div>
+          
+          <div class="milestone-item">
+            <div class="milestone-number">2</div>
+            <div class="milestone-content">
+              <div class="form-group mb-2">
+                <input type="text" class="form-input" placeholder="Título del milestone" value="Desarrollo inicial">
+              </div>
+              <div class="form-group">
+                <textarea class="form-input" rows="2" placeholder="Descripción y entregables">Primera implementación funcional, revisión de código inicial.</textarea>
+              </div>
+            </div>
+            <div class="milestone-actions">
+              <button class="btn-icon btn-ghost" title="Eliminar">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              </button>
+            </div>
+          </div>
+          
+          <div class="milestone-item">
+            <div class="milestone-number">3</div>
+            <div class="milestone-content">
+              <div class="form-group mb-2">
+                <input type="text" class="form-input" placeholder="Título del milestone" value="Entrega final">
+              </div>
+              <div class="form-group">
+                <textarea class="form-input" rows="2" placeholder="Descripción y entregables">Proyecto completado, documentación, retrospectiva y certificación.</textarea>
+              </div>
+            </div>
+            <div class="milestone-actions">
+              <button class="btn-icon btn-ghost" title="Eliminar">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <button class="add-milestone-btn" onclick="addMilestone()">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Añadir milestone
+        </button>
+      </div>
+      
+      <!-- Section 5: Mentor -->
+      <div class="form-card">
+        <h2 class="form-section-title">
+          <span class="form-section-number">5</span>
+          Mentor asignado
+        </h2>
+        
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Nombre del mentor *</label>
+            <input type="text" class="form-input" value="Carlos Fernández" placeholder="Nombre completo">
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Cargo del mentor</label>
+            <input type="text" class="form-input" value="Senior Frontend Developer" placeholder="Ej: Tech Lead, Senior Developer">
+          </div>
+          
+          <div class="form-group form-full">
+            <label class="form-label">LinkedIn del mentor</label>
+            <input type="url" class="form-input" placeholder="https://linkedin.com/in/...">
+            <p class="form-hint">Opcional. Ayuda a los juniors a conocer mejor a su futuro mentor.</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Form Actions -->
+      <div class="form-actions">
+        <button class="btn btn-secondary" onclick="saveAsDraft()">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          Guardar borrador
+        </button>
+        
+        <div class="flex gap-3">
+          <button class="btn btn-secondary" onclick="previewProject()">Vista previa</button>
+          <button class="btn btn-primary" onclick="publishProject()">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Publicar proyecto
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../../js/mockdata.js"></script>
+  <script>
+    // Character counter for description
+    const descriptionEl = document.getElementById('description');
+    const descCountEl = document.getElementById('descCount');
+    
+    descriptionEl.addEventListener('input', function() {
+      descCountEl.textContent = this.value.length;
+    });
+    
+    // Skills selection
+    const skillTags = document.querySelectorAll('.skill-tag');
+    const selectedSkillsContainer = document.getElementById('selectedSkills');
+    let selectedSkills = [];
+    
+    skillTags.forEach(tag => {
+      tag.addEventListener('click', function() {
+        const skill = this.dataset.skill;
+        if (this.classList.contains('selected')) {
+          this.classList.remove('selected');
+          selectedSkills = selectedSkills.filter(s => s !== skill);
+        } else {
+          this.classList.add('selected');
+          selectedSkills.push(skill);
+        }
+        updateSelectedSkills();
+      });
+    });
+    
+    function updateSelectedSkills() {
+      if (selectedSkills.length === 0) {
+        selectedSkillsContainer.innerHTML = '<span class="text-sm text-gray-400">Selecciona al menos 2 habilidades</span>';
+      } else {
+        selectedSkillsContainer.innerHTML = selectedSkills.map(skill => 
+          `<span class="selected-skill">${skill}<button onclick="removeSkill('${skill}')">&times;</button></span>`
+        ).join('');
+      }
+    }
+    
+    function removeSkill(skill) {
+      selectedSkills = selectedSkills.filter(s => s !== skill);
+      document.querySelector(`.skill-tag[data-skill="${skill}"]`).classList.remove('selected');
+      updateSelectedSkills();
+    }
+    
+    // Compensation preview
+    const durationEl = document.getElementById('duration');
+    const hoursEl = document.getElementById('hours');
+    const compensationEl = document.getElementById('compensation');
+    const previewEl = document.getElementById('compensationPreview');
+    const totalEl = document.getElementById('totalCompensation');
+    
+    function updatePreview() {
+      const months = parseInt(durationEl.value);
+      const hours = parseInt(hoursEl.value);
+      const monthly = parseInt(compensationEl.value);
+      const total = months * monthly;
+      
+      previewEl.textContent = `${monthly}€/mes · ${hours}h/semana · ${months} meses`;
+      totalEl.textContent = `${total.toLocaleString('es-ES')}€`;
+    }
+    
+    durationEl.addEventListener('change', updatePreview);
+    hoursEl.addEventListener('change', updatePreview);
+    compensationEl.addEventListener('input', updatePreview);
+    
+    // Set default start date (2 weeks from now)
+    const startDateEl = document.getElementById('startDate');
+    const twoWeeksLater = new Date();
+    twoWeeksLater.setDate(twoWeeksLater.getDate() + 14);
+    startDateEl.value = twoWeeksLater.toISOString().split('T')[0];
+    
+    // Milestone management
+    let milestoneCount = 3;
+    
+    function addMilestone() {
+      milestoneCount++;
+      const milestonesList = document.getElementById('milestonesList');
+      const newMilestone = document.createElement('div');
+      newMilestone.className = 'milestone-item';
+      newMilestone.innerHTML = `
+        <div class="milestone-number">${milestoneCount}</div>
+        <div class="milestone-content">
+          <div class="form-group mb-2">
+            <input type="text" class="form-input" placeholder="Título del milestone">
+          </div>
+          <div class="form-group">
+            <textarea class="form-input" rows="2" placeholder="Descripción y entregables"></textarea>
+          </div>
+        </div>
+        <div class="milestone-actions">
+          <button class="btn-icon btn-ghost" title="Eliminar" onclick="this.closest('.milestone-item').remove()">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          </button>
+        </div>
+      `;
+      milestonesList.appendChild(newMilestone);
+    }
+    
+    // Form actions
+    function saveAsDraft() {
+      showToast('Borrador guardado correctamente', 'success');
+    }
+    
+    function previewProject() {
+      showToast('Vista previa del proyecto', 'info');
+    }
+    
+    function publishProject() {
+      if (selectedSkills.length < 2) {
+        showToast('Selecciona al menos 2 habilidades', 'error');
+        return;
+      }
+      
+      showToast('¡Proyecto publicado correctamente!', 'success');
+      setTimeout(() => {
+        window.location.href = 'mis-proyectos.html';
+      }, 1500);
+    }
+    
+    // Auto-login as empresa for demo
+    const empresaUser = MOCK_DATA.users.empresas[0];
+    setCurrentUser(empresaUser);
+  </script>
+</body>
+</html>

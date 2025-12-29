@@ -1,0 +1,1123 @@
+
+
+## **ARQUITECTURA DE LA WEB - ESTRUCTURA COMPLETA**
+
+### **1. PÚBLICO (Sin login)**
+
+```
+├─ LANDING PAGE (/)
+│  ├─ Hero section
+│  │  ├─ Headline: "Gana experiencia profesional real mientras estudias"
+│  │  ├─ Subheadline: "Apprenticeships remotos de 3-6 meses con PYMEs españolas"
+│  │  ├─ CTA dual: [Soy Junior] [Soy Empresa]
+│  │  └─ Hero image/video
+│  │
+│  ├─ Problema (Para Juniors)
+│  │  └─ "¿Te piden 2 años de experiencia pero no puedes conseguir el primer trabajo?"
+│  │
+│  ├─ Solución (Cómo funciona)
+│  │  ├─ Paso 1: Regístrate y completa perfil
+│  │  ├─ Paso 2: Aplica a proyectos reales
+│  │  ├─ Paso 3: Trabaja remoto 3-6 meses
+│  │  └─ Paso 4: Certifícate y consigue trabajo
+│  │
+│  ├─ Beneficios (3 columnas)
+│  │  ├─ Experiencia Real
+│  │  ├─ Certificación Verificada
+│  │  └─ Acceso a Empresas
+│  │
+│  ├─ Para Empresas (sección)
+│  │  ├─ "Encuentra talento pre-vetado por €600/mes vs €2,000"
+│  │  └─ CTA: [Ver proyectos disponibles] o [Publicar proyecto]
+│  │
+│  ├─ Social Proof
+│  │  ├─ Logos universidades
+│  │  ├─ Testimonios juniors
+│  │  └─ Stats: "X juniors, Y empresas, Z% placement"
+│  │
+│  └─ Footer
+│     ├─ Links: Cómo funciona | Precios | FAQ | Contacto | Legal
+│     └─ RRSS
+
+├─ CÓMO FUNCIONA (/como-funciona)
+│  ├─ Para Juniors (timeline visual)
+│  └─ Para Empresas (proceso paso a paso)
+
+├─ PRECIOS (/precios)
+│  ├─ Para Juniors: Gratis
+│  └─ Para Empresas: €300-400/mes por junior
+
+├─ FAQ (/faq)
+
+├─ CONTACTO (/contacto)
+
+└─ LEGAL
+   ├─ /terminos
+   ├─ /privacidad
+   └─ /cookies
+```
+
+---
+
+### **2. ÁREA JUNIORS (Requiere login)**
+
+```
+DASHBOARD JUNIOR (/dashboard)
+│
+├─ ONBOARDING (primera vez)
+│  ├─ Step 1: Completa tu perfil
+│  │  ├─ Datos personales
+│  │  ├─ Universidad, carrera, año
+│  │  ├─ Skills (tags)
+│  │  ├─ CV upload
+│  │  └─ Disponibilidad (horas/semana)
+│  │
+│  ├─ Step 2: Assessment básico
+│  │  ├─ 10 preguntas multiple choice
+│  │  └─ 1 ejercicio práctico (según área)
+│  │
+│  └─ Step 3: Completa perfil público
+│     ├─ Bio (150 palabras)
+│     ├─ LinkedIn
+│     └─ Portfolio (opcional)
+│
+├─ HOME (después onboarding)
+│  ├─ Bienvenida personalizada
+│  ├─ Estado onboarding (si no completo)
+│  ├─ Proyectos recomendados (max 3)
+│  ├─ Acciones rápidas
+│  │  ├─ [Explorar proyectos]
+│  │  └─ [Actualizar perfil]
+│  └─ Notificaciones
+
+├─ EXPLORAR PROYECTOS (/proyectos)
+│  ├─ Filtros sidebar
+│  │  ├─ Área (Data, Dev, Diseño, Marketing)
+│  │  ├─ Skills requeridas
+│  │  ├─ Duración (3, 6 meses)
+│  │  ├─ Horas/semana
+│  │  └─ Compensación
+│  │
+│  ├─ Lista proyectos (cards)
+│  │  ├─ Título proyecto
+│  │  ├─ Empresa (logo si tiene)
+│  │  ├─ Skills required (tags)
+│  │  ├─ Duración + Horas
+│  │  ├─ Compensación
+│  │  └─ [Aplicar] button
+│  │
+│  └─ DETALLE PROYECTO (modal o página)
+│     ├─ Descripción completa
+│     ├─ Objetivos aprendizaje
+│     ├─ Hitos (timeline)
+│     ├─ Requisitos
+│     ├─ Sobre la empresa
+│     ├─ Match score (si hay)
+│     └─ [Aplicar a proyecto] + Carta motivación (textarea)
+
+├─ MIS APLICACIONES (/mis-aplicaciones)
+│  ├─ Tabs: Pendientes | Rechazadas | Aceptadas
+│  └─ Lista con status de cada aplicación
+
+├─ MI APPRENTICESHIP (/apprenticeship/[id])
+│  ├─ Información proyecto
+│  ├─ Progreso hitos (progress bar visual)
+│  ├─ Próximos hitos (con deadline)
+│  ├─ Tracking horas
+│  │  ├─ Log horas trabajadas (date picker + hours input)
+│  │  └─ Resumen semanal/mensual
+│  ├─ Chat/mensajes con empresa
+│  ├─ Recursos (docs compartidos por empresa)
+│  └─ [Marcar hito completado] button
+
+├─ MI PERFIL (/perfil)
+│  ├─ Ver perfil público (como empresa lo ve)
+│  ├─ [Editar] → formulario editable
+│  └─ Settings
+│     ├─ Cambiar email/password
+│     ├─ Notificaciones (preferences)
+│     └─ Eliminar cuenta
+
+└─ CERTIFICADOS (/certificados)
+   ├─ Lista apprenticeships completados
+   └─ [Descargar certificado PDF] por cada uno
+```
+
+---
+
+### **3. ÁREA EMPRESAS (Requiere login)**
+
+```
+DASHBOARD EMPRESA (/empresa/dashboard)
+│
+├─ ONBOARDING (primera vez)
+│  ├─ Step 1: Datos empresa
+│  │  ├─ Nombre, CIF, sector
+│  │  ├─ Tamaño (empleados)
+│  │  ├─ Web, LinkedIn
+│  │  └─ Logo upload
+│  │
+│  ├─ Step 2: Persona de contacto
+│  │  ├─ Nombre, cargo, email, teléfono
+│  │  └─ ¿Será el mentor? (yes/no)
+│  │
+│  └─ Step 3: Primer proyecto (opcional)
+│     └─ [Publicar proyecto ahora] o [Después]
+│
+├─ HOME
+│  ├─ Resumen rápido
+│  │  ├─ Proyectos activos
+│  │  ├─ Aplicantes pendientes revisar
+│  │  └─ Juniors activos
+│  ├─ [Publicar nuevo proyecto] CTA prominente
+│  └─ Acciones rápidas
+
+├─ PUBLICAR PROYECTO (/empresa/proyectos/nuevo)
+│  ├─ Información básica
+│  │  ├─ Título proyecto
+│  │  ├─ Área (dropdown: Data, Dev, Diseño, Marketing)
+│  │  ├─ Descripción (rich text, 500 palabras max)
+│  │  └─ Objetivos formativos
+│  │
+│  ├─ Requisitos
+│  │  ├─ Skills requeridas (tag input)
+│  │  ├─ Nivel requerido (Junior, Intermedio)
+│  │  ├─ Duración (3 o 6 meses)
+│  │  ├─ Horas/semana (10, 15, 20)
+│  │  └─ Compensación ofrecida (€0-400/mes)
+│  │
+│  ├─ Hitos (mínimo 3)
+│  │  ├─ Para cada hito:
+│  │  │  ├─ Título
+│  │  │  ├─ Descripción
+│  │  │  ├─ Entregable esperado
+│  │  │  └─ Semanas estimadas
+│  │
+│  ├─ Mentorship
+│  │  ├─ Nombre mentor
+│  │  ├─ Email mentor
+│  │  └─ Disponibilidad (horas/semana para junior)
+│  │
+│  └─ [Publicar proyecto] (requiere confirmación)
+
+├─ MIS PROYECTOS (/empresa/proyectos)
+│  ├─ Tabs: Abiertos | En curso | Completados
+│  │
+│  ├─ ABIERTOS
+│  │  ├─ Lista proyectos publicados
+│  │  ├─ Por cada uno:
+│  │  │  ├─ [Ver aplicantes] → /empresa/proyectos/[id]/aplicantes
+│  │  │  ├─ [Editar]
+│  │  │  └─ [Cerrar proyecto]
+│  │
+│  ├─ EN CURSO
+│  │  └─ Lista apprenticeships activos
+│  │     └─ Por cada uno → /empresa/apprenticeship/[id]
+│  │
+│  └─ COMPLETADOS
+│     └─ Lista apprenticeships finalizados
+
+├─ APLICANTES (/empresa/proyectos/[id]/aplicantes)
+│  ├─ Lista candidatos aplicados
+│  ├─ Por cada uno (card):
+│  │  ├─ Foto + Nombre
+│  │  ├─ Universidad, carrera, año
+│  │  ├─ Skills (tags)
+│  │  ├─ Match score (si hay)
+│  │  ├─ Carta motivación
+│  │  ├─ CV (link download)
+│  │  └─ [Ver perfil completo] [Aceptar] [Rechazar]
+│  │
+│  └─ PERFIL COMPLETO JUNIOR (modal)
+│     ├─ Toda su info
+│     ├─ Portfolio
+│     └─ [Aceptar] [Rechazar] [Mensaje directo]
+
+├─ APPRENTICESHIP ACTIVO (/empresa/apprenticeship/[id])
+│  ├─ Info junior + proyecto
+│  ├─ Progreso hitos (visual)
+│  ├─ Horas trabajadas junior (tabla semanal)
+│  ├─ Chat/mensajes con junior
+│  ├─ Feedback hitos
+│  │  └─ Por cada hito: [Aprobar] [Pedir cambios] (con comentario)
+│  ├─ Subir recursos/docs para junior
+│  └─ Al finalizar: [Certificar apprenticeship] + feedback final
+
+├─ BUSCAR TALENTO (/empresa/talento)
+│  ├─ Filtros
+│  │  ├─ Skills
+│  │  ├─ Disponibilidad
+│  │  └─ Apprenticeships completados
+│  │
+│  └─ Pool juniors certificados (los que completaron)
+│     └─ Por cada uno: perfil + [Contactar]
+
+├─ FACTURACIÓN (/empresa/facturacion)
+│  ├─ Método pago (Stripe)
+│  ├─ Historial facturas
+│  └─ Próximo cobro
+
+└─ CONFIGURACIÓN (/empresa/configuracion)
+   ├─ Editar perfil empresa
+   ├─ Team (añadir otros usuarios empresa - futuro)
+   └─ Notificaciones
+```
+
+---
+
+### **4. ÁREA ADMIN (Solo tú)**
+
+```
+ADMIN PANEL (/admin)
+│
+├─ DASHBOARD
+│  ├─ Métricas clave
+│  │  ├─ Juniors totales / activos / certificados
+│  │  ├─ Empresas totales / activas
+│  │  ├─ Proyectos abiertos / en curso / completados
+│  │  ├─ MRR
+│  │  └─ Completion rate
+│  │
+│  └─ Gráficos (Chart.js)
+│     ├─ Growth juniors/empresas over time
+│     ├─ Revenue mensual
+│     └─ Completion rate por mes
+
+├─ JUNIORS (/admin/juniors)
+│  ├─ Tabla todos los juniors
+│  ├─ Filtros: Status, Universidad, Carrera
+│  ├─ [Ver perfil] [Editar] [Suspender] [Eliminar]
+
+├─ EMPRESAS (/admin/empresas)
+│  ├─ Tabla todas empresas
+│  ├─ [Ver perfil] [Editar] [Suspender]
+
+├─ PROYECTOS (/admin/proyectos)
+│  ├─ Todos los proyectos (pendientes aprobar + activos)
+│  ├─ PENDIENTES APROBAR
+│  │  └─ [Aprobar] [Rechazar] [Pedir cambios]
+│  └─ ACTIVOS
+│     └─ Monitor progreso
+
+├─ APPRENTICESHIPS (/admin/apprenticeships)
+│  ├─ Lista todos (filtros por status)
+│  ├─ Ver detalles
+│  └─ Intervenir si issues
+
+├─ UNIVERSIDADES (/admin/universidades)
+│  ├─ Lista universidades partner
+│  ├─ Convenios (upload PDF)
+│  └─ Contactos
+
+└─ SETTINGS
+   ├─ Pricing (cambiar precios)
+   ├─ Email templates
+   └─ Skills taxonomy (añadir/editar skills disponibles)
+```
+
+---
+
+## **WORKFLOWS CRÍTICOS**
+
+### **WORKFLOW 1: Junior se registra → Completa apprenticeship**
+
+```
+1. Junior lands en homepage
+2. Click [Soy Junior]
+3. Registro (email + password)
+4. Email verificación
+5. Click link → redirects /dashboard (onboarding)
+
+6. ONBOARDING
+   Step 1/3: Completa perfil básico
+   Step 2/3: Assessment (10 preguntas + 1 ejercicio)
+   Step 3/3: Perfil público (bio + links)
+   
+7. Dashboard home (onboarding completo)
+8. Ve "Proyectos recomendados" (3 cards)
+9. Click proyecto → Modal detalle
+10. [Aplicar] → Form carta motivación (opcional)
+11. Submit → "Aplicación enviada. Empresa revisará en 48-72h"
+
+12. Empresa revisa aplicantes
+13. Empresa acepta → Junior recibe email + notif dashboard
+14. Junior ve en "Mis Aplicaciones" status "Aceptada"
+15. Redirects a /apprenticeship/[id] setup
+
+16. DURANTE APPRENTICESHIP (3-6 meses)
+    - Junior loguea horas semanalmente
+    - Junior marca hitos completados
+    - Empresa aprueba hitos
+    - Chat entre junior-empresa
+    
+17. Último hito completado
+18. Empresa da feedback final
+19. Sistema genera certificado automáticamente
+20. Junior recibe email con certificado PDF
+21. Junior aparece en "Talent Pool" para otras empresas
+```
+
+---
+
+### **WORKFLOW 2: Empresa se registra → Contrata junior**
+
+```
+1. Empresa lands homepage
+2. Click [Soy Empresa]
+3. Registro (email corporativo + password)
+4. Email verificación empresa
+5. Redirects /empresa/dashboard (onboarding)
+
+6. ONBOARDING
+   Step 1/2: Datos empresa
+   Step 2/2: Contacto + mentor
+   
+7. Dashboard empresa
+8. [Publicar proyecto] prominente
+9. Form publicación (título, descripción, skills, hitos)
+10. Submit → "Proyecto en revisión (24-48h admin)"
+
+11. ADMIN aprueba proyecto
+12. Proyecto pasa a "Abierto" → visible para juniors matching
+13. Juniors empiezan a aplicar
+14. Empresa recibe notifs cada aplicación nueva
+
+15. Empresa revisa aplicantes en /empresa/proyectos/[id]/aplicantes
+16. Ve perfiles, CVs, match score
+17. [Aceptar] junior → Confirma (modal: "¿Seguro?")
+18. Junior recibe notif
+19. Proyecto pasa de "Abierto" a "En curso"
+20. Apprenticeship comienza
+
+21. DURANTE 3-6 MESES
+    - Empresa recibe invoice mensual (Stripe auto)
+    - Empresa ve progreso hitos
+    - Empresa aprueba entregas
+    - Chat con junior
+    
+22. Fin apprenticeship
+23. Empresa da feedback final + rating
+24. Opción: [Contactar para contratar full-time]
+25. Si contrata → Admin tracking (placement rate)
+```
+
+---
+
+### **WORKFLOW 3: Matching Automático (Cuando junior registra)**
+
+```
+1. Junior completa perfil (skills, disponibilidad)
+2. Sistema busca proyectos abiertos
+3. Para cada proyecto:
+   - Calcula match score (skills + disponibilidad)
+   - Si score >60% → añade a "Proyectos recomendados"
+4. Ordena por score (mayor primero)
+5. Muestra top 3 en dashboard home
+```
+
+---
+
+## **EMBUDO DE CONVERSIÓN (FUNNELS)**
+
+### **FUNNEL JUNIORS:**
+
+```
+Landing Page (1000 visitas)
+    ↓ 10% click CTA
+[Soy Junior] (100)
+    ↓ 70% completan registro
+Email verificado (70)
+    ↓ 60% completan onboarding
+Onboarding completo (42)
+    ↓ 50% aplican a primer proyecto
+Primera aplicación (21)
+    ↓ 40% son aceptados
+Primer apprenticeship (8)
+    ↓ 70% completan
+Certificados (6)
+    ↓ 30% son contratados
+Placement (2)
+```
+
+**Optimizaciones:**
+- Landing → CTA: A/B test headlines
+- Registro → Onboarding: Reducir fricción (menos campos)
+- Onboarding → Apply: Better project recommendations (matching)
+- Apply → Accept: Pre-vetting juniors (assessment más riguroso)
+
+---
+
+### **FUNNEL EMPRESAS:**
+
+```
+Landing Page (500 visitas)
+    ↓ 5% click CTA empresa
+[Soy Empresa] (25)
+    ↓ 60% completan registro
+Email verificado (15)
+    ↓ 70% completan onboarding
+Onboarding completo (10)
+    ↓ 50% publican primer proyecto
+Primer proyecto publicado (5)
+    ↓ 80% reciben aplicantes
+Reciben aplicantes (4)
+    ↓ 75% aceptan junior
+Primer apprenticeship (3)
+    ↓ 100% pagan primer mes
+Paying customer (3)
+    ↓ 70% repiten (publican segundo proyecto)
+Repeat customer (2)
+```
+
+---
+
+## **ESTRATEGIAS CLAVE**
+
+### **1. GROWTH (Captación)**
+
+**Juniors:**
+- SEO: "prácticas profesionales remotas", "experiencia laboral estudiantes"
+- Ads Meta: Targeting universitarios Madrid 22-26 años
+- Partnerships universidades: Presentaciones en clase
+- Content: Blog posts sobre "cómo conseguir primer trabajo"
+- Referral program: €50 si recomiendas amigo que completa
+
+**Empresas:**
+- LinkedIn outbound: Mensajes directos founders/CTOs PYMEs
+- Content B2B: "Cómo contratar talento junior sin riesgo"
+- Case studies: Historias éxito empresas
+- Cold email sequences
+- Partnerships coworkings/incubadoras
+
+---
+
+### **2. ACTIVATION (Onboarding)**
+
+**Juniors:**
+- Progress bar visible (motivación completar)
+- Assessment gamificado (no intimidante)
+- Proyectos recomendados inmediatos (no empty state)
+- Email drip campaign si abandona onboarding
+
+**Empresas:**
+- Setup wizard guiado paso a paso
+- Templates proyectos pre-llenados (copiar y adaptar)
+- Call onboarding personal (primeras 50 empresas)
+
+---
+
+### **3. RETENTION (Engagement)**
+
+**Durante Apprenticeship:**
+- Check-ins automáticos semanales (email/notif)
+- Gamification: Badges por hitos completados
+- Leaderboard (opcional, si funciona culturalmente)
+- Community: Slack/Discord para juniors (peer support)
+
+---
+
+### **4. MONETIZATION**
+
+**Pricing:**
+- Junior: €0 (freemium)
+- Empresa: €300-400/mes por junior (durante apprenticeship)
+- Futuro: Talent pool premium access €500/mes (empresas)
+
+**Payment flow:**
+- Empresa añade Stripe card al aceptar junior
+- Auto-charge mensual
+- Invoice automático por email
+- Si falla pago → 3 días grace → suspende apprenticeship
+
+---
+
+### **5. REFERRAL/VIRALITY**
+
+**Juniors:**
+- "Invita amigo, ambos conseguís €50 si completa apprenticeship"
+- Share certificado LinkedIn (branded, con link plataforma)
+
+**Empresas:**
+- "Recomienda otra empresa, consigue 1 mes gratis"
+- Testimonials públicos (con permiso)
+
+---
+
+## CONTEXTO DE NEGOCIO
+
+### Qué es
+
+Plataforma marketplace que conecta estudiantes universitarios (últimos años carrera) con PYMEs españolas para realizar apprenticeships remotos de 3-6 meses en proyectos reales.
+
+### Problema que resuelve
+
+**Para Juniors:**
+- No pueden conseguir primer trabajo sin experiencia
+- Empresas piden 2+ años experiencia para posiciones entry-level
+- Prácticas tradicionales: mal pagadas o no remuneradas, poca formación real
+
+**Para Empresas (PYMEs 10-100 empleados):**
+- Contratar junior full-time es caro (€30-40K/año + €4K onboarding)
+- Riesgo alto (33% turnover primeros 90 días)
+- No pueden justificar económicamente posición junior permanente
+
+### Cómo funciona
+
+**Junior:**
+1. Registra + completa perfil + assessment
+2. Explora proyectos reales de empresas
+3. Aplica a proyectos que match sus skills
+4. Trabaja remoto 10-20h/semana durante 3-6 meses
+5. Completa hitos estructurados
+6. Recibe certificación verificada
+7. Accede a talent pool para contratación
+
+**Empresa:**
+1. Registra + publica proyecto específico
+2. Define skills requeridas, hitos, duración
+3. Recibe aplicantes pre-vetados
+4. Selecciona junior que mejor match
+5. Paga €300-400/mes (vs €1,500-2,000 junior full-time)
+6. Junior trabaja en proyecto real con mentor interno (30 min/semana)
+7. Al finalizar, puede contratar sin fee adicional
+
+### Modelo de negocio
+
+- **Revenue:** €300-400/mes por apprenticeship activo (SaaS B2B)
+- **Target Año 1:** 50 apprenticeships activos = €15K MRR
+- **Clientes:** Empresas (pagan) + Juniors (gratis)
+
+### Diferenciación
+
+- NO somos job board (no listamos ofertas pasivas)
+- NO somos bootcamp (no enseñamos, facilitamos experiencia real)
+- NO somos agencia reclutamiento (no colocamos, transformamos)
+- SÍ somos: Plataforma experiencia profesional estructurada con certificación verificada
+
+---
+
+## USUARIOS Y ROLES
+
+### 1. JUNIOR (Estudiante)
+- Universidad últimos 2 años carrera o recién graduado (<1 año)
+- Áreas: Data Analytics, Desarrollo Software, Diseño UX/UI, Marketing Digital
+- Busca: Experiencia real + certificado + posible contratación
+- Pain: Sin experiencia → no consigue trabajo
+
+### 2. EMPRESA (PYME 10-100 empleados)
+- Sectores: Tech, consultoras, ecommerce, agencias
+- Busca: Talento a bajo coste para proyectos específicos
+- Pain: Juniors caros y riesgosos, no pueden justificar full-time
+
+### 3. ADMIN (Nosotros)
+- Valida proyectos antes publicar
+- Gestiona universidades partners
+- Monitor métricas plataforma
+- Interviene si issues apprenticeships
+
+---
+
+## ARQUITECTURA TÉCNICA
+
+### Stack recomendado
+
+**Frontend:**
+- Next.js 14+ (App Router)
+- React 18+
+- TypeScript
+- Tailwind CSS
+- shadcn/ui components
+- React Hook Form (formularios)
+- Zod (validación)
+
+**Backend:**
+- Next.js API Routes (serverless functions)
+- Prisma ORM
+- PostgreSQL (Supabase)
+
+**Auth:**
+- NextAuth.js v5
+- Email/password + magic links
+- Role-based access (junior, empresa, admin)
+
+**Pagos:**
+- Stripe (subscriptions)
+- Webhooks para auto-activación
+
+**Emails:**
+- Resend o SendGrid
+- Templates transaccionales (confirmación, notificaciones)
+
+**Storage:**
+- Vercel Blob o Cloudflare R2 (CVs, logos, certificados)
+
+**Deployment:**
+- Vercel (frontend + API)
+- Supabase (database)
+
+---
+
+## ESTRUCTURA BASE DATOS
+
+### Users
+- id, email, password_hash, role (junior|empresa|admin)
+- email_verified, created_at, updated_at
+
+### Juniors
+- id, user_id (FK)
+- first_name, last_name, phone
+- university, degree, graduation_year
+- bio, linkedin_url, portfolio_url
+- cv_url (file upload)
+- skills (array tags)
+- availability_hours_week
+- status (onboarding|active|inactive)
+- onboarding_completed_at
+
+### Companies
+- id, user_id (FK)
+- company_name, cif, industry, size
+- website, linkedin
+- logo_url
+- contact_name, contact_role, contact_email, contact_phone
+- stripe_customer_id
+- status (onboarding|active|suspended)
+
+### Projects
+- id, company_id (FK)
+- title, description, area (data|dev|design|marketing)
+- skills_required (array)
+- duration_months, hours_per_week
+- compensation_monthly
+- mentor_name, mentor_email
+- status (pending_approval|open|in_progress|completed|closed)
+- created_at, approved_at, closed_at
+
+### Milestones
+- id, project_id (FK)
+- title, description, expected_deliverable
+- order_number, estimated_weeks
+- created_at
+
+### Applications
+- id, project_id (FK), junior_id (FK)
+- motivation_letter
+- status (pending|accepted|rejected)
+- applied_at, reviewed_at
+
+### Apprenticeships
+- id, project_id (FK), junior_id (FK), company_id (FK)
+- start_date, end_date
+- status (active|completed|cancelled)
+- stripe_subscription_id
+- completion_percentage
+- created_at, completed_at
+
+### Apprenticeship_Milestones (relación N-M)
+- id, apprenticeship_id (FK), milestone_id (FK)
+- status (pending|completed|approved)
+- completed_at, approved_at, approved_by (FK user_id)
+
+### Time_Logs
+- id, apprenticeship_id (FK)
+- date, hours, description
+- created_at
+
+### Certificates
+- id, apprenticeship_id (FK), junior_id (FK)
+- certificate_url (PDF generado)
+- issued_at
+
+### Skills (catálogo)
+- id, name, category (technical|soft)
+
+---
+
+## PÁGINAS Y RUTAS
+
+### Público
+- / (landing)
+- /como-funciona
+- /precios
+- /faq
+- /contacto
+- /legal/terminos
+- /legal/privacidad
+
+### Auth
+- /auth/registro
+- /auth/login
+- /auth/verify-email/[token]
+- /auth/reset-password
+- /auth/nueva-password/[token]
+
+### Junior
+- /dashboard (home con onboarding o proyectos recomendados)
+- /onboarding (wizard 3 steps)
+- /proyectos (explorar + filtros)
+- /proyectos/[id] (detalle proyecto)
+- /mis-aplicaciones
+- /apprenticeship/[id] (durante apprenticeship activo)
+- /perfil (ver/editar)
+- /certificados
+
+### Empresa
+- /empresa/dashboard
+- /empresa/onboarding
+- /empresa/proyectos/nuevo
+- /empresa/proyectos (lista: abiertos|en-curso|completados)
+- /empresa/proyectos/[id]/aplicantes
+- /empresa/apprenticeship/[id]
+- /empresa/talento (pool juniors certificados)
+- /empresa/facturacion
+- /empresa/configuracion
+
+### Admin
+- /admin/dashboard (métricas)
+- /admin/juniors
+- /admin/empresas
+- /admin/proyectos (aprobar nuevos)
+- /admin/apprenticeships
+- /admin/universidades
+- /admin/settings
+
+---
+
+## FEATURES CORE MVP
+
+### 1. Auth & Onboarding
+- Registro diferenciado junior vs empresa
+- Email verification obligatorio
+- Onboarding wizard con progress bar
+- Role-based routing (junior ve dashboard junior, empresa ve dashboard empresa)
+
+### 2. Perfiles
+- Juniors: completo (datos, skills tags, CV upload, assessment)
+- Empresas: info empresa + contacto
+
+### 3. Proyectos
+- Empresa crea proyecto (form estructurado con hitos)
+- Admin aprueba antes ser visible
+- Junior explora proyectos (grid cards)
+- Filtros sidebar (área, skills, duración, horas)
+- Detalle proyecto (modal o página dedicada)
+
+### 4. Aplicaciones
+- Junior aplica con motivation letter opcional
+- Empresa ve lista aplicantes con match score básico
+- Empresa acepta/rechaza
+- Notificaciones email ambos lados
+
+### 5. Apprenticeship Tracking
+- Durante apprenticeship:
+  - Junior loguea horas (date picker + number input)
+  - Junior marca hitos completados (checkbox)
+  - Empresa aprueba hitos (approve/request changes)
+  - Progress bar visual (%)
+- Chat básico interno (mensajes asincrónicos, no real-time)
+
+### 6. Matching Básico
+- Al completar perfil junior, sistema calcula score con proyectos abiertos:
+  - Skills match (40%)
+  - Availability match (30%)
+  - Area match (30%)
+- Muestra top 3 proyectos recomendados en dashboard
+
+### 7. Pagos (Stripe)
+- Empresa añade payment method (Stripe Checkout)
+- Al aceptar junior → crea subscription automáticamente
+- Cobro mensual automático
+- Webhook maneja payment_intent.succeeded → actualiza status
+- Si falla pago → email + suspende apprenticeship después 3 días
+
+### 8. Certificados
+- Al completar último hito + empresa aprobar → genera PDF certificado
+- Template con: nombre junior, empresa, proyecto, skills, duración
+- Junior puede descargar desde /certificados
+
+### 9. Admin Panel
+- Dashboard con métricas clave (KPIs)
+- Aprobar proyectos nuevos (revisar form empresa)
+- Ver/editar juniors, empresas
+- Monitor apprenticeships activos
+
+---
+
+## NICE-TO-HAVE (Fase 2, NO construir ahora)
+
+- Chat tiempo real (usa emails por ahora)
+- Notificaciones push
+- App móvil
+- Matching ML avanzado (algoritmo simple suficiente MVP)
+- Analytics avanzado dashboards
+- Gamification badges
+- Referral program
+- Multi-idioma
+- Dark mode
+
+---
+
+## UX/UI GUIDELINES
+
+### Design system
+- Modern, clean, professional
+- Colores: Primary (tech blue/purple), Secondary (success green), Neutral grays
+- Typography: Sans-serif legible (Inter, DM Sans)
+- Components: shadcn/ui (usar sus componentes pre-built)
+- Spacing: Consistent (Tailwind spacing scale)
+- Responsive: Mobile-first
+
+### Principles
+- **Claridad:** Flujos obvios, CTAs claros
+- **Feedback:** Loading states, success/error messages visibles
+- **Progressive disclosure:** No abrumar, mostrar info cuando necesaria
+- **Empty states:** Nunca mostrar página vacía, siempre CTA o explicación
+
+### Key pages design notes
+
+**Landing:**
+- Hero con dual CTA muy visible
+- Scroll suave a secciones
+- Social proof (logos universidades si tienes, o testimonials)
+- Video explicativo opcional (embedded YouTube)
+
+**Dashboard Junior:**
+- Si onboarding NO completo → wizard prominente
+- Si completo → cards proyectos recomendados (max 3) + CTA [Explorar más]
+- Sidebar con nav: Dashboard, Proyectos, Mis Aplicaciones, Mi Apprenticeship (si activo), Perfil
+
+**Proyectos (explorar):**
+- Sidebar filtros (collapsible mobile)
+- Grid cards responsive (3 cols desktop, 2 tablet, 1 mobile)
+- Card: logo empresa (placeholder si no tiene), título, tags skills, duración, compensación, [Aplicar] button
+- Infinite scroll o pagination
+
+**Dashboard Empresa:**
+- CTA grande [Publicar proyecto] siempre visible
+- Resumen: Proyectos activos, Aplicantes pendientes, Juniors trabajando
+- Lista proyectos con tabs (Abiertos | En curso | Completados)
+
+---
+
+## INSTRUCTIONS FOR GITHUB COPILOT
+
+### Project Setup
+
+Create a Next.js 14 project with:
+```bash
+npx create-next-app@latest apprenticeship-platform --typescript --tailwind --app --src-dir
+cd apprenticeship-platform
+npm install prisma @prisma/client next-auth@beta stripe @stripe/stripe-js react-hook-form zod @hookform/resolvers lucide-react
+```
+
+Initialize Prisma with PostgreSQL:
+```bash
+npx prisma init --datasource-provider postgresql
+```
+
+### Architecture Decisions
+
+1. **File Structure:**
+   - `/src/app` → Next.js 14 App Router pages
+   - `/src/components` → Reusable UI components
+   - `/src/lib` → Utils, DB client, helpers
+   - `/src/types` → TypeScript types
+   - `/prisma` → Schema + migrations
+
+2. **API Routes:**
+   - `/src/app/api/auth/[...nextauth]/route.ts` → NextAuth
+   - `/src/app/api/projects/route.ts` → CRUD projects
+   - `/src/app/api/applications/route.ts` → Handle applications
+   - `/src/app/api/stripe/webhook/route.ts` → Stripe webhooks
+   - etc.
+
+3. **Database:**
+   - Use Prisma schema (define models as specified above)
+   - Migrations: `npx prisma migrate dev`
+   - Seed script for initial skills/data
+
+4. **Auth:**
+   - NextAuth v5 with Prisma adapter
+   - Email/password provider
+   - Session management
+   - Role-based middleware
+
+5. **Stripe Integration:**
+   - Stripe Checkout for payment method
+   - Subscriptions API for monthly billing
+   - Webhooks for automatic status updates
+   - Test mode initially
+
+### Development Phases
+
+**Phase 1: Setup & Auth**
+1. Setup project structure
+2. Configure Prisma schema (all tables)
+3. Setup NextAuth with email/password
+4. Create landing page (basic)
+5. Registration flows (junior vs empresa detection)
+6. Email verification (magic links)
+
+**Phase 2: Core Features**
+7. Junior onboarding wizard (3 steps)
+8. Empresa onboarding (2 steps)
+9. Project creation form (empresa)
+10. Projects listing (junior) with filters
+11. Project detail page
+12. Application flow (junior applies)
+13. Applications review (empresa)
+14. Accept/reject logic
+
+**Phase 3: Apprenticeship Tracking**
+15. Apprenticeship dashboard (junior side)
+16. Time logging interface
+17. Milestones checkboxes
+18. Progress tracking (empresa side)
+19. Milestone approval flow
+20. Chat/messaging basic
+
+**Phase 4: Payments & Completion**
+21. Stripe integration (Checkout + subscriptions)
+22. Webhook handler
+23. Invoice generation
+24. Certificate PDF generation
+25. Certificate download page
+
+**Phase 5: Admin & Polish**
+26. Admin dashboard metrics
+27. Project approval interface
+28. User management (view/edit juniors, empresas)
+29. Error handling comprehensive
+30. Loading states everywhere
+31. Responsive design polish
+32. SEO meta tags
+
+### Code Guidelines
+
+- **TypeScript:** Strict mode, no `any` types
+- **Components:** Functional components with hooks
+- **State:** React Hook Form for forms, React Query for API calls
+- **Styling:** Tailwind utility classes, shadcn/ui components
+- **API:** REST endpoints, validate inputs with Zod
+- **Database:** Prisma queries, use transactions when needed
+- **Security:** 
+  - Never expose sensitive data client-side
+  - Validate all inputs server-side
+  - Use middleware for auth checks
+  - CORS properly configured
+  - Rate limiting on API routes
+
+### Testing Strategy (Future)
+
+- Unit tests: Vitest
+- E2E tests: Playwright
+- Start with critical flows: registration, project creation, application
+
+---
+
+## SUCCESS CRITERIA MVP
+
+MVP is complete when:
+1. ✅ Junior can register, complete onboarding, apply to project
+2. ✅ Empresa can register, publish project, review applicants, accept junior
+3. ✅ During apprenticeship: junior logs hours, marks milestones, empresa approves
+4. ✅ Stripe charges empresa monthly automatically
+5. ✅ On completion: certificate PDF generated and downloadable
+6. ✅ Admin can approve projects, view metrics
+7. ✅ Responsive design works mobile/tablet/desktop
+8. ✅ No major bugs in happy paths
+
+MVP does NOT need:
+- ❌ Perfect matching algorithm (basic scoring enough)
+- ❌ Real-time chat (async messages sufficient)
+- ❌ Advanced analytics
+- ❌ Gamification
+- ❌ Mobile app
+
+---
+
+## DEPLOYMENT CHECKLIST
+
+Before launch:
+- [ ] Environment variables configured (DATABASE_URL, NEXTAUTH_SECRET, STRIPE keys)
+- [ ] Database migrated production
+- [ ] Stripe webhooks configured production URL
+- [ ] Email service configured (Resend/SendGrid)
+- [ ] Error monitoring (Sentry)
+- [ ] Analytics (optional: Vercel Analytics or Plausible)
+- [ ] Legal pages content (términos, privacidad)
+- [ ] Custom domain configured
+- [ ] SSL certificate active
+- [ ] Test all critical user flows production
+
+---
+
+## NOTES
+
+- Start simple, iterate based on real user feedback
+- Don't over-engineer
+- Focus on core value: connecting juniors with real projects
+- Collect metrics from day 1 (registrations, applications, completions)
+- Talk to users weekly (founders should do first 10 user onboarding calls personally)
+
+---
+
+END OF MEGAPROMPT
+```
+
+---
+
+## **CÓMO USAR ESTE PROMPT CON COPILOT**
+
+1. **Copia TODO el megaprompt** en un archivo `PROMPT.md` en la raíz de tu proyecto
+
+2. **Dile a Copilot en cada feature:**
+   ```
+   @workspace Lee el archivo PROMPT.md y construye [feature específico]
+   
+   Ejemplo:
+   "@workspace Lee PROMPT.md y crea el Prisma schema completo con todos los modelos definidos"
+   
+   "@workspace Lee PROMPT.md y construye la landing page con hero, problema, solución y CTAs"
+   
+   "@workspace Lee PROMPT.md y crea el onboarding wizard para juniors (3 steps)"
+   ```
+
+3. **Itera:**
+   - Copilot generará código
+   - Tú revisas y ajustas
+   - Pides refinamientos específicos
+   - Repites hasta satisfecho
+
+4. **Usa Copilot Chat para debugging:**
+   ```
+   "Este componente no funciona, revisar por qué el form no submitea"
+   "Optimizar esta query Prisma, está lenta"
+   "Añadir validación Zod a este endpoint API"
+   ```
+
+---
+
+## **MI RECOMENDACIÓN FINAL**
+
+### **✅ HAZLO, PERO...**
+
+**Primero (2 semanas):**
+1. Valida conversaciones reales (10 universidades, 10 empresas)
+2. Si 2+ universidades + 3+ empresas dicen "sí, lo haría", THEN construye
+
+**Luego (8-12 semanas):**
+1. Construye con Copilot (siguiendo megaprompt)
+2. Empieza por Phase 1-2 (Auth + Core Features)
+3. Testea con 3-5 usuarios reales ANTES de Phase 3-4
+4. Ajusta según feedback
+5. Termina MVP completo
+
+**Paralelamente:**
+1. Aprende Digital PM skills (esto ES digital PM work)
+2. Documenta todo (decisions log)
+3. Comparte journey (Twitter, LinkedIn = portfolio)
+
+---
+
+**¿Listo para empezar? ¿Necesitas que ajuste algo del megaprompt?**

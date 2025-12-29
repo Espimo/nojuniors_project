@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Precios - NoJuniors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <style>
+    .page-header {
+      background: linear-gradient(135deg, var(--primary-50), var(--secondary-50));
+      padding: var(--space-16) 0;
+      text-align: center;
+    }
+    
+    .section {
+      padding: var(--space-16) 0;
+    }
+    
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-8);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    
+    @media (max-width: 768px) {
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .pricing-card {
+      background: white;
+      border-radius: var(--radius-2xl);
+      padding: var(--space-8);
+      border: 2px solid var(--gray-200);
+      position: relative;
+      transition: all var(--transition-base);
+    }
+    
+    .pricing-card:hover {
+      border-color: var(--primary-300);
+      box-shadow: var(--shadow-xl);
+    }
+    
+    .pricing-card.featured {
+      border-color: var(--primary-500);
+    }
+    
+    .pricing-card.featured::before {
+      content: 'Más popular';
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--primary-600), var(--secondary-600));
+      color: white;
+      padding: var(--space-1) var(--space-4);
+      border-radius: var(--radius-full);
+      font-size: var(--text-xs);
+      font-weight: 600;
+    }
+    
+    .pricing-badge {
+      display: inline-block;
+      padding: var(--space-1) var(--space-3);
+      background: var(--gray-100);
+      color: var(--gray-700);
+      border-radius: var(--radius-full);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      margin-bottom: var(--space-4);
+    }
+    
+    .pricing-card.featured .pricing-badge {
+      background: var(--primary-100);
+      color: var(--primary-700);
+    }
+    
+    .pricing-title {
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      margin-bottom: var(--space-2);
+    }
+    
+    .pricing-desc {
+      color: var(--gray-600);
+      margin-bottom: var(--space-6);
+    }
+    
+    .pricing-price {
+      margin-bottom: var(--space-6);
+    }
+    
+    .pricing-amount {
+      font-size: var(--text-5xl);
+      font-weight: 700;
+      color: var(--gray-900);
+    }
+    
+    .pricing-period {
+      font-size: var(--text-lg);
+      color: var(--gray-500);
+    }
+    
+    .pricing-features {
+      list-style: none;
+      margin-bottom: var(--space-8);
+    }
+    
+    .pricing-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-3);
+      padding: var(--space-2) 0;
+      color: var(--gray-700);
+    }
+    
+    .pricing-features li svg {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      color: var(--success-500);
+      margin-top: 2px;
+    }
+    
+    .faq-section {
+      max-width: 800px;
+      margin: var(--space-16) auto 0;
+    }
+    
+    .faq-item {
+      border-bottom: 1px solid var(--gray-200);
+    }
+    
+    .faq-question {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-4) 0;
+      background: none;
+      border: none;
+      font-size: var(--text-base);
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      color: var(--gray-900);
+    }
+    
+    .faq-question svg {
+      transition: transform var(--transition-fast);
+    }
+    
+    .faq-item.open .faq-question svg {
+      transform: rotate(180deg);
+    }
+    
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height var(--transition-base);
+    }
+    
+    .faq-item.open .faq-answer {
+      max-height: 200px;
+    }
+    
+    .faq-answer p {
+      padding-bottom: var(--space-4);
+      color: var(--gray-600);
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container flex items-center justify-between">
+      <a href="../../index.html" class="navbar-brand">NoJuniors</a>
+      
+      <button class="navbar-toggle" onclick="toggleNavbar()">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+      
+      <ul class="navbar-nav">
+        <li><a href="como-funciona.html" class="navbar-link">Cómo funciona</a></li>
+        <li><a href="precios.html" class="navbar-link active">Precios</a></li>
+        <li><a href="faq.html" class="navbar-link">FAQ</a></li>
+        <li><a href="contacto.html" class="navbar-link">Contacto</a></li>
+        <li><a href="../auth/login.html" class="btn btn-secondary">Iniciar sesión</a></li>
+        <li><a href="../auth/registro.html" class="btn btn-primary">Regístrate</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <h1 class="mb-4">Precios simples y transparentes</h1>
+      <p class="text-lg text-gray-600" style="max-width: 600px; margin: 0 auto;">
+        Gratis para juniors. Precio fijo para empresas. Sin sorpresas ni costes ocultos.
+      </p>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section class="section">
+    <div class="container">
+      <div class="pricing-grid">
+        <!-- Junior Plan -->
+        <div class="pricing-card">
+          <span class="pricing-badge">Para Juniors</span>
+          <h3 class="pricing-title">Gratis</h3>
+          <p class="pricing-desc">Todo lo que necesitas para conseguir tu primera experiencia profesional.</p>
+          
+          <div class="pricing-price">
+            <span class="pricing-amount">€0</span>
+            <span class="pricing-period">/ siempre</span>
+          </div>
+          
+          <ul class="pricing-features">
+            <li>
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+              <span>Perfil profesional completo</span>
+            </li>
+            <li>
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+              <span>Acceso ilimitado a proyectos</span>
+            </li>
+            <li>
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+              <span>Match score personalizado</span>
+            </li>
+            <li>
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+              <span>Tracking de progreso</span>
+            </li>
+            <li>
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+              <span>Certificación verificada al completar</span>
+            </li>
+            <li>
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+              <span>Acceso al pool de talento</span>
+            </li>
+          </ul>
+          
+          <a href="../auth/registro.html?type=junior" class="btn btn-secondary w-full">Empezar gratis</a>
+        </div>
+        
+        <!-- Empresa Plan -->
+        <div class="pricing-card featured">
+          <span class="pricing-badge">Para Empresas</span>
+          <h3 class="pricing-title">Apprenticeship</h3>
+          <p class="pricing-desc">Talento pre-vetado para tus proyectos a una fracción del coste.</p>
+          
+          <div class="pricing-price">
+            <span class="pricing-amount">€300-400</span>
+            <span class="pricing-period">/ mes por junior</span>
+          </div>
+          
+          <ul class="pricing-features">
+            <li>
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+              <span>Publicación ilimitada de proyectos</span>
+            </li>
+            <li>
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+              <span>Juniors pre-vetados con assessment</span>
+            </li>
+            <li>
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+              <span>Match score y recomendaciones</span>
+            </li>
+            <li>
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+              <span>Panel de gestión completo</span>
+            </li>
+            <li>
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+              <span>Tracking de hitos y progreso</span>
+            </li>
+            <li>
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+              <span>Sin fee de contratación al finalizar</span>
+            </li>
+            <li>
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+              <span>Soporte prioritario</span>
+            </li>
+          </ul>
+          
+          <a href="../auth/registro.html?type=empresa" class="btn btn-primary w-full">Publicar proyecto</a>
+        </div>
+      </div>
+      
+      <!-- Pricing FAQ -->
+      <div class="faq-section">
+        <h3 class="text-center mb-8">Preguntas frecuentes sobre precios</h3>
+        
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>¿Cuándo empiezo a pagar como empresa?</span>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Solo empiezas a pagar cuando aceptas a un junior y comienza el apprenticeship. Registrarte, publicar proyectos y revisar aplicantes es completamente gratis.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>¿Qué incluye el precio mensual?</span>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>El precio incluye todo: acceso a la plataforma, herramientas de tracking, sistema de hitos, chat con el junior, soporte y la certificación al finalizar. No hay costes adicionales.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>¿Hay fee si contrato al junior después?</span>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>No, si decides contratar al junior después del apprenticeship, no hay ningún fee adicional. Ya has invertido en su formación, es justo que puedas incorporarlo sin costes extra.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>¿Puedo cancelar en cualquier momento?</span>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>El apprenticeship tiene una duración acordada (3-6 meses), pero si hay problemas graves podemos negociar una finalización anticipada. Contacta con nuestro equipo de soporte.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>¿Por qué la variación de €300-400?</span>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>El precio varía según las horas semanales y duración del proyecto. Proyectos de 10h/semana cuestan €300/mes, mientras que proyectos de 20h/semana cuestan €400/mes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" style="background: var(--gray-100);">
+    <div class="container text-center">
+      <h2 class="mb-4">¿Tienes más preguntas?</h2>
+      <p class="text-gray-600 mb-8">Nuestro equipo está listo para ayudarte a encontrar la mejor solución para tu situación.</p>
+      <a href="contacto.html" class="btn btn-primary btn-lg">Contactar</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <p class="text-sm">© 2024 NoJuniors. Todos los derechos reservados.</p>
+        <div class="flex gap-4">
+          <a href="terminos.html" class="footer-link text-sm">Términos</a>
+          <a href="privacidad.html" class="footer-link text-sm">Privacidad</a>
+          <a href="contacto.html" class="footer-link text-sm">Contacto</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../js/mockdata.js"></script>
+  <script>
+    function toggleFaq(button) {
+      const item = button.closest('.faq-item');
+      item.classList.toggle('open');
+    }
+  </script>
+</body>
+</html>

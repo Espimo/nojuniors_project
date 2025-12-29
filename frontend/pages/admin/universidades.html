@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Universidades Partner - Admin NoJuniors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <style>
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-6);
+    }
+    
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-4);
+      margin-bottom: var(--space-6);
+    }
+    
+    @media (max-width: 1024px) {
+      .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    .stat-card {
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      text-align: center;
+    }
+    
+    .stat-value {
+      font-size: var(--text-2xl);
+      font-weight: 700;
+    }
+    
+    .stat-label {
+      font-size: var(--text-sm);
+      color: var(--gray-600);
+    }
+    
+    .universities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+      gap: var(--space-6);
+    }
+    
+    @media (max-width: 640px) {
+      .universities-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .university-card {
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      transition: all 0.2s;
+    }
+    
+    .university-card:hover {
+      border-color: var(--primary-300);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .university-header {
+      padding: var(--space-6);
+      display: flex;
+      gap: var(--space-4);
+      align-items: flex-start;
+    }
+    
+    .university-logo {
+      width: 70px;
+      height: 70px;
+      border-radius: var(--radius-xl);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    
+    .university-info {
+      flex: 1;
+    }
+    
+    .university-name {
+      font-size: var(--text-lg);
+      font-weight: 600;
+      margin-bottom: var(--space-1);
+    }
+    
+    .university-location {
+      font-size: var(--text-sm);
+      color: var(--gray-600);
+      margin-bottom: var(--space-2);
+    }
+    
+    .partnership-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+      padding: var(--space-1) var(--space-2);
+      border-radius: var(--radius-full);
+      font-size: var(--text-xs);
+      font-weight: 500;
+    }
+    
+    .partnership-badge.active {
+      background: var(--success-100);
+      color: var(--success-700);
+    }
+    
+    .partnership-badge.pending {
+      background: var(--warning-100);
+      color: var(--warning-700);
+    }
+    
+    .partnership-badge.expired {
+      background: var(--error-100);
+      color: var(--error-700);
+    }
+    
+    .university-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-3);
+      padding: var(--space-4) var(--space-6);
+      background: var(--gray-50);
+    }
+    
+    .uni-stat {
+      text-align: center;
+    }
+    
+    .uni-stat-value {
+      font-size: var(--text-xl);
+      font-weight: 700;
+      color: var(--primary-600);
+    }
+    
+    .uni-stat-label {
+      font-size: var(--text-xs);
+      color: var(--gray-600);
+    }
+    
+    .university-footer {
+      padding: var(--space-4) var(--space-6);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--gray-100);
+    }
+    
+    .agreement-info {
+      font-size: var(--text-sm);
+      color: var(--gray-600);
+    }
+    
+    .agreement-info strong {
+      color: var(--gray-900);
+    }
+    
+    .action-buttons {
+      display: flex;
+      gap: var(--space-2);
+    }
+    
+    .admin-badge {
+      background: var(--error-100);
+      color: var(--error-700);
+      padding: var(--space-1) var(--space-2);
+      border-radius: var(--radius-md);
+      font-size: var(--text-xs);
+      font-weight: 600;
+    }
+    
+    .filters-bar {
+      display: flex;
+      gap: var(--space-4);
+      margin-bottom: var(--space-6);
+      flex-wrap: wrap;
+    }
+    
+    .search-box {
+      flex: 1;
+      min-width: 250px;
+      position: relative;
+    }
+    
+    .search-box input {
+      width: 100%;
+      padding: var(--space-3) var(--space-4) var(--space-3) var(--space-10);
+      border: 1px solid var(--gray-300);
+      border-radius: var(--radius-lg);
+    }
+    
+    .search-box svg {
+      position: absolute;
+      left: var(--space-3);
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gray-400);
+    }
+    
+    .filter-select {
+      padding: var(--space-3) var(--space-4);
+      border: 1px solid var(--gray-300);
+      border-radius: var(--radius-lg);
+      background: white;
+    }
+    
+    /* Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-4);
+    }
+    
+    .modal-overlay.open {
+      display: flex;
+    }
+    
+    .modal {
+      background: white;
+      border-radius: var(--radius-xl);
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-6);
+      border-bottom: 1px solid var(--gray-100);
+    }
+    
+    .modal-title {
+      font-size: var(--text-xl);
+      font-weight: 600;
+    }
+    
+    .modal-body {
+      padding: var(--space-6);
+    }
+    
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: var(--space-3);
+      padding: var(--space-6);
+      border-top: 1px solid var(--gray-100);
+    }
+    
+    .form-group {
+      margin-bottom: var(--space-4);
+    }
+    
+    .form-label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: var(--space-2);
+    }
+    
+    .form-input {
+      width: 100%;
+      padding: var(--space-3);
+      border: 1px solid var(--gray-300);
+      border-radius: var(--radius-lg);
+    }
+    
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-4);
+    }
+    
+    .careers-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-top: var(--space-3);
+    }
+    
+    .career-tag {
+      padding: var(--space-1) var(--space-2);
+      background: var(--primary-100);
+      color: var(--primary-700);
+      border-radius: var(--radius-md);
+      font-size: var(--text-xs);
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <button class="btn-icon btn-ghost" onclick="toggleSidebar()">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+        <a href="dashboard.html" class="navbar-brand">NoJuniors</a>
+        <span class="admin-badge">Admin</span>
+      </div>
+      
+      <div class="flex items-center gap-4">
+        <div class="dropdown">
+          <button class="flex items-center gap-2" onclick="toggleDropdown(event)">
+            <div class="avatar" style="background: var(--error-100); color: var(--error-700);">AD</div>
+            <span class="text-sm font-medium hidden md:inline">Admin</span>
+          </button>
+          <div class="dropdown-menu">
+            <a href="settings.html" class="dropdown-item">Configuración</a>
+            <div class="dropdown-divider"></div>
+            <a href="#" class="dropdown-item" onclick="logout()">Cerrar sesión</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <li class="sidebar-section">Principal</li>
+      <li><a href="dashboard.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </a></li>
+      
+      <li class="sidebar-section">Usuarios</li>
+      <li><a href="juniors.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Juniors
+      </a></li>
+      <li><a href="empresas.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+        Empresas
+      </a></li>
+      
+      <li class="sidebar-section">Contenido</li>
+      <li><a href="proyectos.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        Proyectos
+      </a></li>
+      <li><a href="apprenticeships.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+        Apprenticeships
+      </a></li>
+      
+      <li class="sidebar-section">Partners</li>
+      <li><a href="universidades.html" class="sidebar-link active">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        Universidades
+      </a></li>
+      
+      <li class="sidebar-section">Sistema</li>
+      <li><a href="settings.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Configuración
+      </a></li>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Page Header -->
+    <div class="page-header">
+      <div>
+        <h1>Universidades Partner</h1>
+        <p class="text-gray-600">Gestiona las colaboraciones con universidades españolas</p>
+      </div>
+      <button class="btn btn-primary" onclick="openAddModal()">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Añadir universidad
+      </button>
+    </div>
+    
+    <!-- Stats Row -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-value" style="color: var(--primary-600);">23</div>
+        <div class="stat-label">Universidades partner</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" style="color: var(--success-600);">2,458</div>
+        <div class="stat-label">Estudiantes verificados</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" style="color: var(--secondary-600);">187</div>
+        <div class="stat-label">Carreras disponibles</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" style="color: var(--warning-600);">3</div>
+        <div class="stat-label">Acuerdos por renovar</div>
+      </div>
+    </div>
+    
+    <!-- Filters -->
+    <div class="filters-bar">
+      <div class="search-box">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" placeholder="Buscar universidad...">
+      </div>
+      <select class="filter-select">
+        <option value="">Todos los estados</option>
+        <option value="active">Partnership activo</option>
+        <option value="pending">Pendiente</option>
+        <option value="expired">Expirado</option>
+      </select>
+      <select class="filter-select">
+        <option value="">Todas las comunidades</option>
+        <option value="madrid">Madrid</option>
+        <option value="cataluna">Cataluña</option>
+        <option value="andalucia">Andalucía</option>
+        <option value="valencia">Comunidad Valenciana</option>
+        <option value="pais_vasco">País Vasco</option>
+      </select>
+    </div>
+    
+    <!-- Universities Grid -->
+    <div class="universities-grid">
+      <!-- UCM -->
+      <div class="university-card">
+        <div class="university-header">
+          <div class="university-logo" style="background: var(--primary-100); color: var(--primary-700);">UCM</div>
+          <div class="university-info">
+            <h3 class="university-name">Universidad Complutense de Madrid</h3>
+            <p class="university-location">📍 Madrid, Comunidad de Madrid</p>
+            <span class="partnership-badge active">✓ Partnership activo</span>
+          </div>
+        </div>
+        <div class="university-stats">
+          <div class="uni-stat">
+            <div class="uni-stat-value">542</div>
+            <div class="uni-stat-label">Estudiantes</div>
+          </div>
+          <div class="uni-stat">
+            <div class="uni-stat-value">89</div>
+            <div class="uni-stat-label">Apprenticeships</div>
+          </div>
+          <div class="uni-stat">
+            <div class="uni-stat-value">24</div>
+            <div class="uni-stat-label">Carreras</div>
+          </div>
+        </div>
+        <div class="university-footer">
+          <div class="agreement-info">
+            Acuerdo hasta: <strong>31 Dic 2025</strong>
+          </div>
+          <div class="action-buttons">
+            <button class="btn btn-secondary btn-sm" onclick="viewUniversity(1)">Ver detalles</button>
+            <button class="btn btn-primary btn-sm" onclick="editUniversity(1)">Editar</button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- UPM -->
+      <div class="university-card">
+        <div class="university-header">
+          <div class="university-logo" style="background: var(--secondary-100); color: var(--secondary-700);">UPM</div>
+          <div class="university-info">
+            <h3 class="university-name">Universidad Politécnica de Madrid</h3>
+            <p class="university-location">📍 Madrid, Comunidad de Madrid</p>
+            <span class="partnership-badge active">✓ Partnership activo</span>
+          </div>
+        </div>
+        <div class="university-stats">
+          <div class="uni-stat">
+            <div class="uni-stat-value">687</div>
+            <div class="uni-stat-label">Estudiantes</div>
+          </div>
+          <div class="uni-stat">
+            <div class="uni-stat-value">124</div>
+            <div class="uni-stat-label">Apprenticeships</div>
+          </div>
+          <div class="uni-stat">
+            <div class="uni-stat-value">18</div>
+            <div class="uni-stat-label">Carreras</div>
+          </div>
+        </div>
+        <div class="university-footer">
+          <div class="agreement-info">
+            Acuerdo hasta: <strong>30 Jun 2026</strong>
+          </div>
+          <div class="action-buttons">
+            <button class="btn btn-secondary btn-sm" onclick="viewUniversity(2)">Ver detalles</button>
+            <button class="btn btn-primary btn-sm" onclick="editUniversity(2)">Editar</button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- UAM -->
+      <div class="university-card">
+        <div class="university-header">
+          <div class="university-logo" style="background: var(--success-100); color: var(--success-700);">UAM</div>
+          <div class="university-info">
+            <h3 class="university-name">Universidad Autónoma de Madrid</h3>
+            <p class="university-location">📍 Madrid, Comunidad de Madrid</p>
+            <span class="partnership-badge active">✓ Partnership activo</span>
+          </div>
+        </div>
+        <div class="university-stats">
+          <div class="uni-stat">
+            <div class="uni-stat-value">423</div>
+            <div class="uni-stat-label">Estudiantes</div>
+          </div>
+          <div class="uni-stat">
+            <div class="uni-stat-value">76</div>
+            <div class="uni-stat-label">Apprenticeships</div>
+          </div>
+          <div class="uni-stat">
+            <div class="uni-stat-value">22</div>
+            <div class="uni-stat-label">Carreras</div>
+          </div>
+        </div>
+        <div class="university-footer">
+          <div class="agreement-info">
+            Acuerdo hasta: <strong>15 Sep 2025</strong>
+          </div>
+          <div class="action-buttons">
+            <button class="btn btn-secondary btn-sm" onclick="viewUniversity(3)">Ver detalles</button>
+            <button class="btn btn-primary btn-sm" onclick="editUniversity(3)">Editar</button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- UB -->
+      <div class="university-card">
+        <div class="university-header">
+          <div class="university-logo" style="background: var(--warning-100); color: var(--warning-700);">UB</div>
+          <div class="university-info">
+            <h3 class="university-name">Universitat de Barcelona</h3>
+            <p class="university-location">📍 Barcelona, Cataluña</p>
+            <span class="partnership-badge pending">⏳ Renovación pendiente</span>
+          </div>
+        </div>
+        <div class="university-stats">
+          <div class="uni-stat">
+            <div class="uni-stat-value">312</div>
+            <div class="uni-stat-label">Estudiantes</div>
+          </div>
+          <div class="uni-stat">
+            <div class="uni-stat-value">58</div>
+            <div class="uni-stat-label">Apprenticeships</div>
+          </div>
+          <div class="uni-stat">
+            <div class="uni-stat-value">19</div>
+            <div class="uni-stat-label">Carreras</div>
+          </div>
+        </div>
+        <div class="university-footer">
+          <div class="agreement-info" style="color: var(--warning-600);">
+            ⚠️ Expira: <strong>28 Feb 2025</strong>
+          </div>
+          <div class="action-buttons">
+            <button class="btn btn-warning btn-sm" onclick="renewAgreement(4)">Renovar</button>
+            <button class="btn btn-secondary btn-sm" onclick="viewUniversity(4)">Ver</button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- UC3M -->
+      <div class="university-card">
+        <div class="university-header">
+          <div class="university-logo" style="background: var(--primary-100); color: var(--primary-700);">UC3M</div>
+          <div class="university-info">
+            <h3 class="university-name">Universidad Carlos III de Madrid</h3>
+            <p class="university-location">📍 Getafe, Comunidad de Madrid</p>
+            <span class="partnership-badge active">✓ Partnership activo</span>
+          </div>
+        </div>
+        <div class="university-stats">
+          <div class="uni-stat">
+            <div class="uni-stat-value">256</div>
+            <div class="uni-stat-label">Estudiantes</div>
+          </div>
+          <div class="uni-stat">
+            <div class="uni-stat-value">45</div>
+            <div class="uni-stat-label">Apprenticeships</div>
+          </div>
+          <div class="uni-stat">
+            <div class="uni-stat-value">15</div>
+            <div class="uni-stat-label">Carreras</div>
+          </div>
+        </div>
+        <div class="university-footer">
+          <div class="agreement-info">
+            Acuerdo hasta: <strong>30 Nov 2025</strong>
+          </div>
+          <div class="action-buttons">
+            <button class="btn btn-secondary btn-sm" onclick="viewUniversity(5)">Ver detalles</button>
+            <button class="btn btn-primary btn-sm" onclick="editUniversity(5)">Editar</button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- UPF -->
+      <div class="university-card">
+        <div class="university-header">
+          <div class="university-logo" style="background: var(--error-100); color: var(--error-700);">UPF</div>
+          <div class="university-info">
+            <h3 class="university-name">Universitat Pompeu Fabra</h3>
+            <p class="university-location">📍 Barcelona, Cataluña</p>
+            <span class="partnership-badge expired">✗ Acuerdo expirado</span>
+          </div>
+        </div>
+        <div class="university-stats">
+          <div class="uni-stat">
+            <div class="uni-stat-value">89</div>
+            <div class="uni-stat-label">Estudiantes</div>
+          </div>
+          <div class="uni-stat">
+            <div class="uni-stat-value">12</div>
+            <div class="uni-stat-label">Apprenticeships</div>
+          </div>
+          <div class="uni-stat">
+            <div class="uni-stat-value">11</div>
+            <div class="uni-stat-label">Carreras</div>
+          </div>
+        </div>
+        <div class="university-footer">
+          <div class="agreement-info" style="color: var(--error-600);">
+            ❌ Expiró: <strong>31 Dic 2024</strong>
+          </div>
+          <div class="action-buttons">
+            <button class="btn btn-primary btn-sm" onclick="renewAgreement(6)">Reactivar</button>
+            <button class="btn btn-secondary btn-sm" onclick="viewUniversity(6)">Ver</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Add/Edit Modal -->
+  <div class="modal-overlay" id="addModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title">Añadir Universidad Partner</h2>
+        <button class="btn-icon btn-ghost" onclick="closeModal()">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Nombre de la universidad</label>
+          <input type="text" class="form-input" placeholder="Ej: Universidad de Salamanca">
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Ciudad</label>
+            <input type="text" class="form-input" placeholder="Ej: Salamanca">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Comunidad Autónoma</label>
+            <select class="form-input">
+              <option value="">Seleccionar...</option>
+              <option>Andalucía</option>
+              <option>Aragón</option>
+              <option>Asturias</option>
+              <option>Baleares</option>
+              <option>Canarias</option>
+              <option>Cantabria</option>
+              <option>Castilla-La Mancha</option>
+              <option>Castilla y León</option>
+              <option>Cataluña</option>
+              <option>Extremadura</option>
+              <option>Galicia</option>
+              <option>La Rioja</option>
+              <option>Madrid</option>
+              <option>Murcia</option>
+              <option>Navarra</option>
+              <option>País Vasco</option>
+              <option>Valencia</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Fecha inicio acuerdo</label>
+            <input type="date" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Fecha fin acuerdo</label>
+            <input type="date" class="form-input">
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">Contacto principal</label>
+          <input type="email" class="form-input" placeholder="email@universidad.es">
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">Carreras incluidas en el acuerdo</label>
+          <div class="careers-list">
+            <span class="career-tag">Informática ✕</span>
+            <span class="career-tag">ADE ✕</span>
+            <span class="career-tag">Marketing ✕</span>
+            <button class="btn btn-secondary btn-sm">+ Añadir carrera</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+        <button class="btn btn-primary" onclick="saveUniversity()">Guardar universidad</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../js/mockdata.js"></script>
+  <script>
+    function openAddModal() {
+      document.getElementById('addModal').classList.add('open');
+    }
+    
+    function closeModal() {
+      document.getElementById('addModal').classList.remove('open');
+    }
+    
+    function viewUniversity(id) {
+      showToast('Abriendo detalles de universidad...', 'info');
+    }
+    
+    function editUniversity(id) {
+      document.getElementById('addModal').classList.add('open');
+      // Would populate form with existing data
+    }
+    
+    function renewAgreement(id) {
+      showToast('Iniciando proceso de renovación...', 'info');
+    }
+    
+    function saveUniversity() {
+      showToast('Universidad guardada correctamente', 'success');
+      closeModal();
+    }
+    
+    // Auto-login as admin for demo
+    const adminUser = MOCK_DATA.users.admins[0];
+    setCurrentUser(adminUser);
+  </script>
+</body>
+</html>

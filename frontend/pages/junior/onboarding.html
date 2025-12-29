@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Completar perfil - NoJuniors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <style>
+    .onboarding-layout {
+      min-height: 100vh;
+      display: flex;
+    }
+    
+    .onboarding-sidebar {
+      width: 320px;
+      background: linear-gradient(135deg, var(--primary-600), var(--secondary-600));
+      color: white;
+      padding: var(--space-8);
+      display: flex;
+      flex-direction: column;
+    }
+    
+    @media (max-width: 1024px) {
+      .onboarding-sidebar {
+        display: none;
+      }
+    }
+    
+    .onboarding-logo {
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      margin-bottom: var(--space-8);
+    }
+    
+    .onboarding-steps {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      flex: 1;
+    }
+    
+    .onboarding-step {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-4);
+      padding: var(--space-4) 0;
+      opacity: 0.6;
+    }
+    
+    .onboarding-step.active {
+      opacity: 1;
+    }
+    
+    .onboarding-step.completed {
+      opacity: 0.8;
+    }
+    
+    .step-number {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    
+    .onboarding-step.active .step-number {
+      background: white;
+      color: var(--primary-600);
+    }
+    
+    .onboarding-step.completed .step-number {
+      background: var(--success-500);
+    }
+    
+    .step-content h4 {
+      color: white;
+      margin-bottom: var(--space-1);
+    }
+    
+    .step-content p {
+      font-size: var(--text-sm);
+      opacity: 0.8;
+    }
+    
+    .onboarding-main {
+      flex: 1;
+      padding: var(--space-8);
+      background: var(--gray-50);
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .onboarding-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-8);
+    }
+    
+    .onboarding-progress {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+    
+    .progress-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--gray-300);
+    }
+    
+    .progress-dot.active {
+      background: var(--primary-600);
+    }
+    
+    .progress-dot.completed {
+      background: var(--success-500);
+    }
+    
+    .onboarding-content {
+      flex: 1;
+      max-width: 700px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    
+    .onboarding-card {
+      background: white;
+      border-radius: var(--radius-2xl);
+      padding: var(--space-8);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .onboarding-title {
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      margin-bottom: var(--space-2);
+    }
+    
+    .onboarding-description {
+      color: var(--gray-600);
+      margin-bottom: var(--space-8);
+    }
+    
+    .step-content-wrapper {
+      display: none;
+    }
+    
+    .step-content-wrapper.active {
+      display: block;
+    }
+    
+    .skill-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-bottom: var(--space-4);
+    }
+    
+    .skill-option {
+      padding: var(--space-2) var(--space-4);
+      border: 2px solid var(--gray-200);
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: var(--text-sm);
+    }
+    
+    .skill-option:hover {
+      border-color: var(--primary-300);
+    }
+    
+    .skill-option.selected {
+      background: var(--primary-50);
+      border-color: var(--primary-600);
+      color: var(--primary-700);
+    }
+    
+    .availability-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-4);
+    }
+    
+    @media (max-width: 640px) {
+      .availability-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .availability-option {
+      padding: var(--space-4);
+      border: 2px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+    }
+    
+    .availability-option:hover {
+      border-color: var(--primary-300);
+    }
+    
+    .availability-option.selected {
+      background: var(--primary-50);
+      border-color: var(--primary-600);
+    }
+    
+    .availability-option h4 {
+      margin-bottom: var(--space-1);
+    }
+    
+    .availability-option p {
+      font-size: var(--text-sm);
+      color: var(--gray-600);
+    }
+    
+    .navigation-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: var(--space-8);
+    }
+    
+    .profile-preview {
+      background: var(--gray-50);
+      border-radius: var(--radius-xl);
+      padding: var(--space-6);
+      text-align: center;
+    }
+    
+    .profile-preview-avatar {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--primary-500), var(--secondary-500));
+      border-radius: 50%;
+      margin: 0 auto var(--space-4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: var(--text-2xl);
+      font-weight: 700;
+    }
+    
+    .language-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      padding: var(--space-4);
+      background: var(--gray-50);
+      border-radius: var(--radius-lg);
+      margin-bottom: var(--space-3);
+    }
+    
+    .language-item select {
+      flex: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="onboarding-layout">
+    <!-- Sidebar -->
+    <aside class="onboarding-sidebar">
+      <div class="onboarding-logo">NoJuniors</div>
+      
+      <ul class="onboarding-steps">
+        <li class="onboarding-step active" data-step="1">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h4>Información básica</h4>
+            <p>Cuéntanos sobre ti y tu universidad</p>
+          </div>
+        </li>
+        <li class="onboarding-step" data-step="2">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h4>Skills y experiencia</h4>
+            <p>Selecciona tus habilidades y nivel</p>
+          </div>
+        </li>
+        <li class="onboarding-step" data-step="3">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h4>Perfil público</h4>
+            <p>Configura cómo te verán las empresas</p>
+          </div>
+        </li>
+      </ul>
+      
+      <div style="padding-top: var(--space-8); border-top: 1px solid rgba(255,255,255,0.2);">
+        <p class="text-sm" style="opacity: 0.8;">¿Necesitas ayuda?</p>
+        <a href="../public/contacto.html" style="color: white; text-decoration: underline;">Contacta con soporte</a>
+      </div>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="onboarding-main">
+      <div class="onboarding-header">
+        <a href="dashboard.html" class="btn btn-ghost btn-sm">← Volver al dashboard</a>
+        <div class="onboarding-progress">
+          <div class="progress-dot active" data-dot="1"></div>
+          <div class="progress-dot" data-dot="2"></div>
+          <div class="progress-dot" data-dot="3"></div>
+        </div>
+      </div>
+      
+      <div class="onboarding-content">
+        <div class="onboarding-card">
+          <!-- Step 1: Basic Info -->
+          <div class="step-content-wrapper active" data-content="1">
+            <h2 class="onboarding-title">Información básica</h2>
+            <p class="onboarding-description">Empecemos con lo básico. Esta información nos ayuda a conectarte con las empresas adecuadas.</p>
+            
+            <form id="step1Form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label required">Nombre</label>
+                  <input type="text" class="form-input" id="firstName" value="María" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label required">Apellidos</label>
+                  <input type="text" class="form-input" id="lastName" value="García López" required>
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label required">Universidad</label>
+                <select class="form-select" id="university" required>
+                  <option value="">Selecciona tu universidad</option>
+                  <option value="uc3m" selected>Universidad Carlos III de Madrid</option>
+                  <option value="upm">Universidad Politécnica de Madrid</option>
+                  <option value="ucm">Universidad Complutense de Madrid</option>
+                  <option value="uab">Universitat Autònoma de Barcelona</option>
+                  <option value="upf">Universitat Pompeu Fabra</option>
+                  <option value="uv">Universitat de València</option>
+                  <option value="us">Universidad de Sevilla</option>
+                  <option value="other">Otra universidad</option>
+                </select>
+              </div>
+              
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label required">Grado/Carrera</label>
+                  <input type="text" class="form-input" id="degree" value="Ingeniería Informática" placeholder="Ej: Ingeniería Informática" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label required">Año académico</label>
+                  <select class="form-select" id="academicYear" required>
+                    <option value="">Selecciona año</option>
+                    <option value="1">1º año</option>
+                    <option value="2">2º año</option>
+                    <option value="3" selected>3º año</option>
+                    <option value="4">4º año</option>
+                    <option value="5">5º año</option>
+                    <option value="master">Máster</option>
+                    <option value="graduated">Recién graduado</option>
+                  </select>
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">LinkedIn (opcional)</label>
+                <input type="url" class="form-input" id="linkedin" placeholder="https://linkedin.com/in/tu-perfil">
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">GitHub (opcional)</label>
+                <input type="url" class="form-input" id="github" placeholder="https://github.com/tu-usuario">
+              </div>
+            </form>
+          </div>
+          
+          <!-- Step 2: Skills -->
+          <div class="step-content-wrapper" data-content="2">
+            <h2 class="onboarding-title">Skills y experiencia</h2>
+            <p class="onboarding-description">Selecciona las tecnologías y habilidades que dominas. Esto nos ayuda a encontrar proyectos que encajen contigo.</p>
+            
+            <form id="step2Form">
+              <div class="form-group">
+                <label class="form-label required">Área principal de interés</label>
+                <select class="form-select" id="mainArea" required>
+                  <option value="">Selecciona un área</option>
+                  <option value="frontend" selected>Frontend Development</option>
+                  <option value="backend">Backend Development</option>
+                  <option value="fullstack">Full Stack Development</option>
+                  <option value="mobile">Mobile Development</option>
+                  <option value="data">Data Science / Analytics</option>
+                  <option value="design">UX/UI Design</option>
+                  <option value="devops">DevOps / Cloud</option>
+                  <option value="security">Cybersecurity</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label required">Tecnologías que dominas</label>
+                <p class="form-hint">Selecciona al menos 3 tecnologías</p>
+                <div class="skill-selector" id="skillSelector">
+                  <!-- Skills will be loaded via JS -->
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label required">Idiomas</label>
+                <div id="languagesList">
+                  <div class="language-item">
+                    <select class="form-select">
+                      <option value="spanish" selected>Español</option>
+                      <option value="english">Inglés</option>
+                      <option value="catalan">Catalán</option>
+                      <option value="french">Francés</option>
+                      <option value="german">Alemán</option>
+                      <option value="portuguese">Portugués</option>
+                    </select>
+                    <select class="form-select">
+                      <option value="native" selected>Nativo</option>
+                      <option value="fluent">Fluido</option>
+                      <option value="intermediate">Intermedio</option>
+                      <option value="basic">Básico</option>
+                    </select>
+                    <button type="button" class="btn btn-ghost btn-sm" disabled>×</button>
+                  </div>
+                  <div class="language-item">
+                    <select class="form-select">
+                      <option value="spanish">Español</option>
+                      <option value="english" selected>Inglés</option>
+                      <option value="catalan">Catalán</option>
+                      <option value="french">Francés</option>
+                      <option value="german">Alemán</option>
+                      <option value="portuguese">Portugués</option>
+                    </select>
+                    <select class="form-select">
+                      <option value="native">Nativo</option>
+                      <option value="fluent" selected>Fluido</option>
+                      <option value="intermediate">Intermedio</option>
+                      <option value="basic">Básico</option>
+                    </select>
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="this.parentElement.remove()">×</button>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="addLanguage()">+ Añadir idioma</button>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label required">Disponibilidad semanal</label>
+                <div class="availability-grid">
+                  <div class="availability-option" data-hours="10" onclick="selectAvailability(this)">
+                    <h4>10h/semana</h4>
+                    <p>Ideal para combinar con clases</p>
+                  </div>
+                  <div class="availability-option selected" data-hours="15" onclick="selectAvailability(this)">
+                    <h4>15h/semana</h4>
+                    <p>Equilibrio perfecto</p>
+                  </div>
+                  <div class="availability-option" data-hours="20" onclick="selectAvailability(this)">
+                    <h4>20h/semana</h4>
+                    <p>Para máxima experiencia</p>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+          
+          <!-- Step 3: Public Profile -->
+          <div class="step-content-wrapper" data-content="3">
+            <h2 class="onboarding-title">Tu perfil público</h2>
+            <p class="onboarding-description">Este es el último paso. Configura cómo te verán las empresas cuando revisen tu aplicación.</p>
+            
+            <form id="step3Form">
+              <div class="profile-preview mb-6">
+                <div class="profile-preview-avatar">MG</div>
+                <h3 class="font-semibold">María García López</h3>
+                <p class="text-sm text-gray-600">Universidad Carlos III de Madrid</p>
+                <p class="text-sm text-gray-500">3º Ingeniería Informática</p>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label required">Sobre ti</label>
+                <p class="form-hint">Escribe una breve descripción sobre ti, tus intereses y objetivos (150-500 caracteres)</p>
+                <textarea class="form-textarea" id="bio" rows="4" placeholder="Cuéntales a las empresas quién eres..." maxlength="500">Estudiante de Ingeniería Informática apasionada por el desarrollo frontend y la experiencia de usuario. Busco una oportunidad para aplicar mis conocimientos en proyectos reales y seguir aprendiendo de profesionales con experiencia.</textarea>
+                <p class="form-hint text-right"><span id="bioCount">0</span>/500</p>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">Portfolio / Web personal (opcional)</label>
+                <input type="url" class="form-input" id="portfolio" placeholder="https://tu-portfolio.com">
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label required">¿Cuándo podrías empezar?</label>
+                <select class="form-select" id="startDate" required>
+                  <option value="">Selecciona disponibilidad</option>
+                  <option value="immediate" selected>Inmediatamente</option>
+                  <option value="2weeks">En 2 semanas</option>
+                  <option value="1month">En 1 mes</option>
+                  <option value="next_semester">Próximo semestre</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label class="checkbox-container">
+                  <input type="checkbox" id="termsAccept" checked>
+                  <span class="checkmark"></span>
+                  <span>Acepto los <a href="../public/legal/terminos.html">términos y condiciones</a> y la <a href="../public/legal/privacidad.html">política de privacidad</a></span>
+                </label>
+              </div>
+              
+              <div class="form-group">
+                <label class="checkbox-container">
+                  <input type="checkbox" id="profilePublic" checked>
+                  <span class="checkmark"></span>
+                  <span>Hacer mi perfil visible para empresas</span>
+                </label>
+              </div>
+            </form>
+          </div>
+          
+          <!-- Navigation -->
+          <div class="navigation-buttons">
+            <button class="btn btn-secondary" id="prevBtn" onclick="prevStep()" style="visibility: hidden;">← Anterior</button>
+            <button class="btn btn-primary" id="nextBtn" onclick="nextStep()">Siguiente →</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../../js/mockdata.js"></script>
+  <script>
+    let currentStep = 1;
+    const totalSteps = 3;
+    const selectedSkills = ['JavaScript', 'React', 'CSS', 'HTML'];
+    
+    // Load skills
+    function loadSkills() {
+      const container = document.getElementById('skillSelector');
+      const allSkills = ['JavaScript', 'TypeScript', 'React', 'Vue.js', 'Angular', 'HTML', 'CSS', 'Sass', 'Tailwind', 'Node.js', 'Python', 'Java', 'SQL', 'MongoDB', 'Git', 'Docker', 'AWS', 'Figma', 'Adobe XD'];
+      
+      container.innerHTML = allSkills.map(skill => `
+        <span class="skill-option ${selectedSkills.includes(skill) ? 'selected' : ''}" onclick="toggleSkill(this, '${skill}')">${skill}</span>
+      `).join('');
+    }
+    
+    function toggleSkill(element, skill) {
+      element.classList.toggle('selected');
+      const index = selectedSkills.indexOf(skill);
+      if (index > -1) {
+        selectedSkills.splice(index, 1);
+      } else {
+        selectedSkills.push(skill);
+      }
+    }
+    
+    function selectAvailability(element) {
+      document.querySelectorAll('.availability-option').forEach(opt => opt.classList.remove('selected'));
+      element.classList.add('selected');
+    }
+    
+    function addLanguage() {
+      const container = document.getElementById('languagesList');
+      const newItem = document.createElement('div');
+      newItem.className = 'language-item';
+      newItem.innerHTML = `
+        <select class="form-select">
+          <option value="spanish">Español</option>
+          <option value="english">Inglés</option>
+          <option value="catalan">Catalán</option>
+          <option value="french">Francés</option>
+          <option value="german">Alemán</option>
+          <option value="portuguese">Portugués</option>
+        </select>
+        <select class="form-select">
+          <option value="native">Nativo</option>
+          <option value="fluent">Fluido</option>
+          <option value="intermediate">Intermedio</option>
+          <option value="basic">Básico</option>
+        </select>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="this.parentElement.remove()">×</button>
+      `;
+      container.appendChild(newItem);
+    }
+    
+    function updateStepUI() {
+      // Update sidebar steps
+      document.querySelectorAll('.onboarding-step').forEach((step, index) => {
+        const stepNum = index + 1;
+        step.classList.remove('active', 'completed');
+        if (stepNum === currentStep) {
+          step.classList.add('active');
+        } else if (stepNum < currentStep) {
+          step.classList.add('completed');
+        }
+      });
+      
+      // Update progress dots
+      document.querySelectorAll('.progress-dot').forEach((dot, index) => {
+        const dotNum = index + 1;
+        dot.classList.remove('active', 'completed');
+        if (dotNum === currentStep) {
+          dot.classList.add('active');
+        } else if (dotNum < currentStep) {
+          dot.classList.add('completed');
+        }
+      });
+      
+      // Update content
+      document.querySelectorAll('.step-content-wrapper').forEach((content, index) => {
+        content.classList.remove('active');
+        if (index + 1 === currentStep) {
+          content.classList.add('active');
+        }
+      });
+      
+      // Update buttons
+      document.getElementById('prevBtn').style.visibility = currentStep === 1 ? 'hidden' : 'visible';
+      document.getElementById('nextBtn').textContent = currentStep === totalSteps ? '✓ Completar perfil' : 'Siguiente →';
+    }
+    
+    function nextStep() {
+      if (currentStep < totalSteps) {
+        currentStep++;
+        updateStepUI();
+      } else {
+        // Complete onboarding
+        completeOnboarding();
+      }
+    }
+    
+    function prevStep() {
+      if (currentStep > 1) {
+        currentStep--;
+        updateStepUI();
+      }
+    }
+    
+    function completeOnboarding() {
+      // Update user data
+      const user = getCurrentUser();
+      if (user) {
+        user.onboardingCompleted = true;
+        setCurrentUser(user);
+      }
+      
+      // Show success and redirect
+      alert('¡Perfil completado! Ya puedes explorar y aplicar a proyectos.');
+      window.location.href = 'dashboard.html';
+    }
+    
+    // Bio counter
+    document.getElementById('bio')?.addEventListener('input', function() {
+      document.getElementById('bioCount').textContent = this.value.length;
+    });
+    
+    // Initialize
+    loadSkills();
+    updateStepUI();
+    
+    // Set initial bio count
+    const bioField = document.getElementById('bio');
+    if (bioField) {
+      document.getElementById('bioCount').textContent = bioField.value.length;
+    }
+  </script>
+</body>
+</html>

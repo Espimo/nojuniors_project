@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ - NoJuniors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <style>
+    .page-header {
+      background: linear-gradient(135deg, var(--primary-50), var(--secondary-50));
+      padding: var(--space-16) 0;
+      text-align: center;
+    }
+    
+    .section {
+      padding: var(--space-16) 0;
+    }
+    
+    .faq-tabs {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-4);
+      margin-bottom: var(--space-8);
+      flex-wrap: wrap;
+    }
+    
+    .faq-tab {
+      padding: var(--space-2) var(--space-6);
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-full);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--gray-600);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    
+    .faq-tab:hover {
+      border-color: var(--primary-300);
+    }
+    
+    .faq-tab.active {
+      background: var(--primary-600);
+      border-color: var(--primary-600);
+      color: white;
+    }
+    
+    .faq-content {
+      display: none;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .faq-content.active {
+      display: block;
+    }
+    
+    .faq-item {
+      background: white;
+      border-radius: var(--radius-lg);
+      margin-bottom: var(--space-4);
+      border: 1px solid var(--gray-200);
+      overflow: hidden;
+    }
+    
+    .faq-question {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-4) var(--space-6);
+      background: none;
+      border: none;
+      font-size: var(--text-base);
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      color: var(--gray-900);
+    }
+    
+    .faq-question:hover {
+      background: var(--gray-50);
+    }
+    
+    .faq-question svg {
+      transition: transform var(--transition-fast);
+      flex-shrink: 0;
+      margin-left: var(--space-4);
+    }
+    
+    .faq-item.open .faq-question svg {
+      transform: rotate(180deg);
+    }
+    
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height var(--transition-base);
+    }
+    
+    .faq-item.open .faq-answer {
+      max-height: 500px;
+    }
+    
+    .faq-answer-content {
+      padding: 0 var(--space-6) var(--space-4);
+      color: var(--gray-600);
+      line-height: 1.7;
+    }
+    
+    .contact-cta {
+      background: white;
+      border-radius: var(--radius-xl);
+      padding: var(--space-8);
+      text-align: center;
+      border: 1px solid var(--gray-200);
+      max-width: 600px;
+      margin: var(--space-12) auto 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container flex items-center justify-between">
+      <a href="../../index.html" class="navbar-brand">NoJuniors</a>
+      
+      <button class="navbar-toggle" onclick="toggleNavbar()">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+      
+      <ul class="navbar-nav">
+        <li><a href="como-funciona.html" class="navbar-link">Cómo funciona</a></li>
+        <li><a href="precios.html" class="navbar-link">Precios</a></li>
+        <li><a href="faq.html" class="navbar-link active">FAQ</a></li>
+        <li><a href="contacto.html" class="navbar-link">Contacto</a></li>
+        <li><a href="../auth/login.html" class="btn btn-secondary">Iniciar sesión</a></li>
+        <li><a href="../auth/registro.html" class="btn btn-primary">Regístrate</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <h1 class="mb-4">Preguntas Frecuentes</h1>
+      <p class="text-lg text-gray-600" style="max-width: 600px; margin: 0 auto;">
+        Encuentra respuestas a las preguntas más comunes sobre NoJuniors.
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="section">
+    <div class="container">
+      <div class="faq-tabs">
+        <button class="faq-tab active" onclick="showFaqTab('general')">General</button>
+        <button class="faq-tab" onclick="showFaqTab('juniors')">Para Juniors</button>
+        <button class="faq-tab" onclick="showFaqTab('empresas')">Para Empresas</button>
+        <button class="faq-tab" onclick="showFaqTab('apprenticeship')">Apprenticeship</button>
+        <button class="faq-tab" onclick="showFaqTab('pagos')">Pagos</button>
+      </div>
+      
+      <!-- General FAQ -->
+      <div id="faq-general" class="faq-content active">
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>¿Qué es NoJuniors?</span>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              NoJuniors es una plataforma que conecta estudiantes universitarios con PYMEs españolas para realizar apprenticeships remotos de 3-6 meses. Ayudamos a los juniors a ganar experiencia profesional real y a las empresas a acceder a talento pre-vetado a bajo coste.
+            </div>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>¿Qué es un apprenticeship?</span>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              Un apprenticeship es una experiencia de trabajo temporal (3-6 meses) donde un junior trabaja en proyectos reales de una empresa bajo la supervisión de un mentor. A diferencia de las prácticas tradicionales, tiene objetivos claros, hitos estructurados y termina con una certificación verificable.
+            </div>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>¿En qué áreas puedo encontrar proyectos?</span>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              Actualmente ofrecemos proyectos en cuatro áreas principales: Desarrollo de Software (Frontend, Backend, Full Stack), Data Analytics (Análisis de datos, BI, ML), Diseño UX/UI (Research, Diseño visual, Prototyping) y Marketing Digital (SEO, SEM, Social Media, Analytics).
+            </div>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>¿Los apprenticeships son remotos?</span>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              Sí, todos los apprenticeships son 100% remotos. Esto permite que juniors de cualquier parte de España puedan participar, y que las empresas accedan a un pool de talento más amplio sin limitaciones geográficas.
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Juniors FAQ -->
+      <div id="faq-juniors" class="faq-content">
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>¿Quién puede registrarse como junior?</span>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              Pueden registrarse estudiantes universitarios en sus últimos 2 años de carrera o recién graduados (menos de 1 año desde la graduación). Necesitas tener conocimientos básicos en el área a la que aplicas y disponibilidad de al menos 10 horas semanales.
+            </div>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>¿El registro es gratuito?</span>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              Sí, para juniors todo es completamente gratuito. Registrarte, completar tu perfil, aplicar a proyectos, realizar el apprenticeship y obtener tu certificación no tiene ningún coste.
+            </div>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>¿Cómo funciona el assessment?</span>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              El assessment consiste en 10 preguntas de opción múltiple sobre tu área de especialización y un ejercicio práctico básico. No es un examen difícil, sino una forma de validar que tienes los conocimientos mínimos para empezar. Puedes repetirlo si no lo superas a la primera.
+            </div>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>¿Recibo compensación económica?</span>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              Depende de la empresa. Algunas ofrecen compensación de €0-400/mes, otras ofrecen solo la experiencia. Cada proyecto indica claramente la compensación ofrecida. Aunque no haya compensación económica, obtienes experiencia real verificable, mentoría y certificación.
+            </div>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>¿Puedo compaginar el apprenticeship con mis estudios?</span>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              ¡Absolutamente! Los apprenticeships están diseñados para ser compatibles con tus estudios. Requieren entre 10-20 horas semanales y son completamente flexibles en horario. Tú organizas tu tiempo como mejor te convenga.
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Empresas FAQ -->
+      <div id="faq-empresas" class="faq-content">
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>¿Qué tipo de empresas pueden participar?</span>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              Principalmente trabajamos con PYMEs de 10-100 empleados en sectores como tecnología, consultoría, e-commerce y agencias. Necesitas poder asignar un mentor que dedique al menos 30 minutos semanales al junior y tener proyectos reales (no tareas inventadas).
+            </div>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>¿Cómo garantizáis la calidad de los juniors?</span>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              Todos los juniors pasan por un proceso de vetting que incluye: verificación de identidad y estudios, assessment de habilidades técnicas, revisión de perfil y CV, y match score basado en skills. Además, puedes revisar su portfolio y entrevistarles antes de aceptar.
+            </div>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>¿Qué pasa si el junior no cumple expectativas?</span>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              Primero, intentamos resolver cualquier problema mediante feedback y ajustes. Si aun así no funciona, puedes solicitar finalización anticipada del apprenticeship. Nuestro equipo media para encontrar la mejor solución para ambas partes.
+            </div>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>¿Cuánto tiempo necesita dedicar el mentor?</span>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              Recomendamos un mínimo de 30 minutos semanales de reunión one-on-one, más disponibilidad para responder dudas por chat. En total, no debería superar 1-2 horas semanales. El mentor no tiene que enseñar todo, sino guiar y revisar entregas.
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Apprenticeship FAQ -->
+      <div id="faq-apprenticeship" class="faq-content">
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>¿Cuántas horas semanales requiere?</span>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              Los apprenticeships requieren entre 10-20 horas semanales, dependiendo del proyecto. Cada proyecto especifica claramente las horas requeridas. Tú eliges los proyectos que encajen con tu disponibilidad.
+            </div>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>¿Cómo funciona el sistema de hitos?</span>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              Cada proyecto tiene entre 3-6 hitos definidos con objetivos claros y entregables específicos. El junior marca un hito como completado, la empresa lo revisa y aprueba (o pide cambios). Esto asegura progreso medible y feedback continuo.
+            </div>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>¿Qué incluye el certificado?</span>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              El certificado incluye: nombre del junior, empresa y proyecto, skills desarrolladas, duración y horas totales, descripción de logros, y un código QR para verificación. Las empresas pueden escanear y verificar la autenticidad online.
+            </div>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>¿Puedo hacer más de un apprenticeship?</span>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              Sí, puedes hacer tantos apprenticeships como quieras (uno a la vez). Cada uno suma a tu portfolio de experiencia y certificaciones. Muchos juniors hacen 2-3 apprenticeships en diferentes áreas o empresas antes de conseguir empleo.
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Pagos FAQ -->
+      <div id="faq-pagos" class="faq-content">
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>¿Cómo funcionan los pagos para empresas?</span>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              Al aceptar a un junior, añades un método de pago (tarjeta). Se cobra automáticamente cada mes mediante Stripe. Recibes factura automática por email. Puedes gestionar todo desde tu panel de facturación.
+            </div>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>¿Qué métodos de pago aceptáis?</span>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              Aceptamos todas las tarjetas de crédito y débito principales (Visa, Mastercard, American Express) a través de Stripe. También SEPA Direct Debit para empresas europeas.
+            </div>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>¿Las facturas tienen IVA?</span>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              Sí, los precios indicados son sin IVA. Se añade el 21% de IVA correspondiente. Si eres empresa con NIF intracomunitario fuera de España, puede aplicar inversión del sujeto pasivo.
+            </div>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>¿Hay política de reembolso?</span>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-content">
+              En caso de problemas graves que impidan continuar el apprenticeship, evaluamos cada caso individualmente. Contacta con nuestro equipo de soporte para discutir opciones de reembolso parcial o ajuste.
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Contact CTA -->
+      <div class="contact-cta">
+        <h3 class="mb-4">¿No encuentras lo que buscas?</h3>
+        <p class="text-gray-600 mb-6">Nuestro equipo está aquí para ayudarte con cualquier duda.</p>
+        <a href="contacto.html" class="btn btn-primary">Contactar con soporte</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <p class="text-sm">© 2024 NoJuniors. Todos los derechos reservados.</p>
+        <div class="flex gap-4">
+          <a href="terminos.html" class="footer-link text-sm">Términos</a>
+          <a href="privacidad.html" class="footer-link text-sm">Privacidad</a>
+          <a href="contacto.html" class="footer-link text-sm">Contacto</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../js/mockdata.js"></script>
+  <script>
+    function showFaqTab(tabId) {
+      // Update tab buttons
+      document.querySelectorAll('.faq-tab').forEach(tab => {
+        tab.classList.remove('active');
+        if (tab.textContent.toLowerCase().includes(tabId) || 
+            (tabId === 'general' && tab.textContent === 'General') ||
+            (tabId === 'pagos' && tab.textContent === 'Pagos') ||
+            (tabId === 'apprenticeship' && tab.textContent === 'Apprenticeship')) {
+          tab.classList.add('active');
+        }
+      });
+      
+      // Update content
+      document.querySelectorAll('.faq-content').forEach(content => {
+        content.classList.remove('active');
+      });
+      document.getElementById('faq-' + tabId).classList.add('active');
+    }
+    
+    function toggleFaq(button) {
+      const item = button.closest('.faq-item');
+      item.classList.toggle('open');
+    }
+  </script>
+</body>
+</html>

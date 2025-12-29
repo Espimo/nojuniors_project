@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apprenticeships Activos - NoJuniors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <style>
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: var(--space-8);
+      flex-wrap: wrap;
+      gap: var(--space-4);
+    }
+    
+    .apprenticeship-grid {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+    }
+    
+    .apprenticeship-card {
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+    }
+    
+    .apprenticeship-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: var(--space-6);
+      background: linear-gradient(135deg, var(--primary-50), var(--secondary-50));
+      border-bottom: 1px solid var(--gray-100);
+    }
+    
+    .apprenticeship-title {
+      font-size: var(--text-lg);
+      font-weight: 600;
+      margin-bottom: var(--space-2);
+    }
+    
+    .apprenticeship-meta {
+      display: flex;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+      font-size: var(--text-sm);
+      color: var(--gray-600);
+    }
+    
+    .junior-info {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+    
+    .junior-avatar {
+      width: 48px;
+      height: 48px;
+      background: var(--primary-100);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      color: var(--primary-700);
+    }
+    
+    .junior-details h4 {
+      font-weight: 600;
+      margin-bottom: var(--space-1);
+    }
+    
+    .junior-details p {
+      font-size: var(--text-sm);
+      color: var(--gray-600);
+    }
+    
+    .apprenticeship-body {
+      padding: var(--space-6);
+    }
+    
+    .progress-section {
+      margin-bottom: var(--space-6);
+    }
+    
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-3);
+    }
+    
+    .progress-label {
+      font-weight: 600;
+    }
+    
+    .progress-value {
+      font-size: var(--text-sm);
+      color: var(--gray-600);
+    }
+    
+    .progress-bar-large {
+      height: 12px;
+      background: var(--gray-200);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+    
+    .progress-bar-large-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary-500), var(--secondary-500));
+      border-radius: var(--radius-full);
+      transition: width 0.5s ease;
+    }
+    
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-4);
+      margin-bottom: var(--space-6);
+      padding: var(--space-4);
+      background: var(--gray-50);
+      border-radius: var(--radius-lg);
+    }
+    
+    @media (max-width: 768px) {
+      .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    .stat-box {
+      text-align: center;
+    }
+    
+    .stat-box-value {
+      font-size: var(--text-xl);
+      font-weight: 700;
+      color: var(--gray-900);
+    }
+    
+    .stat-box-label {
+      font-size: var(--text-xs);
+      color: var(--gray-500);
+    }
+    
+    .milestones-section {
+      margin-bottom: var(--space-6);
+    }
+    
+    .section-title {
+      font-size: var(--text-base);
+      font-weight: 600;
+      margin-bottom: var(--space-4);
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+    
+    .milestone-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+    
+    .milestone-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      padding: var(--space-4);
+      background: var(--gray-50);
+      border-radius: var(--radius-lg);
+    }
+    
+    .milestone-status {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    
+    .milestone-status.completed {
+      background: var(--success-100);
+      color: var(--success-600);
+    }
+    
+    .milestone-status.current {
+      background: var(--primary-100);
+      color: var(--primary-600);
+    }
+    
+    .milestone-status.pending {
+      background: var(--gray-200);
+      color: var(--gray-500);
+    }
+    
+    .milestone-content {
+      flex: 1;
+    }
+    
+    .milestone-title {
+      font-weight: 500;
+      margin-bottom: var(--space-1);
+    }
+    
+    .milestone-meta {
+      font-size: var(--text-sm);
+      color: var(--gray-500);
+    }
+    
+    .milestone-actions {
+      display: flex;
+      gap: var(--space-2);
+    }
+    
+    .activity-section {
+      margin-bottom: var(--space-6);
+    }
+    
+    .activity-list {
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    
+    .activity-item {
+      display: flex;
+      gap: var(--space-3);
+      padding: var(--space-3) 0;
+      border-bottom: 1px solid var(--gray-100);
+    }
+    
+    .activity-item:last-child {
+      border-bottom: none;
+    }
+    
+    .activity-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 14px;
+    }
+    
+    .activity-icon.time { background: var(--primary-100); }
+    .activity-icon.milestone { background: var(--success-100); }
+    .activity-icon.message { background: var(--secondary-100); }
+    
+    .activity-content {
+      flex: 1;
+    }
+    
+    .activity-title {
+      font-size: var(--text-sm);
+      margin-bottom: var(--space-1);
+    }
+    
+    .activity-time {
+      font-size: var(--text-xs);
+      color: var(--gray-500);
+    }
+    
+    .apprenticeship-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-4) var(--space-6);
+      border-top: 1px solid var(--gray-100);
+      background: var(--gray-50);
+    }
+    
+    .next-meeting {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: var(--space-3) var(--space-4);
+      background: var(--warning-50);
+      border: 1px solid var(--warning-200);
+      border-radius: var(--radius-lg);
+    }
+    
+    .next-meeting-icon {
+      font-size: 24px;
+    }
+    
+    .next-meeting-info {
+      font-size: var(--text-sm);
+    }
+    
+    .next-meeting-info strong {
+      display: block;
+      color: var(--warning-800);
+    }
+    
+    .footer-actions {
+      display: flex;
+      gap: var(--space-3);
+    }
+    
+    .empty-state {
+      text-align: center;
+      padding: var(--space-16) var(--space-8);
+      background: var(--gray-50);
+      border-radius: var(--radius-xl);
+    }
+    
+    .empty-state-icon {
+      font-size: 64px;
+      margin-bottom: var(--space-4);
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <button class="btn-icon btn-ghost" onclick="toggleSidebar()">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+        <a href="dashboard.html" class="navbar-brand">NoJuniors</a>
+        <span class="badge badge-secondary">Empresa</span>
+      </div>
+      
+      <div class="flex items-center gap-4">
+        <div class="dropdown">
+          <button class="flex items-center gap-2" onclick="toggleDropdown(event)">
+            <div class="avatar" style="background: var(--secondary-100); color: var(--secondary-700);">TS</div>
+            <span class="text-sm font-medium hidden md:inline">Tech Startup SL</span>
+          </button>
+          <div class="dropdown-menu">
+            <a href="configuracion.html" class="dropdown-item">Configuración</a>
+            <a href="facturacion.html" class="dropdown-item">Facturación</a>
+            <div class="dropdown-divider"></div>
+            <a href="#" class="dropdown-item" onclick="logout()">Cerrar sesión</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <li class="sidebar-section">Principal</li>
+      <li><a href="dashboard.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </a></li>
+      
+      <li class="sidebar-section">Proyectos</li>
+      <li><a href="publicar-proyecto.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Publicar proyecto
+      </a></li>
+      <li><a href="mis-proyectos.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        Mis proyectos
+      </a></li>
+      <li><a href="aplicantes.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Aplicantes
+      </a></li>
+      
+      <li class="sidebar-section">Apprenticeships</li>
+      <li><a href="apprenticeships.html" class="sidebar-link active">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+        Activos
+      </a></li>
+      <li><a href="talento.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        Buscar talento
+      </a></li>
+      
+      <li class="sidebar-section">Cuenta</li>
+      <li><a href="facturacion.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        Facturación
+      </a></li>
+      <li><a href="configuracion.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Configuración
+      </a></li>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Page Header -->
+    <div class="page-header">
+      <div>
+        <h1>Apprenticeships activos</h1>
+        <p class="text-gray-600">Gestiona y supervisa los apprenticeships en curso</p>
+      </div>
+    </div>
+    
+    <!-- Apprenticeship Cards -->
+    <div class="apprenticeship-grid">
+      <!-- Apprenticeship 1 -->
+      <div class="apprenticeship-card">
+        <div class="apprenticeship-header">
+          <div>
+            <h2 class="apprenticeship-title">Desarrollo Frontend Dashboard Analytics</h2>
+            <div class="apprenticeship-meta">
+              <span class="badge badge-primary">En progreso</span>
+              <span>📅 Semana 6 de 16</span>
+              <span>⏱️ 20h/semana</span>
+              <span>💰 350€/mes</span>
+            </div>
+          </div>
+          <div class="junior-info">
+            <div class="junior-avatar">MG</div>
+            <div class="junior-details">
+              <h4>María García López</h4>
+              <p>UC3M · 3º Ing. Informática</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="apprenticeship-body">
+          <!-- Progress Section -->
+          <div class="progress-section">
+            <div class="progress-header">
+              <span class="progress-label">Progreso general</span>
+              <span class="progress-value">37.5% completado</span>
+            </div>
+            <div class="progress-bar-large">
+              <div class="progress-bar-large-fill" style="width: 37.5%;"></div>
+            </div>
+          </div>
+          
+          <!-- Stats Row -->
+          <div class="stats-row">
+            <div class="stat-box">
+              <div class="stat-box-value">124h</div>
+              <div class="stat-box-label">Horas registradas</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-box-value">2/4</div>
+              <div class="stat-box-label">Milestones</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-box-value">98%</div>
+              <div class="stat-box-label">Asistencia</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-box-value">4.8</div>
+              <div class="stat-box-label">Valoración</div>
+            </div>
+          </div>
+          
+          <!-- Milestones -->
+          <div class="milestones-section">
+            <h3 class="section-title">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Milestones
+            </h3>
+            <div class="milestone-list">
+              <div class="milestone-item">
+                <div class="milestone-status completed">✓</div>
+                <div class="milestone-content">
+                  <div class="milestone-title">Onboarding y setup</div>
+                  <div class="milestone-meta">Completado el 15 de enero</div>
+                </div>
+              </div>
+              <div class="milestone-item">
+                <div class="milestone-status completed">✓</div>
+                <div class="milestone-content">
+                  <div class="milestone-title">Desarrollo componentes base</div>
+                  <div class="milestone-meta">Completado el 28 de enero</div>
+                </div>
+              </div>
+              <div class="milestone-item">
+                <div class="milestone-status current">3</div>
+                <div class="milestone-content">
+                  <div class="milestone-title">Integración con APIs</div>
+                  <div class="milestone-meta">En progreso · Fecha límite: 15 de febrero</div>
+                </div>
+                <div class="milestone-actions">
+                  <button class="btn btn-secondary btn-sm">Ver detalle</button>
+                </div>
+              </div>
+              <div class="milestone-item">
+                <div class="milestone-status pending">4</div>
+                <div class="milestone-content">
+                  <div class="milestone-title">Testing y documentación</div>
+                  <div class="milestone-meta">Pendiente · Fecha límite: 1 de marzo</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Recent Activity -->
+          <div class="activity-section">
+            <h3 class="section-title">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Actividad reciente
+            </h3>
+            <div class="activity-list">
+              <div class="activity-item">
+                <div class="activity-icon time">⏱️</div>
+                <div class="activity-content">
+                  <div class="activity-title">María registró <strong>4 horas</strong> de trabajo</div>
+                  <div class="activity-time">Hoy, 14:30</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-icon message">💬</div>
+                <div class="activity-content">
+                  <div class="activity-title">Nuevo mensaje en el chat del proyecto</div>
+                  <div class="activity-time">Hoy, 11:15</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-icon milestone">🎯</div>
+                <div class="activity-content">
+                  <div class="activity-title">Iniciado el milestone 3: Integración con APIs</div>
+                  <div class="activity-time">Ayer, 10:00</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-icon time">⏱️</div>
+                <div class="activity-content">
+                  <div class="activity-title">María registró <strong>6 horas</strong> de trabajo</div>
+                  <div class="activity-time">Ayer, 18:00</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="apprenticeship-footer">
+          <div class="next-meeting">
+            <span class="next-meeting-icon">📅</span>
+            <div class="next-meeting-info">
+              <strong>Próxima reunión: Viernes 14:00</strong>
+              <span>Weekly sync con María</span>
+            </div>
+          </div>
+          <div class="footer-actions">
+            <button class="btn btn-secondary">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              Chat
+            </button>
+            <button class="btn btn-primary">Ver detalle</button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Apprenticeship 2 -->
+      <div class="apprenticeship-card">
+        <div class="apprenticeship-header">
+          <div>
+            <h2 class="apprenticeship-title">E-commerce Integration</h2>
+            <div class="apprenticeship-meta">
+              <span class="badge badge-primary">En progreso</span>
+              <span>📅 Semana 12 de 16</span>
+              <span>⏱️ 20h/semana</span>
+              <span>💰 350€/mes</span>
+            </div>
+          </div>
+          <div class="junior-info">
+            <div class="junior-avatar" style="background: var(--secondary-100); color: var(--secondary-700);">CR</div>
+            <div class="junior-details">
+              <h4>Carlos Ruiz Moreno</h4>
+              <p>UPM · 4º Ing. Informática</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="apprenticeship-body">
+          <!-- Progress Section -->
+          <div class="progress-section">
+            <div class="progress-header">
+              <span class="progress-label">Progreso general</span>
+              <span class="progress-value">75% completado</span>
+            </div>
+            <div class="progress-bar-large">
+              <div class="progress-bar-large-fill" style="width: 75%;"></div>
+            </div>
+          </div>
+          
+          <!-- Stats Row -->
+          <div class="stats-row">
+            <div class="stat-box">
+              <div class="stat-box-value">238h</div>
+              <div class="stat-box-label">Horas registradas</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-box-value">3/4</div>
+              <div class="stat-box-label">Milestones</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-box-value">100%</div>
+              <div class="stat-box-label">Asistencia</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-box-value">4.9</div>
+              <div class="stat-box-label">Valoración</div>
+            </div>
+          </div>
+          
+          <!-- Milestones -->
+          <div class="milestones-section">
+            <h3 class="section-title">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Milestones
+            </h3>
+            <div class="milestone-list">
+              <div class="milestone-item">
+                <div class="milestone-status completed">✓</div>
+                <div class="milestone-content">
+                  <div class="milestone-title">Setup del entorno y arquitectura</div>
+                  <div class="milestone-meta">Completado el 1 de diciembre</div>
+                </div>
+              </div>
+              <div class="milestone-item">
+                <div class="milestone-status completed">✓</div>
+                <div class="milestone-content">
+                  <div class="milestone-title">Integración de pasarela de pagos</div>
+                  <div class="milestone-meta">Completado el 20 de diciembre</div>
+                </div>
+              </div>
+              <div class="milestone-item">
+                <div class="milestone-status completed">✓</div>
+                <div class="milestone-content">
+                  <div class="milestone-title">Sistema de gestión de inventario</div>
+                  <div class="milestone-meta">Completado el 10 de enero</div>
+                </div>
+              </div>
+              <div class="milestone-item">
+                <div class="milestone-status current">4</div>
+                <div class="milestone-content">
+                  <div class="milestone-title">Testing final y documentación</div>
+                  <div class="milestone-meta">En progreso · Fecha límite: 28 de febrero</div>
+                </div>
+                <div class="milestone-actions">
+                  <button class="btn btn-secondary btn-sm">Ver detalle</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="apprenticeship-footer">
+          <div class="next-meeting">
+            <span class="next-meeting-icon">🎓</span>
+            <div class="next-meeting-info">
+              <strong>Próximo milestone: Testing final</strong>
+              <span>Fecha límite: 28 de febrero</span>
+            </div>
+          </div>
+          <div class="footer-actions">
+            <button class="btn btn-secondary">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              Chat
+            </button>
+            <button class="btn btn-primary">Ver detalle</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../../js/mockdata.js"></script>
+  <script>
+    // Auto-login as empresa for demo
+    const empresaUser = MOCK_DATA.users.empresas[0];
+    setCurrentUser(empresaUser);
+  </script>
+</body>
+</html>

@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis Aplicaciones - NoJuniors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <style>
+    .status-tabs {
+      display: flex;
+      gap: var(--space-2);
+      margin-bottom: var(--space-6);
+      border-bottom: 1px solid var(--gray-200);
+      padding-bottom: var(--space-4);
+      overflow-x: auto;
+    }
+    
+    .status-tab {
+      padding: var(--space-2) var(--space-4);
+      border-radius: var(--radius-full);
+      font-weight: 500;
+      font-size: var(--text-sm);
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      white-space: nowrap;
+      background: transparent;
+      border: none;
+    }
+    
+    .status-tab:hover {
+      background: var(--gray-100);
+    }
+    
+    .status-tab.active {
+      background: var(--primary-100);
+      color: var(--primary-700);
+    }
+    
+    .status-tab .count {
+      background: var(--gray-200);
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      font-size: var(--text-xs);
+    }
+    
+    .status-tab.active .count {
+      background: var(--primary-200);
+    }
+    
+    .applications-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+    
+    .application-card {
+      background: white;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--gray-200);
+      padding: var(--space-6);
+      transition: all 0.2s;
+    }
+    
+    .application-card:hover {
+      box-shadow: var(--shadow-md);
+    }
+    
+    .application-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: var(--space-4);
+      flex-wrap: wrap;
+      gap: var(--space-4);
+    }
+    
+    .application-info {
+      display: flex;
+      gap: var(--space-4);
+    }
+    
+    .application-logo {
+      width: 56px;
+      height: 56px;
+      background: var(--primary-100);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--primary-700);
+      flex-shrink: 0;
+    }
+    
+    .application-title {
+      font-size: var(--text-lg);
+      font-weight: 600;
+      margin-bottom: var(--space-1);
+    }
+    
+    .application-company {
+      color: var(--gray-600);
+      font-size: var(--text-sm);
+      margin-bottom: var(--space-2);
+    }
+    
+    .application-meta {
+      display: flex;
+      gap: var(--space-4);
+      font-size: var(--text-sm);
+      color: var(--gray-500);
+    }
+    
+    .application-status {
+      text-align: right;
+    }
+    
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--radius-full);
+      font-size: var(--text-sm);
+      font-weight: 500;
+    }
+    
+    .status-indicator.pending {
+      background: var(--warning-100);
+      color: var(--warning-700);
+    }
+    
+    .status-indicator.reviewing {
+      background: var(--primary-100);
+      color: var(--primary-700);
+    }
+    
+    .status-indicator.interview {
+      background: var(--secondary-100);
+      color: var(--secondary-700);
+    }
+    
+    .status-indicator.accepted {
+      background: var(--success-100);
+      color: var(--success-700);
+    }
+    
+    .status-indicator.rejected {
+      background: var(--error-100);
+      color: var(--error-700);
+    }
+    
+    .status-indicator.withdrawn {
+      background: var(--gray-100);
+      color: var(--gray-600);
+    }
+    
+    .application-date {
+      font-size: var(--text-xs);
+      color: var(--gray-500);
+      margin-top: var(--space-2);
+    }
+    
+    .application-body {
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--gray-100);
+    }
+    
+    .application-timeline {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin-bottom: var(--space-4);
+    }
+    
+    .timeline-step {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+    
+    .timeline-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--gray-300);
+    }
+    
+    .timeline-dot.completed {
+      background: var(--success-500);
+    }
+    
+    .timeline-dot.current {
+      background: var(--primary-500);
+      box-shadow: 0 0 0 4px var(--primary-100);
+    }
+    
+    .timeline-line {
+      width: 40px;
+      height: 2px;
+      background: var(--gray-200);
+    }
+    
+    .timeline-line.completed {
+      background: var(--success-500);
+    }
+    
+    .timeline-label {
+      font-size: var(--text-xs);
+      color: var(--gray-500);
+    }
+    
+    .application-actions {
+      display: flex;
+      gap: var(--space-3);
+      justify-content: flex-end;
+    }
+    
+    .empty-state {
+      text-align: center;
+      padding: var(--space-16);
+      color: var(--gray-500);
+    }
+    
+    .empty-state svg {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto var(--space-6);
+      opacity: 0.4;
+    }
+    
+    .empty-state h3 {
+      color: var(--gray-700);
+      margin-bottom: var(--space-2);
+    }
+    
+    .feedback-card {
+      background: var(--gray-50);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      margin-top: var(--space-4);
+    }
+    
+    .feedback-card h4 {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      margin-bottom: var(--space-2);
+    }
+    
+    .feedback-card p {
+      font-size: var(--text-sm);
+      color: var(--gray-600);
+    }
+    
+    .interview-info {
+      background: var(--primary-50);
+      border: 1px solid var(--primary-200);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      margin-top: var(--space-4);
+    }
+    
+    .interview-info h4 {
+      color: var(--primary-700);
+      font-size: var(--text-sm);
+      margin-bottom: var(--space-2);
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <button class="btn-icon btn-ghost" onclick="toggleSidebar()">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+        <a href="dashboard.html" class="navbar-brand">NoJuniors</a>
+      </div>
+      
+      <div class="flex items-center gap-4">
+        <div class="dropdown">
+          <button class="flex items-center gap-2" onclick="toggleDropdown(event)">
+            <div class="avatar">MG</div>
+            <span class="text-sm font-medium hidden md:inline">María García</span>
+          </button>
+          <div class="dropdown-menu">
+            <a href="perfil.html" class="dropdown-item">Mi perfil</a>
+            <a href="certificados.html" class="dropdown-item">Certificados</a>
+            <div class="dropdown-divider"></div>
+            <a href="#" class="dropdown-item" onclick="logout()">Cerrar sesión</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <li class="sidebar-section">Principal</li>
+      <li><a href="dashboard.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </a></li>
+      <li><a href="proyectos.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        Explorar proyectos
+      </a></li>
+      <li><a href="aplicaciones.html" class="sidebar-link active">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Mis aplicaciones
+      </a></li>
+      <li class="sidebar-section">Apprenticeship</li>
+      <li><a href="apprenticeship.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+        Mi apprenticeship
+      </a></li>
+      <li class="sidebar-section">Cuenta</li>
+      <li><a href="perfil.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Mi perfil
+      </a></li>
+      <li><a href="certificados.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+        Certificados
+      </a></li>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="flex justify-between items-center mb-6 flex-wrap gap-4">
+      <div>
+        <h1>Mis aplicaciones</h1>
+        <p class="text-gray-600">Gestiona y sigue el estado de tus aplicaciones</p>
+      </div>
+      <a href="proyectos.html" class="btn btn-primary">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        Explorar proyectos
+      </a>
+    </div>
+    
+    <!-- Status Tabs -->
+    <div class="status-tabs">
+      <button class="status-tab active" data-status="all" onclick="filterByStatus('all')">
+        Todas <span class="count" id="countAll">4</span>
+      </button>
+      <button class="status-tab" data-status="pending" onclick="filterByStatus('pending')">
+        Pendientes <span class="count" id="countPending">1</span>
+      </button>
+      <button class="status-tab" data-status="reviewing" onclick="filterByStatus('reviewing')">
+        En revisión <span class="count" id="countReviewing">1</span>
+      </button>
+      <button class="status-tab" data-status="interview" onclick="filterByStatus('interview')">
+        Entrevista <span class="count" id="countInterview">1</span>
+      </button>
+      <button class="status-tab" data-status="accepted" onclick="filterByStatus('accepted')">
+        Aceptadas <span class="count" id="countAccepted">1</span>
+      </button>
+      <button class="status-tab" data-status="rejected" onclick="filterByStatus('rejected')">
+        Rechazadas <span class="count" id="countRejected">0</span>
+      </button>
+    </div>
+    
+    <!-- Applications List -->
+    <div class="applications-list" id="applicationsList">
+      <!-- Accepted Application -->
+      <div class="application-card" data-status="accepted">
+        <div class="application-header">
+          <div class="application-info">
+            <div class="application-logo">TS</div>
+            <div>
+              <h3 class="application-title">Desarrollo Frontend Dashboard</h3>
+              <p class="application-company">Tech Startup SL</p>
+              <div class="application-meta">
+                <span>📅 4 meses</span>
+                <span>⏰ 15h/semana</span>
+                <span>🏷️ Frontend</span>
+              </div>
+            </div>
+          </div>
+          <div class="application-status">
+            <span class="status-indicator accepted">✓ Aceptada</span>
+            <p class="application-date">Aplicaste el 5 de enero de 2024</p>
+          </div>
+        </div>
+        <div class="application-body">
+          <div class="application-timeline">
+            <div class="timeline-step">
+              <span class="timeline-dot completed"></span>
+              <span class="timeline-label">Aplicación</span>
+            </div>
+            <div class="timeline-line completed"></div>
+            <div class="timeline-step">
+              <span class="timeline-dot completed"></span>
+              <span class="timeline-label">Revisión</span>
+            </div>
+            <div class="timeline-line completed"></div>
+            <div class="timeline-step">
+              <span class="timeline-dot completed"></span>
+              <span class="timeline-label">Entrevista</span>
+            </div>
+            <div class="timeline-line completed"></div>
+            <div class="timeline-step">
+              <span class="timeline-dot completed"></span>
+              <span class="timeline-label">Aceptada</span>
+            </div>
+          </div>
+          <div class="alert alert-success">
+            <strong>¡Felicidades!</strong> Has sido seleccionada para este apprenticeship. Tu fecha de inicio es el 1 de febrero de 2024.
+          </div>
+          <div class="application-actions">
+            <a href="apprenticeship.html" class="btn btn-primary">Ver mi apprenticeship</a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Interview Application -->
+      <div class="application-card" data-status="interview">
+        <div class="application-header">
+          <div class="application-info">
+            <div class="application-logo">DS</div>
+            <div>
+              <h3 class="application-title">Data Analytics Platform</h3>
+              <p class="application-company">Data Solutions Corp</p>
+              <div class="application-meta">
+                <span>📅 6 meses</span>
+                <span>⏰ 20h/semana</span>
+                <span>🏷️ Data</span>
+              </div>
+            </div>
+          </div>
+          <div class="application-status">
+            <span class="status-indicator interview">📞 Entrevista</span>
+            <p class="application-date">Aplicaste el 10 de enero de 2024</p>
+          </div>
+        </div>
+        <div class="application-body">
+          <div class="application-timeline">
+            <div class="timeline-step">
+              <span class="timeline-dot completed"></span>
+              <span class="timeline-label">Aplicación</span>
+            </div>
+            <div class="timeline-line completed"></div>
+            <div class="timeline-step">
+              <span class="timeline-dot completed"></span>
+              <span class="timeline-label">Revisión</span>
+            </div>
+            <div class="timeline-line completed"></div>
+            <div class="timeline-step">
+              <span class="timeline-dot current"></span>
+              <span class="timeline-label">Entrevista</span>
+            </div>
+            <div class="timeline-line"></div>
+            <div class="timeline-step">
+              <span class="timeline-dot"></span>
+              <span class="timeline-label">Decisión</span>
+            </div>
+          </div>
+          <div class="interview-info">
+            <h4>📅 Entrevista programada</h4>
+            <p><strong>Fecha:</strong> 25 de enero de 2024, 10:00 AM</p>
+            <p><strong>Modalidad:</strong> Videollamada (Google Meet)</p>
+            <p><strong>Duración estimada:</strong> 30-45 minutos</p>
+          </div>
+          <div class="application-actions">
+            <button class="btn btn-secondary">Ver detalles</button>
+            <a href="https://meet.google.com/xxx-xxx-xxx" target="_blank" class="btn btn-primary">Unirse a la videollamada</a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Reviewing Application -->
+      <div class="application-card" data-status="reviewing">
+        <div class="application-header">
+          <div class="application-info">
+            <div class="application-logo">MA</div>
+            <div>
+              <h3 class="application-title">Mobile App Development</h3>
+              <p class="application-company">Mobile Apps SL</p>
+              <div class="application-meta">
+                <span>📅 3 meses</span>
+                <span>⏰ 15h/semana</span>
+                <span>🏷️ Mobile</span>
+              </div>
+            </div>
+          </div>
+          <div class="application-status">
+            <span class="status-indicator reviewing">👁️ En revisión</span>
+            <p class="application-date">Aplicaste el 15 de enero de 2024</p>
+          </div>
+        </div>
+        <div class="application-body">
+          <div class="application-timeline">
+            <div class="timeline-step">
+              <span class="timeline-dot completed"></span>
+              <span class="timeline-label">Aplicación</span>
+            </div>
+            <div class="timeline-line completed"></div>
+            <div class="timeline-step">
+              <span class="timeline-dot current"></span>
+              <span class="timeline-label">Revisión</span>
+            </div>
+            <div class="timeline-line"></div>
+            <div class="timeline-step">
+              <span class="timeline-dot"></span>
+              <span class="timeline-label">Entrevista</span>
+            </div>
+            <div class="timeline-line"></div>
+            <div class="timeline-step">
+              <span class="timeline-dot"></span>
+              <span class="timeline-label">Decisión</span>
+            </div>
+          </div>
+          <p class="text-sm text-gray-600 mt-4">La empresa está revisando tu aplicación. Recibirás una respuesta en las próximas 48-72 horas.</p>
+          <div class="application-actions">
+            <a href="proyecto-detalle.html?id=proj_003" class="btn btn-secondary">Ver proyecto</a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Pending Application -->
+      <div class="application-card" data-status="pending">
+        <div class="application-header">
+          <div class="application-info">
+            <div class="application-logo">EC</div>
+            <div>
+              <h3 class="application-title">E-commerce Backend</h3>
+              <p class="application-company">E-Commerce Plus</p>
+              <div class="application-meta">
+                <span>📅 4 meses</span>
+                <span>⏰ 15h/semana</span>
+                <span>🏷️ Backend</span>
+              </div>
+            </div>
+          </div>
+          <div class="application-status">
+            <span class="status-indicator pending">⏳ Pendiente</span>
+            <p class="application-date">Aplicaste hace 2 horas</p>
+          </div>
+        </div>
+        <div class="application-body">
+          <div class="application-timeline">
+            <div class="timeline-step">
+              <span class="timeline-dot current"></span>
+              <span class="timeline-label">Aplicación</span>
+            </div>
+            <div class="timeline-line"></div>
+            <div class="timeline-step">
+              <span class="timeline-dot"></span>
+              <span class="timeline-label">Revisión</span>
+            </div>
+            <div class="timeline-line"></div>
+            <div class="timeline-step">
+              <span class="timeline-dot"></span>
+              <span class="timeline-label">Entrevista</span>
+            </div>
+            <div class="timeline-line"></div>
+            <div class="timeline-step">
+              <span class="timeline-dot"></span>
+              <span class="timeline-label">Decisión</span>
+            </div>
+          </div>
+          <p class="text-sm text-gray-600 mt-4">Tu aplicación ha sido enviada y está pendiente de revisión por la empresa.</p>
+          <div class="application-actions">
+            <button class="btn btn-ghost text-error" onclick="withdrawApplication(this)">Retirar aplicación</button>
+            <a href="proyecto-detalle.html?id=proj_004" class="btn btn-secondary">Ver proyecto</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Empty State (hidden by default) -->
+    <div class="empty-state hidden" id="emptyState">
+      <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <path d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/>
+      </svg>
+      <h3>No tienes aplicaciones</h3>
+      <p>Explora los proyectos disponibles y envía tu primera aplicación</p>
+      <a href="proyectos.html" class="btn btn-primary mt-4">Explorar proyectos</a>
+    </div>
+  </main>
+
+  <script src="../../js/mockdata.js"></script>
+  <script>
+    function filterByStatus(status) {
+      // Update tabs
+      document.querySelectorAll('.status-tab').forEach(tab => {
+        tab.classList.remove('active');
+        if (tab.dataset.status === status) {
+          tab.classList.add('active');
+        }
+      });
+      
+      // Filter cards
+      const cards = document.querySelectorAll('.application-card');
+      let visibleCount = 0;
+      
+      cards.forEach(card => {
+        if (status === 'all' || card.dataset.status === status) {
+          card.style.display = 'block';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+      
+      // Show/hide empty state
+      document.getElementById('emptyState').classList.toggle('hidden', visibleCount > 0);
+      document.getElementById('applicationsList').classList.toggle('hidden', visibleCount === 0);
+    }
+    
+    function withdrawApplication(button) {
+      if (confirm('¿Estás segura de que quieres retirar esta aplicación?')) {
+        const card = button.closest('.application-card');
+        card.style.opacity = '0.5';
+        card.style.pointerEvents = 'none';
+        
+        setTimeout(() => {
+          card.remove();
+          updateCounts();
+          showToast('Aplicación retirada correctamente', 'success');
+        }, 500);
+      }
+    }
+    
+    function updateCounts() {
+      const all = document.querySelectorAll('.application-card').length;
+      const pending = document.querySelectorAll('.application-card[data-status="pending"]').length;
+      const reviewing = document.querySelectorAll('.application-card[data-status="reviewing"]').length;
+      const interview = document.querySelectorAll('.application-card[data-status="interview"]').length;
+      const accepted = document.querySelectorAll('.application-card[data-status="accepted"]').length;
+      const rejected = document.querySelectorAll('.application-card[data-status="rejected"]').length;
+      
+      document.getElementById('countAll').textContent = all;
+      document.getElementById('countPending').textContent = pending;
+      document.getElementById('countReviewing').textContent = reviewing;
+      document.getElementById('countInterview').textContent = interview;
+      document.getElementById('countAccepted').textContent = accepted;
+      document.getElementById('countRejected').textContent = rejected;
+    }
+    
+    // Initialize
+    updateCounts();
+  </script>
+</body>
+</html>

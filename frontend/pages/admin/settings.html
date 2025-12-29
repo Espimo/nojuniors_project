@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configuración - Admin NoJuniors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <style>
+    .settings-layout {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: var(--space-6);
+      align-items: start;
+    }
+    
+    @media (max-width: 1024px) {
+      .settings-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .settings-nav {
+      position: sticky;
+      top: 80px;
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-xl);
+      padding: var(--space-4);
+    }
+    
+    .settings-nav-item {
+      display: block;
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-lg);
+      color: var(--gray-700);
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.2s;
+      margin-bottom: var(--space-1);
+    }
+    
+    .settings-nav-item:hover {
+      background: var(--gray-50);
+      color: var(--gray-900);
+    }
+    
+    .settings-nav-item.active {
+      background: var(--error-50);
+      color: var(--error-700);
+    }
+    
+    .settings-section {
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-xl);
+      padding: var(--space-6);
+      margin-bottom: var(--space-6);
+    }
+    
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: var(--space-4);
+      border-bottom: 1px solid var(--gray-100);
+      margin-bottom: var(--space-6);
+    }
+    
+    .section-title {
+      font-size: var(--text-xl);
+      font-weight: 600;
+    }
+    
+    .section-description {
+      font-size: var(--text-sm);
+      color: var(--gray-600);
+      margin-top: var(--space-1);
+    }
+    
+    .form-group {
+      margin-bottom: var(--space-5);
+    }
+    
+    .form-label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: var(--space-2);
+    }
+    
+    .form-hint {
+      font-size: var(--text-sm);
+      color: var(--gray-500);
+      margin-top: var(--space-1);
+    }
+    
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: var(--space-3);
+      border: 1px solid var(--gray-300);
+      border-radius: var(--radius-lg);
+      font-size: var(--text-sm);
+    }
+    
+    .form-textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-4);
+    }
+    
+    @media (max-width: 640px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .toggle-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-4) 0;
+      border-bottom: 1px solid var(--gray-100);
+    }
+    
+    .toggle-item:last-child {
+      border-bottom: none;
+    }
+    
+    .toggle-info h4 {
+      font-weight: 600;
+      margin-bottom: var(--space-1);
+    }
+    
+    .toggle-info p {
+      font-size: var(--text-sm);
+      color: var(--gray-600);
+    }
+    
+    .toggle {
+      position: relative;
+      width: 48px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+    
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    
+    .toggle-slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--gray-300);
+      border-radius: 26px;
+      transition: 0.3s;
+    }
+    
+    .toggle-slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background: white;
+      border-radius: 50%;
+      transition: 0.3s;
+    }
+    
+    .toggle input:checked + .toggle-slider {
+      background: var(--success-500);
+    }
+    
+    .toggle input:checked + .toggle-slider:before {
+      transform: translateX(22px);
+    }
+    
+    .admin-badge {
+      background: var(--error-100);
+      color: var(--error-700);
+      padding: var(--space-1) var(--space-2);
+      border-radius: var(--radius-md);
+      font-size: var(--text-xs);
+      font-weight: 600;
+    }
+    
+    .feature-flags {
+      display: grid;
+      gap: var(--space-4);
+    }
+    
+    .feature-flag {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-4);
+      background: var(--gray-50);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--gray-200);
+    }
+    
+    .flag-info {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+    
+    .flag-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .flag-details h4 {
+      font-weight: 600;
+      margin-bottom: var(--space-1);
+    }
+    
+    .flag-details p {
+      font-size: var(--text-sm);
+      color: var(--gray-600);
+    }
+    
+    .email-templates {
+      display: grid;
+      gap: var(--space-3);
+    }
+    
+    .template-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-4);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      transition: all 0.2s;
+    }
+    
+    .template-item:hover {
+      border-color: var(--primary-300);
+      background: var(--primary-50);
+    }
+    
+    .template-info {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+    
+    .template-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-md);
+      background: var(--primary-100);
+      color: var(--primary-700);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .template-details h4 {
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+    
+    .template-details p {
+      font-size: var(--text-xs);
+      color: var(--gray-500);
+    }
+    
+    .maintenance-panel {
+      background: var(--warning-50);
+      border: 1px solid var(--warning-200);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+    }
+    
+    .maintenance-panel.active {
+      background: var(--error-50);
+      border-color: var(--error-200);
+    }
+    
+    .maintenance-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-3);
+    }
+    
+    .maintenance-header h4 {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-weight: 600;
+    }
+    
+    .danger-zone {
+      background: var(--error-50);
+      border: 1px solid var(--error-200);
+      border-radius: var(--radius-xl);
+      padding: var(--space-6);
+    }
+    
+    .danger-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-4) 0;
+      border-bottom: 1px solid var(--error-100);
+    }
+    
+    .danger-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    
+    .danger-item:first-child {
+      padding-top: 0;
+    }
+    
+    .logs-viewer {
+      background: var(--gray-900);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      font-family: 'Courier New', monospace;
+      font-size: var(--text-xs);
+      color: var(--gray-100);
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    
+    .log-line {
+      padding: var(--space-1) 0;
+      border-bottom: 1px solid var(--gray-800);
+    }
+    
+    .log-time {
+      color: var(--gray-500);
+      margin-right: var(--space-2);
+    }
+    
+    .log-level {
+      padding: 2px 6px;
+      border-radius: var(--radius-sm);
+      font-size: 10px;
+      margin-right: var(--space-2);
+    }
+    
+    .log-level.info {
+      background: var(--primary-900);
+      color: var(--primary-300);
+    }
+    
+    .log-level.warn {
+      background: var(--warning-900);
+      color: var(--warning-300);
+    }
+    
+    .log-level.error {
+      background: var(--error-900);
+      color: var(--error-300);
+    }
+    
+    .api-keys-list {
+      display: grid;
+      gap: var(--space-3);
+    }
+    
+    .api-key-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-4);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+    }
+    
+    .api-key-info h4 {
+      font-weight: 600;
+      margin-bottom: var(--space-1);
+    }
+    
+    .api-key-value {
+      font-family: monospace;
+      font-size: var(--text-sm);
+      color: var(--gray-600);
+      background: var(--gray-100);
+      padding: var(--space-1) var(--space-2);
+      border-radius: var(--radius-md);
+    }
+    
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: var(--space-2);
+    }
+    
+    .status-dot.active {
+      background: var(--success-500);
+    }
+    
+    .status-dot.inactive {
+      background: var(--gray-400);
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <button class="btn-icon btn-ghost" onclick="toggleSidebar()">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+        <a href="dashboard.html" class="navbar-brand">NoJuniors</a>
+        <span class="admin-badge">Admin</span>
+      </div>
+      
+      <div class="flex items-center gap-4">
+        <div class="dropdown">
+          <button class="flex items-center gap-2" onclick="toggleDropdown(event)">
+            <div class="avatar" style="background: var(--error-100); color: var(--error-700);">AD</div>
+            <span class="text-sm font-medium hidden md:inline">Admin</span>
+          </button>
+          <div class="dropdown-menu">
+            <a href="settings.html" class="dropdown-item">Configuración</a>
+            <div class="dropdown-divider"></div>
+            <a href="#" class="dropdown-item" onclick="logout()">Cerrar sesión</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <li class="sidebar-section">Principal</li>
+      <li><a href="dashboard.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </a></li>
+      
+      <li class="sidebar-section">Usuarios</li>
+      <li><a href="juniors.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Juniors
+      </a></li>
+      <li><a href="empresas.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+        Empresas
+      </a></li>
+      
+      <li class="sidebar-section">Contenido</li>
+      <li><a href="proyectos.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        Proyectos
+      </a></li>
+      <li><a href="apprenticeships.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+        Apprenticeships
+      </a></li>
+      
+      <li class="sidebar-section">Partners</li>
+      <li><a href="universidades.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        Universidades
+      </a></li>
+      
+      <li class="sidebar-section">Sistema</li>
+      <li><a href="settings.html" class="sidebar-link active">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Configuración
+      </a></li>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="page-header" style="margin-bottom: var(--space-6);">
+      <h1>Configuración de Plataforma</h1>
+      <p class="text-gray-600">Gestiona la configuración global de NoJuniors</p>
+    </div>
+    
+    <div class="settings-layout">
+      <!-- Settings Navigation -->
+      <nav class="settings-nav">
+        <a href="#general" class="settings-nav-item active">General</a>
+        <a href="#features" class="settings-nav-item">Feature Flags</a>
+        <a href="#emails" class="settings-nav-item">Plantillas de Email</a>
+        <a href="#api" class="settings-nav-item">API Keys</a>
+        <a href="#maintenance" class="settings-nav-item">Mantenimiento</a>
+        <a href="#logs" class="settings-nav-item">Logs del Sistema</a>
+        <a href="#danger" class="settings-nav-item" style="color: var(--error-600);">Zona de Peligro</a>
+      </nav>
+      
+      <!-- Settings Content -->
+      <div class="settings-content">
+        <!-- General Settings -->
+        <section id="general" class="settings-section">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Configuración General</h2>
+              <p class="section-description">Ajustes básicos de la plataforma</p>
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Nombre de la plataforma</label>
+              <input type="text" class="form-input" value="NoJuniors">
+            </div>
+            <div class="form-group">
+              <label class="form-label">URL de la plataforma</label>
+              <input type="text" class="form-input" value="https://nojuniors.es">
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Email de soporte</label>
+              <input type="email" class="form-input" value="soporte@nojuniors.es">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email de notificaciones</label>
+              <input type="email" class="form-input" value="notificaciones@nojuniors.es">
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Descripción SEO</label>
+            <textarea class="form-textarea">NoJuniors conecta estudiantes universitarios españoles con PYMEs a través de apprenticeships remunerados. La alternativa justa a las prácticas no pagadas.</textarea>
+            <p class="form-hint">Máximo 160 caracteres recomendado</p>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Zona horaria</label>
+              <select class="form-select">
+                <option selected>Europe/Madrid (UTC+1)</option>
+                <option>Europe/London (UTC+0)</option>
+                <option>Atlantic/Canary (UTC+0)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Idioma por defecto</label>
+              <select class="form-select">
+                <option selected>Español</option>
+                <option>Catalán</option>
+                <option>Euskera</option>
+                <option>Gallego</option>
+              </select>
+            </div>
+          </div>
+          
+          <div style="display: flex; justify-content: flex-end;">
+            <button class="btn btn-primary">Guardar cambios</button>
+          </div>
+        </section>
+        
+        <!-- Feature Flags -->
+        <section id="features" class="settings-section">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Feature Flags</h2>
+              <p class="section-description">Activa o desactiva funcionalidades de la plataforma</p>
+            </div>
+          </div>
+          
+          <div class="feature-flags">
+            <div class="feature-flag">
+              <div class="flag-info">
+                <div class="flag-icon" style="background: var(--success-100); color: var(--success-700);">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </div>
+                <div class="flag-details">
+                  <h4>Sistema de Matching IA</h4>
+                  <p>Recomendaciones automáticas junior-proyecto mediante IA</p>
+                </div>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" checked>
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            
+            <div class="feature-flag">
+              <div class="flag-info">
+                <div class="flag-icon" style="background: var(--primary-100); color: var(--primary-700);">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                </div>
+                <div class="flag-details">
+                  <h4>Chat en tiempo real</h4>
+                  <p>Mensajería instantánea entre juniors y empresas</p>
+                </div>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" checked>
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            
+            <div class="feature-flag">
+              <div class="flag-info">
+                <div class="flag-icon" style="background: var(--secondary-100); color: var(--secondary-700);">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </div>
+                <div class="flag-details">
+                  <h4>Sistema de reseñas</h4>
+                  <p>Valoraciones y feedback post-apprenticeship</p>
+                </div>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" checked>
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            
+            <div class="feature-flag">
+              <div class="flag-info">
+                <div class="flag-icon" style="background: var(--warning-100); color: var(--warning-700);">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </div>
+                <div class="flag-details">
+                  <h4>Calendario integrado</h4>
+                  <p>Sincronización con Google Calendar y Outlook</p>
+                </div>
+              </div>
+              <label class="toggle">
+                <input type="checkbox">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            
+            <div class="feature-flag">
+              <div class="flag-info">
+                <div class="flag-icon" style="background: var(--gray-100); color: var(--gray-700);">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                </div>
+                <div class="flag-details">
+                  <h4>Modo beta</h4>
+                  <p>Muestra badge "Beta" y recoge feedback adicional</p>
+                </div>
+              </div>
+              <label class="toggle">
+                <input type="checkbox">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Email Templates -->
+        <section id="emails" class="settings-section">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Plantillas de Email</h2>
+              <p class="section-description">Personaliza los emails automáticos de la plataforma</p>
+            </div>
+            <button class="btn btn-secondary">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              Ver variables
+            </button>
+          </div>
+          
+          <div class="email-templates">
+            <div class="template-item" onclick="editTemplate('welcome')">
+              <div class="template-info">
+                <div class="template-icon">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </div>
+                <div class="template-details">
+                  <h4>Bienvenida (Junior)</h4>
+                  <p>Enviado al registrarse un nuevo junior</p>
+                </div>
+              </div>
+              <button class="btn btn-secondary btn-sm">Editar</button>
+            </div>
+            
+            <div class="template-item" onclick="editTemplate('welcome_company')">
+              <div class="template-info">
+                <div class="template-icon">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </div>
+                <div class="template-details">
+                  <h4>Bienvenida (Empresa)</h4>
+                  <p>Enviado al registrarse una nueva empresa</p>
+                </div>
+              </div>
+              <button class="btn btn-secondary btn-sm">Editar</button>
+            </div>
+            
+            <div class="template-item" onclick="editTemplate('application')">
+              <div class="template-info">
+                <div class="template-icon">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </div>
+                <div class="template-details">
+                  <h4>Nueva aplicación</h4>
+                  <p>Notifica a empresa cuando recibe una aplicación</p>
+                </div>
+              </div>
+              <button class="btn btn-secondary btn-sm">Editar</button>
+            </div>
+            
+            <div class="template-item" onclick="editTemplate('accepted')">
+              <div class="template-info">
+                <div class="template-icon">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </div>
+                <div class="template-details">
+                  <h4>Aplicación aceptada</h4>
+                  <p>Notifica al junior cuando es aceptado</p>
+                </div>
+              </div>
+              <button class="btn btn-secondary btn-sm">Editar</button>
+            </div>
+            
+            <div class="template-item" onclick="editTemplate('milestone')">
+              <div class="template-info">
+                <div class="template-icon">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </div>
+                <div class="template-details">
+                  <h4>Milestone completado</h4>
+                  <p>Notifica cuando se completa un hito</p>
+                </div>
+              </div>
+              <button class="btn btn-secondary btn-sm">Editar</button>
+            </div>
+            
+            <div class="template-item" onclick="editTemplate('payment')">
+              <div class="template-info">
+                <div class="template-icon">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </div>
+                <div class="template-details">
+                  <h4>Confirmación de pago</h4>
+                  <p>Confirmación de pago procesado</p>
+                </div>
+              </div>
+              <button class="btn btn-secondary btn-sm">Editar</button>
+            </div>
+          </div>
+        </section>
+        
+        <!-- API Keys -->
+        <section id="api" class="settings-section">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">API Keys</h2>
+              <p class="section-description">Gestiona las claves de API para integraciones</p>
+            </div>
+            <button class="btn btn-primary" onclick="createAPIKey()">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Nueva API Key
+            </button>
+          </div>
+          
+          <div class="api-keys-list">
+            <div class="api-key-item">
+              <div class="api-key-info">
+                <h4><span class="status-dot active"></span>Production API Key</h4>
+                <div class="api-key-value">nj_prod_sk_****************************7f3d</div>
+              </div>
+              <div class="flex gap-2">
+                <button class="btn btn-secondary btn-sm">Copiar</button>
+                <button class="btn btn-ghost btn-sm" style="color: var(--error-600);">Revocar</button>
+              </div>
+            </div>
+            
+            <div class="api-key-item">
+              <div class="api-key-info">
+                <h4><span class="status-dot active"></span>Stripe Integration</h4>
+                <div class="api-key-value">sk_live_****************************xK2m</div>
+              </div>
+              <div class="flex gap-2">
+                <button class="btn btn-secondary btn-sm">Copiar</button>
+                <button class="btn btn-ghost btn-sm" style="color: var(--error-600);">Revocar</button>
+              </div>
+            </div>
+            
+            <div class="api-key-item">
+              <div class="api-key-info">
+                <h4><span class="status-dot inactive"></span>Test API Key</h4>
+                <div class="api-key-value">nj_test_sk_****************************9h1k</div>
+              </div>
+              <div class="flex gap-2">
+                <button class="btn btn-secondary btn-sm">Copiar</button>
+                <button class="btn btn-ghost btn-sm" style="color: var(--error-600);">Revocar</button>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Maintenance -->
+        <section id="maintenance" class="settings-section">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Modo Mantenimiento</h2>
+              <p class="section-description">Activa el modo mantenimiento cuando necesites realizar actualizaciones</p>
+            </div>
+          </div>
+          
+          <div class="maintenance-panel">
+            <div class="maintenance-header">
+              <h4>
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                Modo mantenimiento desactivado
+              </h4>
+              <label class="toggle">
+                <input type="checkbox" onchange="toggleMaintenance(this)">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <p class="text-sm text-gray-600">Al activar el modo mantenimiento, los usuarios verán una página de "En mantenimiento" y no podrán acceder a la plataforma. Los administradores seguirán teniendo acceso.</p>
+            
+            <div style="margin-top: var(--space-4);">
+              <label class="form-label">Mensaje personalizado</label>
+              <textarea class="form-textarea" placeholder="Estamos realizando mejoras en la plataforma. Volveremos pronto."></textarea>
+            </div>
+            
+            <div class="form-row" style="margin-top: var(--space-4);">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label">Tiempo estimado</label>
+                <input type="text" class="form-input" placeholder="Ej: 2 horas">
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label">Fecha de regreso</label>
+                <input type="datetime-local" class="form-input">
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- System Logs -->
+        <section id="logs" class="settings-section">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Logs del Sistema</h2>
+              <p class="section-description">Últimas entradas del log de la aplicación</p>
+            </div>
+            <div class="flex gap-2">
+              <select class="form-select" style="width: auto;">
+                <option>Todos los niveles</option>
+                <option>INFO</option>
+                <option>WARN</option>
+                <option>ERROR</option>
+              </select>
+              <button class="btn btn-secondary">Descargar logs</button>
+            </div>
+          </div>
+          
+          <div class="logs-viewer">
+            <div class="log-line">
+              <span class="log-time">2025-01-15 14:32:45</span>
+              <span class="log-level info">INFO</span>
+              <span>User login successful: user_id=2458, ip=83.45.123.xxx</span>
+            </div>
+            <div class="log-line">
+              <span class="log-time">2025-01-15 14:31:22</span>
+              <span class="log-level info">INFO</span>
+              <span>New apprenticeship created: id=187, project=E-commerce Redesign</span>
+            </div>
+            <div class="log-line">
+              <span class="log-time">2025-01-15 14:30:15</span>
+              <span class="log-level warn">WARN</span>
+              <span>Rate limit approached: api_key=nj_prod_sk_***7f3d, requests=450/500</span>
+            </div>
+            <div class="log-line">
+              <span class="log-time">2025-01-15 14:28:33</span>
+              <span class="log-level info">INFO</span>
+              <span>Payment processed: stripe_id=pi_3MqT***xQ, amount=€450.00</span>
+            </div>
+            <div class="log-line">
+              <span class="log-time">2025-01-15 14:25:11</span>
+              <span class="log-level error">ERROR</span>
+              <span>Email delivery failed: template=milestone_complete, recipient=test@example.com</span>
+            </div>
+            <div class="log-line">
+              <span class="log-time">2025-01-15 14:22:45</span>
+              <span class="log-level info">INFO</span>
+              <span>Company verified: company_id=342, name=TechStartup SL</span>
+            </div>
+            <div class="log-line">
+              <span class="log-time">2025-01-15 14:20:18</span>
+              <span class="log-level info">INFO</span>
+              <span>Milestone completed: apprenticeship_id=145, milestone=3/5</span>
+            </div>
+            <div class="log-line">
+              <span class="log-time">2025-01-15 14:18:02</span>
+              <span class="log-level warn">WARN</span>
+              <span>Failed login attempt: email=admin@test.com, ip=185.22.xxx.xxx</span>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Danger Zone -->
+        <section id="danger" class="danger-zone">
+          <div class="section-header" style="border-bottom-color: var(--error-200);">
+            <div>
+              <h2 class="section-title" style="color: var(--error-700);">⚠️ Zona de Peligro</h2>
+              <p class="section-description">Acciones irreversibles - procede con precaución</p>
+            </div>
+          </div>
+          
+          <div class="danger-item">
+            <div>
+              <h4 style="font-weight: 600;">Limpiar caché del sistema</h4>
+              <p class="text-sm text-gray-600">Elimina toda la caché almacenada. Puede causar lentitud temporal.</p>
+            </div>
+            <button class="btn btn-secondary" onclick="clearCache()">Limpiar caché</button>
+          </div>
+          
+          <div class="danger-item">
+            <div>
+              <h4 style="font-weight: 600;">Reiniciar sesiones de usuarios</h4>
+              <p class="text-sm text-gray-600">Fuerza a todos los usuarios a volver a iniciar sesión.</p>
+            </div>
+            <button class="btn btn-secondary" onclick="invalidateSessions()">Invalidar sesiones</button>
+          </div>
+          
+          <div class="danger-item">
+            <div>
+              <h4 style="font-weight: 600;">Exportar base de datos</h4>
+              <p class="text-sm text-gray-600">Descarga un backup completo de todos los datos.</p>
+            </div>
+            <button class="btn btn-secondary" onclick="exportDatabase()">Exportar DB</button>
+          </div>
+          
+          <div class="danger-item">
+            <div>
+              <h4 style="font-weight: 600; color: var(--error-700);">Resetear plataforma (TEST)</h4>
+              <p class="text-sm text-gray-600">⚠️ SOLO PARA ENTORNO DE TESTING. Elimina TODOS los datos.</p>
+            </div>
+            <button class="btn" style="background: var(--error-600); color: white;" onclick="resetPlatform()">Resetear todo</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="../../js/mockdata.js"></script>
+  <script>
+    function toggleMaintenance(checkbox) {
+      const panel = checkbox.closest('.maintenance-panel');
+      const header = panel.querySelector('h4');
+      
+      if (checkbox.checked) {
+        panel.classList.add('active');
+        header.innerHTML = `
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Modo mantenimiento ACTIVO
+        `;
+        showToast('⚠️ Modo mantenimiento activado', 'warning');
+      } else {
+        panel.classList.remove('active');
+        header.innerHTML = `
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Modo mantenimiento desactivado
+        `;
+        showToast('Modo mantenimiento desactivado', 'success');
+      }
+    }
+    
+    function editTemplate(name) {
+      showToast(`Abriendo editor de plantilla: ${name}`, 'info');
+    }
+    
+    function createAPIKey() {
+      showToast('Generando nueva API Key...', 'info');
+    }
+    
+    function clearCache() {
+      if (confirm('¿Estás seguro de que quieres limpiar toda la caché?')) {
+        showToast('Caché del sistema limpiada', 'success');
+      }
+    }
+    
+    function invalidateSessions() {
+      if (confirm('¿Estás seguro? Todos los usuarios tendrán que volver a iniciar sesión.')) {
+        showToast('Todas las sesiones han sido invalidadas', 'success');
+      }
+    }
+    
+    function exportDatabase() {
+      showToast('Preparando exportación de base de datos...', 'info');
+    }
+    
+    function resetPlatform() {
+      const confirm1 = prompt('Escribe "RESET" para confirmar:');
+      if (confirm1 === 'RESET') {
+        const confirm2 = confirm('ÚLTIMA ADVERTENCIA: Esta acción eliminará TODOS los datos. ¿Continuar?');
+        if (confirm2) {
+          showToast('Plataforma reseteada (demo)', 'error');
+        }
+      }
+    }
+    
+    // Smooth scroll to sections
+    document.querySelectorAll('.settings-nav-item').forEach(item => {
+      item.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+          
+          // Update active state
+          document.querySelectorAll('.settings-nav-item').forEach(i => i.classList.remove('active'));
+          this.classList.add('active');
+        }
+      });
+    });
+    
+    // Auto-login as admin for demo
+    const adminUser = MOCK_DATA.users.admins[0];
+    setCurrentUser(adminUser);
+  </script>
+</body>
+</html>

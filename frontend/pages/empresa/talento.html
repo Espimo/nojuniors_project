@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buscar Talento - NoJuniors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <style>
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: var(--space-8);
+      flex-wrap: wrap;
+      gap: var(--space-4);
+    }
+    
+    .search-section {
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-xl);
+      padding: var(--space-6);
+      margin-bottom: var(--space-6);
+    }
+    
+    .search-bar {
+      display: flex;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+    }
+    
+    .search-input-wrapper {
+      flex: 1;
+      min-width: 300px;
+      position: relative;
+    }
+    
+    .search-input-wrapper svg {
+      position: absolute;
+      left: var(--space-4);
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gray-400);
+    }
+    
+    .search-input-wrapper input {
+      padding-left: var(--space-12);
+    }
+    
+    .filters-toggle {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-3) var(--space-4);
+      background: var(--gray-100);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .filters-toggle:hover {
+      background: var(--gray-200);
+    }
+    
+    .filters-panel {
+      display: none;
+      padding-top: var(--space-6);
+      margin-top: var(--space-6);
+      border-top: 1px solid var(--gray-200);
+    }
+    
+    .filters-panel.active {
+      display: block;
+    }
+    
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-4);
+    }
+    
+    @media (max-width: 1024px) {
+      .filters-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (max-width: 640px) {
+      .filters-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .skill-filter-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-top: var(--space-4);
+    }
+    
+    .skill-filter-tag {
+      padding: var(--space-1) var(--space-3);
+      border-radius: var(--radius-full);
+      font-size: var(--text-sm);
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 1px solid var(--gray-200);
+      background: white;
+    }
+    
+    .skill-filter-tag:hover {
+      border-color: var(--primary-300);
+      background: var(--primary-50);
+    }
+    
+    .skill-filter-tag.selected {
+      background: var(--primary-100);
+      border-color: var(--primary-400);
+      color: var(--primary-700);
+    }
+    
+    .results-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-6);
+    }
+    
+    .results-count {
+      font-size: var(--text-sm);
+      color: var(--gray-600);
+    }
+    
+    .talent-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-6);
+    }
+    
+    @media (max-width: 1200px) {
+      .talent-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .talent-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .talent-card {
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      transition: all 0.2s;
+    }
+    
+    .talent-card:hover {
+      border-color: var(--gray-300);
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-2px);
+    }
+    
+    .talent-header {
+      padding: var(--space-6);
+      text-align: center;
+      background: linear-gradient(135deg, var(--gray-50), var(--gray-100));
+      border-bottom: 1px solid var(--gray-100);
+    }
+    
+    .talent-avatar {
+      width: 80px;
+      height: 80px;
+      background: var(--primary-100);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--text-2xl);
+      font-weight: 600;
+      color: var(--primary-700);
+      margin: 0 auto var(--space-4);
+      border: 3px solid white;
+      box-shadow: var(--shadow-md);
+    }
+    
+    .talent-name {
+      font-size: var(--text-lg);
+      font-weight: 600;
+      margin-bottom: var(--space-1);
+    }
+    
+    .talent-university {
+      font-size: var(--text-sm);
+      color: var(--gray-600);
+      margin-bottom: var(--space-2);
+    }
+    
+    .talent-status {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+      font-size: var(--text-xs);
+      color: var(--success-700);
+      background: var(--success-100);
+      padding: var(--space-1) var(--space-2);
+      border-radius: var(--radius-full);
+    }
+    
+    .talent-body {
+      padding: var(--space-5);
+    }
+    
+    .talent-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-2);
+      margin-bottom: var(--space-4);
+      padding-bottom: var(--space-4);
+      border-bottom: 1px solid var(--gray-100);
+    }
+    
+    .talent-stat {
+      text-align: center;
+    }
+    
+    .talent-stat-value {
+      font-weight: 700;
+      color: var(--gray-900);
+    }
+    
+    .talent-stat-label {
+      font-size: var(--text-xs);
+      color: var(--gray-500);
+    }
+    
+    .talent-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-bottom: var(--space-4);
+    }
+    
+    .talent-skill {
+      padding: var(--space-1) var(--space-2);
+      background: var(--gray-100);
+      border-radius: var(--radius-md);
+      font-size: var(--text-xs);
+      color: var(--gray-700);
+    }
+    
+    .talent-bio {
+      font-size: var(--text-sm);
+      color: var(--gray-600);
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    
+    .talent-footer {
+      padding: var(--space-4) var(--space-5);
+      background: var(--gray-50);
+      border-top: 1px solid var(--gray-100);
+      display: flex;
+      gap: var(--space-3);
+    }
+    
+    .talent-footer .btn {
+      flex: 1;
+    }
+    
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-2);
+      margin-top: var(--space-8);
+    }
+    
+    .pagination-btn {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .pagination-btn:hover {
+      background: var(--gray-50);
+      border-color: var(--gray-300);
+    }
+    
+    .pagination-btn.active {
+      background: var(--primary-500);
+      border-color: var(--primary-500);
+      color: white;
+    }
+    
+    /* Talent Profile Modal */
+    .talent-modal-content {
+      max-width: 700px;
+    }
+    
+    .talent-modal-header {
+      display: flex;
+      gap: var(--space-6);
+      padding-bottom: var(--space-6);
+      border-bottom: 1px solid var(--gray-100);
+      margin-bottom: var(--space-6);
+    }
+    
+    .talent-modal-avatar {
+      width: 100px;
+      height: 100px;
+      background: var(--primary-100);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--text-3xl);
+      font-weight: 600;
+      color: var(--primary-700);
+      flex-shrink: 0;
+    }
+    
+    .talent-modal-info {
+      flex: 1;
+    }
+    
+    .talent-modal-info h2 {
+      margin-bottom: var(--space-2);
+    }
+    
+    .talent-modal-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+      margin-bottom: var(--space-3);
+      color: var(--gray-600);
+    }
+    
+    .section-label {
+      font-weight: 600;
+      font-size: var(--text-sm);
+      color: var(--gray-500);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: var(--space-3);
+    }
+    
+    .modal-actions {
+      display: flex;
+      gap: var(--space-3);
+      justify-content: flex-end;
+      padding-top: var(--space-6);
+      border-top: 1px solid var(--gray-100);
+      margin-top: var(--space-6);
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <button class="btn-icon btn-ghost" onclick="toggleSidebar()">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+        <a href="dashboard.html" class="navbar-brand">NoJuniors</a>
+        <span class="badge badge-secondary">Empresa</span>
+      </div>
+      
+      <div class="flex items-center gap-4">
+        <div class="dropdown">
+          <button class="flex items-center gap-2" onclick="toggleDropdown(event)">
+            <div class="avatar" style="background: var(--secondary-100); color: var(--secondary-700);">TS</div>
+            <span class="text-sm font-medium hidden md:inline">Tech Startup SL</span>
+          </button>
+          <div class="dropdown-menu">
+            <a href="configuracion.html" class="dropdown-item">Configuración</a>
+            <a href="facturacion.html" class="dropdown-item">Facturación</a>
+            <div class="dropdown-divider"></div>
+            <a href="#" class="dropdown-item" onclick="logout()">Cerrar sesión</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <li class="sidebar-section">Principal</li>
+      <li><a href="dashboard.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </a></li>
+      
+      <li class="sidebar-section">Proyectos</li>
+      <li><a href="publicar-proyecto.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Publicar proyecto
+      </a></li>
+      <li><a href="mis-proyectos.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        Mis proyectos
+      </a></li>
+      <li><a href="aplicantes.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Aplicantes
+      </a></li>
+      
+      <li class="sidebar-section">Apprenticeships</li>
+      <li><a href="apprenticeships.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+        Activos
+      </a></li>
+      <li><a href="talento.html" class="sidebar-link active">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        Buscar talento
+      </a></li>
+      
+      <li class="sidebar-section">Cuenta</li>
+      <li><a href="facturacion.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        Facturación
+      </a></li>
+      <li><a href="configuracion.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Configuración
+      </a></li>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Page Header -->
+    <div class="page-header">
+      <div>
+        <h1>Buscar talento</h1>
+        <p class="text-gray-600">Encuentra el junior perfecto para tu proyecto</p>
+      </div>
+    </div>
+    
+    <!-- Search Section -->
+    <div class="search-section">
+      <div class="search-bar">
+        <div class="search-input-wrapper">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="text" class="form-input" placeholder="Buscar por nombre, habilidades o universidad...">
+        </div>
+        <button class="filters-toggle" onclick="toggleFilters()">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          Filtros
+        </button>
+        <button class="btn btn-primary">Buscar</button>
+      </div>
+      
+      <div class="filters-panel" id="filtersPanel">
+        <div class="filters-grid">
+          <div class="form-group">
+            <label class="form-label">Universidad</label>
+            <select class="form-input">
+              <option value="">Todas</option>
+              <option value="uc3m">UC3M</option>
+              <option value="upm">UPM</option>
+              <option value="ucm">UCM</option>
+              <option value="urjc">URJC</option>
+              <option value="uam">UAM</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Año de carrera</label>
+            <select class="form-input">
+              <option value="">Todos</option>
+              <option value="2">2º año</option>
+              <option value="3">3º año</option>
+              <option value="4">4º año</option>
+              <option value="master">Máster</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Disponibilidad</label>
+            <select class="form-input">
+              <option value="">Cualquiera</option>
+              <option value="available">Disponible ahora</option>
+              <option value="soon">Disponible pronto</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Idioma</label>
+            <select class="form-input">
+              <option value="">Todos</option>
+              <option value="es">Español</option>
+              <option value="en">Inglés</option>
+              <option value="both">Español e Inglés</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="mt-4">
+          <label class="form-label">Habilidades</label>
+          <div class="skill-filter-tags">
+            <span class="skill-filter-tag" data-skill="JavaScript">JavaScript</span>
+            <span class="skill-filter-tag" data-skill="TypeScript">TypeScript</span>
+            <span class="skill-filter-tag" data-skill="React">React</span>
+            <span class="skill-filter-tag" data-skill="Vue.js">Vue.js</span>
+            <span class="skill-filter-tag" data-skill="Node.js">Node.js</span>
+            <span class="skill-filter-tag" data-skill="Python">Python</span>
+            <span class="skill-filter-tag" data-skill="Java">Java</span>
+            <span class="skill-filter-tag" data-skill="PostgreSQL">PostgreSQL</span>
+            <span class="skill-filter-tag" data-skill="AWS">AWS</span>
+            <span class="skill-filter-tag" data-skill="Docker">Docker</span>
+            <span class="skill-filter-tag" data-skill="Git">Git</span>
+            <span class="skill-filter-tag" data-skill="Figma">Figma</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Results Info -->
+    <div class="results-info">
+      <span class="results-count">Mostrando 9 de 124 perfiles</span>
+      <select class="form-input" style="width: auto;">
+        <option value="relevance">Más relevantes</option>
+        <option value="recent">Más recientes</option>
+        <option value="experience">Mayor experiencia</option>
+      </select>
+    </div>
+    
+    <!-- Talent Grid -->
+    <div class="talent-grid">
+      <!-- Talent Card 1 -->
+      <div class="talent-card">
+        <div class="talent-header">
+          <div class="talent-avatar">MG</div>
+          <h3 class="talent-name">María García López</h3>
+          <p class="talent-university">UC3M · 3º Ing. Informática</p>
+          <span class="talent-status">
+            <span style="width: 8px; height: 8px; background: var(--success-500); border-radius: 50%;"></span>
+            Disponible
+          </span>
+        </div>
+        <div class="talent-body">
+          <div class="talent-stats">
+            <div class="talent-stat">
+              <div class="talent-stat-value">8.7</div>
+              <div class="talent-stat-label">Media</div>
+            </div>
+            <div class="talent-stat">
+              <div class="talent-stat-value">2</div>
+              <div class="talent-stat-label">Proyectos</div>
+            </div>
+            <div class="talent-stat">
+              <div class="talent-stat-value">85%</div>
+              <div class="talent-stat-label">Perfil</div>
+            </div>
+          </div>
+          <div class="talent-skills">
+            <span class="talent-skill">React</span>
+            <span class="talent-skill">TypeScript</span>
+            <span class="talent-skill">Tailwind</span>
+            <span class="talent-skill">+3</span>
+          </div>
+          <p class="talent-bio">Apasionada del desarrollo frontend y la creación de interfaces de usuario intuitivas.</p>
+        </div>
+        <div class="talent-footer">
+          <button class="btn btn-secondary" onclick="openTalentModal('maria')">Ver perfil</button>
+          <button class="btn btn-primary">Invitar</button>
+        </div>
+      </div>
+      
+      <!-- Talent Card 2 -->
+      <div class="talent-card">
+        <div class="talent-header">
+          <div class="talent-avatar" style="background: var(--secondary-100); color: var(--secondary-700);">PL</div>
+          <h3 class="talent-name">Pablo López Sanz</h3>
+          <p class="talent-university">UPM · 4º Ing. Software</p>
+          <span class="talent-status">
+            <span style="width: 8px; height: 8px; background: var(--success-500); border-radius: 50%;"></span>
+            Disponible
+          </span>
+        </div>
+        <div class="talent-body">
+          <div class="talent-stats">
+            <div class="talent-stat">
+              <div class="talent-stat-value">9.1</div>
+              <div class="talent-stat-label">Media</div>
+            </div>
+            <div class="talent-stat">
+              <div class="talent-stat-value">3</div>
+              <div class="talent-stat-label">Proyectos</div>
+            </div>
+            <div class="talent-stat">
+              <div class="talent-stat-value">92%</div>
+              <div class="talent-stat-label">Perfil</div>
+            </div>
+          </div>
+          <div class="talent-skills">
+            <span class="talent-skill">Node.js</span>
+            <span class="talent-skill">Python</span>
+            <span class="talent-skill">PostgreSQL</span>
+            <span class="talent-skill">+4</span>
+          </div>
+          <p class="talent-bio">Backend developer con experiencia en arquitectura de microservicios y APIs RESTful.</p>
+        </div>
+        <div class="talent-footer">
+          <button class="btn btn-secondary" onclick="openTalentModal('pablo')">Ver perfil</button>
+          <button class="btn btn-primary">Invitar</button>
+        </div>
+      </div>
+      
+      <!-- Talent Card 3 -->
+      <div class="talent-card">
+        <div class="talent-header">
+          <div class="talent-avatar" style="background: var(--success-100); color: var(--success-700);">SR</div>
+          <h3 class="talent-name">Sara Rodríguez Martín</h3>
+          <p class="talent-university">UCM · 3º Matemáticas + CS</p>
+          <span class="talent-status">
+            <span style="width: 8px; height: 8px; background: var(--success-500); border-radius: 50%;"></span>
+            Disponible
+          </span>
+        </div>
+        <div class="talent-body">
+          <div class="talent-stats">
+            <div class="talent-stat">
+              <div class="talent-stat-value">9.3</div>
+              <div class="talent-stat-label">Media</div>
+            </div>
+            <div class="talent-stat">
+              <div class="talent-stat-value">1</div>
+              <div class="talent-stat-label">Proyectos</div>
+            </div>
+            <div class="talent-stat">
+              <div class="talent-stat-value">78%</div>
+              <div class="talent-stat-label">Perfil</div>
+            </div>
+          </div>
+          <div class="talent-skills">
+            <span class="talent-skill">Python</span>
+            <span class="talent-skill">Pandas</span>
+            <span class="talent-skill">TensorFlow</span>
+            <span class="talent-skill">+2</span>
+          </div>
+          <p class="talent-bio">Enfocada en ciencia de datos y machine learning. Experiencia con análisis predictivo.</p>
+        </div>
+        <div class="talent-footer">
+          <button class="btn btn-secondary" onclick="openTalentModal('sara')">Ver perfil</button>
+          <button class="btn btn-primary">Invitar</button>
+        </div>
+      </div>
+      
+      <!-- Talent Card 4 -->
+      <div class="talent-card">
+        <div class="talent-header">
+          <div class="talent-avatar" style="background: var(--warning-100); color: var(--warning-700);">CR</div>
+          <h3 class="talent-name">Carlos Ruiz Moreno</h3>
+          <p class="talent-university">UPM · 4º Ing. Informática</p>
+          <span class="talent-status" style="background: var(--warning-100); color: var(--warning-700);">
+            <span style="width: 8px; height: 8px; background: var(--warning-500); border-radius: 50%;"></span>
+            En proyecto
+          </span>
+        </div>
+        <div class="talent-body">
+          <div class="talent-stats">
+            <div class="talent-stat">
+              <div class="talent-stat-value">8.9</div>
+              <div class="talent-stat-label">Media</div>
+            </div>
+            <div class="talent-stat">
+              <div class="talent-stat-value">4</div>
+              <div class="talent-stat-label">Proyectos</div>
+            </div>
+            <div class="talent-stat">
+              <div class="talent-stat-value">100%</div>
+              <div class="talent-stat-label">Perfil</div>
+            </div>
+          </div>
+          <div class="talent-skills">
+            <span class="talent-skill">Next.js</span>
+            <span class="talent-skill">TypeScript</span>
+            <span class="talent-skill">MongoDB</span>
+            <span class="talent-skill">+5</span>
+          </div>
+          <p class="talent-bio">Fullstack developer con experiencia en startups. Apasionado por productos digitales.</p>
+        </div>
+        <div class="talent-footer">
+          <button class="btn btn-secondary" onclick="openTalentModal('carlos')">Ver perfil</button>
+          <button class="btn btn-secondary" disabled>No disponible</button>
+        </div>
+      </div>
+      
+      <!-- Talent Card 5 -->
+      <div class="talent-card">
+        <div class="talent-header">
+          <div class="talent-avatar" style="background: var(--error-100); color: var(--error-700);">LF</div>
+          <h3 class="talent-name">Lucía Fernández Gil</h3>
+          <p class="talent-university">UC3M · 3º ADE + Informática</p>
+          <span class="talent-status">
+            <span style="width: 8px; height: 8px; background: var(--success-500); border-radius: 50%;"></span>
+            Disponible
+          </span>
+        </div>
+        <div class="talent-body">
+          <div class="talent-stats">
+            <div class="talent-stat">
+              <div class="talent-stat-value">8.5</div>
+              <div class="talent-stat-label">Media</div>
+            </div>
+            <div class="talent-stat">
+              <div class="talent-stat-value">1</div>
+              <div class="talent-stat-label">Proyectos</div>
+            </div>
+            <div class="talent-stat">
+              <div class="talent-stat-value">72%</div>
+              <div class="talent-stat-label">Perfil</div>
+            </div>
+          </div>
+          <div class="talent-skills">
+            <span class="talent-skill">React</span>
+            <span class="talent-skill">Node.js</span>
+            <span class="talent-skill">SQL</span>
+            <span class="talent-skill">+2</span>
+          </div>
+          <p class="talent-bio">Combinación de tecnología y negocio. Interesada en fintech y productos B2B.</p>
+        </div>
+        <div class="talent-footer">
+          <button class="btn btn-secondary" onclick="openTalentModal('lucia')">Ver perfil</button>
+          <button class="btn btn-primary">Invitar</button>
+        </div>
+      </div>
+      
+      <!-- Talent Card 6 -->
+      <div class="talent-card">
+        <div class="talent-header">
+          <div class="talent-avatar" style="background: var(--primary-100); color: var(--primary-700);">JM</div>
+          <h3 class="talent-name">Juan Martínez Ruiz</h3>
+          <p class="talent-university">URJC · 4º Ing. Telemática</p>
+          <span class="talent-status">
+            <span style="width: 8px; height: 8px; background: var(--success-500); border-radius: 50%;"></span>
+            Disponible
+          </span>
+        </div>
+        <div class="talent-body">
+          <div class="talent-stats">
+            <div class="talent-stat">
+              <div class="talent-stat-value">7.8</div>
+              <div class="talent-stat-label">Media</div>
+            </div>
+            <div class="talent-stat">
+              <div class="talent-stat-value">2</div>
+              <div class="talent-stat-label">Proyectos</div>
+            </div>
+            <div class="talent-stat">
+              <div class="talent-stat-value">88%</div>
+              <div class="talent-stat-label">Perfil</div>
+            </div>
+          </div>
+          <div class="talent-skills">
+            <span class="talent-skill">Java</span>
+            <span class="talent-skill">Spring Boot</span>
+            <span class="talent-skill">Docker</span>
+            <span class="talent-skill">+3</span>
+          </div>
+          <p class="talent-bio">Especializado en DevOps y arquitectura cloud. Experiencia con AWS y Kubernetes.</p>
+        </div>
+        <div class="talent-footer">
+          <button class="btn btn-secondary" onclick="openTalentModal('juan')">Ver perfil</button>
+          <button class="btn btn-primary">Invitar</button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Pagination -->
+    <div class="pagination">
+      <button class="pagination-btn">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button class="pagination-btn active">1</button>
+      <button class="pagination-btn">2</button>
+      <button class="pagination-btn">3</button>
+      <button class="pagination-btn">...</button>
+      <button class="pagination-btn">14</button>
+      <button class="pagination-btn">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </main>
+
+  <!-- Talent Profile Modal -->
+  <div class="modal-overlay" id="talentModal">
+    <div class="modal talent-modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Perfil del candidato</h3>
+        <button class="modal-close" onclick="closeTalentModal()">&times;</button>
+      </div>
+      
+      <div class="modal-body">
+        <div class="talent-modal-header">
+          <div class="talent-modal-avatar">MG</div>
+          <div class="talent-modal-info">
+            <h2>María García López</h2>
+            <div class="talent-modal-meta">
+              <span>🎓 UC3M</span>
+              <span>📚 3º Ing. Informática</span>
+              <span>📍 Madrid</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="talent-status" style="font-size: var(--text-sm);">
+                <span style="width: 8px; height: 8px; background: var(--success-500); border-radius: 50%;"></span>
+                Disponible para proyectos
+              </span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="mb-6">
+          <div class="section-label">Sobre mí</div>
+          <p class="text-gray-700">Estudiante de Ingeniería Informática apasionada por el desarrollo frontend y la creación de interfaces de usuario intuitivas. Tengo experiencia con React, TypeScript y diferentes bibliotecas de UI. Me encanta aprender nuevas tecnologías y trabajar en equipo en proyectos desafiantes.</p>
+        </div>
+        
+        <div class="mb-6">
+          <div class="section-label">Habilidades técnicas</div>
+          <div class="talent-skills" style="gap: var(--space-2);">
+            <span class="talent-skill">React</span>
+            <span class="talent-skill">TypeScript</span>
+            <span class="talent-skill">Tailwind CSS</span>
+            <span class="talent-skill">JavaScript</span>
+            <span class="talent-skill">HTML/CSS</span>
+            <span class="talent-skill">Git</span>
+            <span class="talent-skill">Figma</span>
+            <span class="talent-skill">Chart.js</span>
+          </div>
+        </div>
+        
+        <div class="mb-6">
+          <div class="section-label">Estadísticas</div>
+          <div class="talent-stats" style="background: var(--gray-50); border-radius: var(--radius-lg); padding: var(--space-4);">
+            <div class="talent-stat">
+              <div class="talent-stat-value">8.7</div>
+              <div class="talent-stat-label">Media académica</div>
+            </div>
+            <div class="talent-stat">
+              <div class="talent-stat-value">2</div>
+              <div class="talent-stat-label">Proyectos completados</div>
+            </div>
+            <div class="talent-stat">
+              <div class="talent-stat-value">85%</div>
+              <div class="talent-stat-label">Perfil completado</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="mb-6">
+          <div class="section-label">Enlaces</div>
+          <div class="portfolio-links" style="display: flex; flex-wrap: wrap; gap: var(--space-3);">
+            <a href="#" class="portfolio-link">
+              <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+              GitHub
+            </a>
+            <a href="#" class="portfolio-link">
+              <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+              LinkedIn
+            </a>
+            <a href="#" class="portfolio-link">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              Portfolio
+            </a>
+          </div>
+        </div>
+        
+        <div class="modal-actions">
+          <button class="btn btn-secondary" onclick="closeTalentModal()">Cerrar</button>
+          <button class="btn btn-primary" onclick="inviteTalent()">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Invitar a proyecto
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../js/mockdata.js"></script>
+  <script>
+    // Filter toggle
+    function toggleFilters() {
+      document.getElementById('filtersPanel').classList.toggle('active');
+    }
+    
+    // Skill filter tags
+    document.querySelectorAll('.skill-filter-tag').forEach(tag => {
+      tag.addEventListener('click', function() {
+        this.classList.toggle('selected');
+      });
+    });
+    
+    // Modal functions
+    function openTalentModal(talentId) {
+      document.getElementById('talentModal').classList.add('active');
+    }
+    
+    function closeTalentModal() {
+      document.getElementById('talentModal').classList.remove('active');
+    }
+    
+    function inviteTalent() {
+      closeTalentModal();
+      showToast('Invitación enviada correctamente', 'success');
+    }
+    
+    // Close modal on outside click
+    document.getElementById('talentModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeTalentModal();
+      }
+    });
+    
+    // Auto-login as empresa for demo
+    const empresaUser = MOCK_DATA.users.empresas[0];
+    setCurrentUser(empresaUser);
+  </script>
+</body>
+</html>

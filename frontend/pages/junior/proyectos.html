@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explorar Proyectos - NoJuniors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <style>
+    .projects-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: var(--space-6);
+    }
+    
+    @media (max-width: 1024px) {
+      .projects-layout {
+        grid-template-columns: 1fr;
+      }
+      
+      .filters-sidebar {
+        display: none;
+      }
+      
+      .filters-sidebar.active {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: white;
+        z-index: 1000;
+        padding: var(--space-6);
+        overflow-y: auto;
+      }
+    }
+    
+    .filters-sidebar {
+      background: white;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--gray-200);
+      padding: var(--space-6);
+      height: fit-content;
+      position: sticky;
+      top: calc(var(--navbar-height) + var(--space-6));
+    }
+    
+    .filters-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-6);
+    }
+    
+    .filter-group {
+      margin-bottom: var(--space-6);
+    }
+    
+    .filter-group:last-child {
+      margin-bottom: 0;
+    }
+    
+    .filter-label {
+      font-weight: 600;
+      font-size: var(--text-sm);
+      margin-bottom: var(--space-3);
+      display: block;
+    }
+    
+    .filter-checkbox {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-2) 0;
+      cursor: pointer;
+      font-size: var(--text-sm);
+    }
+    
+    .filter-checkbox input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary-600);
+    }
+    
+    .projects-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-6);
+      flex-wrap: wrap;
+      gap: var(--space-4);
+    }
+    
+    .search-box {
+      display: flex;
+      gap: var(--space-2);
+      flex: 1;
+      max-width: 400px;
+    }
+    
+    .search-box input {
+      flex: 1;
+    }
+    
+    .view-toggle {
+      display: flex;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    
+    .view-toggle button {
+      padding: var(--space-2) var(--space-3);
+      background: white;
+      border: none;
+      cursor: pointer;
+    }
+    
+    .view-toggle button.active {
+      background: var(--primary-50);
+      color: var(--primary-600);
+    }
+    
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-6);
+    }
+    
+    @media (max-width: 1200px) {
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .projects-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+    
+    .project-card-list {
+      background: white;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--gray-200);
+      padding: var(--space-6);
+      display: flex;
+      gap: var(--space-6);
+      transition: all 0.2s;
+    }
+    
+    .project-card-list:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-2px);
+    }
+    
+    .project-card-list .project-logo {
+      width: 64px;
+      height: 64px;
+      border-radius: var(--radius-lg);
+      background: var(--primary-100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: var(--text-lg);
+      color: var(--primary-700);
+      flex-shrink: 0;
+    }
+    
+    .project-card-list .project-content {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .project-card-list .project-title {
+      font-size: var(--text-lg);
+      font-weight: 600;
+      margin-bottom: var(--space-1);
+    }
+    
+    .project-card-list .project-company {
+      color: var(--gray-600);
+      font-size: var(--text-sm);
+      margin-bottom: var(--space-3);
+    }
+    
+    .project-card-list .project-description {
+      color: var(--gray-600);
+      font-size: var(--text-sm);
+      margin-bottom: var(--space-4);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    
+    .project-card-list .project-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+      font-size: var(--text-sm);
+      color: var(--gray-500);
+    }
+    
+    .project-card-list .project-actions {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      justify-content: center;
+    }
+    
+    .match-score {
+      text-align: center;
+      padding: var(--space-3);
+      background: var(--success-50);
+      border-radius: var(--radius-lg);
+      margin-bottom: var(--space-2);
+    }
+    
+    .match-score-value {
+      font-size: var(--text-xl);
+      font-weight: 700;
+      color: var(--success-600);
+    }
+    
+    .match-score-label {
+      font-size: var(--text-xs);
+      color: var(--success-700);
+    }
+    
+    .no-results {
+      text-align: center;
+      padding: var(--space-16);
+      color: var(--gray-500);
+    }
+    
+    .no-results svg {
+      width: 64px;
+      height: 64px;
+      margin-bottom: var(--space-4);
+      opacity: 0.5;
+    }
+    
+    .mobile-filter-btn {
+      display: none;
+    }
+    
+    @media (max-width: 1024px) {
+      .mobile-filter-btn {
+        display: flex;
+      }
+    }
+    
+    .pagination {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-2);
+      margin-top: var(--space-8);
+    }
+    
+    .pagination button {
+      padding: var(--space-2) var(--space-4);
+      border: 1px solid var(--gray-200);
+      background: white;
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .pagination button:hover {
+      background: var(--gray-50);
+    }
+    
+    .pagination button.active {
+      background: var(--primary-600);
+      border-color: var(--primary-600);
+      color: white;
+    }
+    
+    .applied-badge {
+      position: absolute;
+      top: var(--space-4);
+      left: var(--space-4);
+      background: var(--primary-600);
+      color: white;
+      padding: var(--space-1) var(--space-2);
+      border-radius: var(--radius-md);
+      font-size: var(--text-xs);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <button class="btn-icon btn-ghost" onclick="toggleSidebar()">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+        <a href="dashboard.html" class="navbar-brand">NoJuniors</a>
+      </div>
+      
+      <div class="flex items-center gap-4">
+        <button class="btn-icon btn-ghost relative">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span style="position: absolute; top: 0; right: 0; width: 8px; height: 8px; background: var(--error-500); border-radius: 50%;"></span>
+        </button>
+        
+        <div class="dropdown">
+          <button class="flex items-center gap-2" onclick="toggleDropdown(event)">
+            <div class="avatar">MG</div>
+            <span class="text-sm font-medium hidden md:inline">María García</span>
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 6l4 4 4-4"/>
+            </svg>
+          </button>
+          <div class="dropdown-menu">
+            <a href="perfil.html" class="dropdown-item">Mi perfil</a>
+            <a href="certificados.html" class="dropdown-item">Certificados</a>
+            <div class="dropdown-divider"></div>
+            <a href="#" class="dropdown-item" onclick="logout()">Cerrar sesión</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <li class="sidebar-section">Principal</li>
+      <li><a href="dashboard.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </a></li>
+      <li><a href="proyectos.html" class="sidebar-link active">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        Explorar proyectos
+      </a></li>
+      <li><a href="aplicaciones.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        Mis aplicaciones
+      </a></li>
+      
+      <li class="sidebar-section">Apprenticeship</li>
+      <li><a href="apprenticeship.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+        Mi apprenticeship
+      </a></li>
+      
+      <li class="sidebar-section">Cuenta</li>
+      <li><a href="perfil.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Mi perfil
+      </a></li>
+      <li><a href="certificados.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+        Certificados
+      </a></li>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <h1 class="mb-6">Explorar proyectos</h1>
+    
+    <div class="projects-layout">
+      <!-- Filters Sidebar -->
+      <aside class="filters-sidebar" id="filtersSidebar">
+        <div class="filters-header">
+          <h3>Filtros</h3>
+          <button class="btn btn-ghost btn-sm" onclick="clearFilters()">Limpiar</button>
+        </div>
+        
+        <div class="filter-group">
+          <label class="filter-label">Área</label>
+          <label class="filter-checkbox">
+            <input type="checkbox" name="area" value="frontend" checked>
+            Frontend
+          </label>
+          <label class="filter-checkbox">
+            <input type="checkbox" name="area" value="backend">
+            Backend
+          </label>
+          <label class="filter-checkbox">
+            <input type="checkbox" name="area" value="fullstack">
+            Full Stack
+          </label>
+          <label class="filter-checkbox">
+            <input type="checkbox" name="area" value="mobile">
+            Mobile
+          </label>
+          <label class="filter-checkbox">
+            <input type="checkbox" name="area" value="data">
+            Data / Analytics
+          </label>
+          <label class="filter-checkbox">
+            <input type="checkbox" name="area" value="design">
+            UX/UI Design
+          </label>
+        </div>
+        
+        <div class="filter-group">
+          <label class="filter-label">Duración</label>
+          <label class="filter-checkbox">
+            <input type="checkbox" name="duration" value="3">
+            3 meses
+          </label>
+          <label class="filter-checkbox">
+            <input type="checkbox" name="duration" value="4">
+            4 meses
+          </label>
+          <label class="filter-checkbox">
+            <input type="checkbox" name="duration" value="6">
+            6 meses
+          </label>
+        </div>
+        
+        <div class="filter-group">
+          <label class="filter-label">Horas por semana</label>
+          <label class="filter-checkbox">
+            <input type="checkbox" name="hours" value="10">
+            10h/semana
+          </label>
+          <label class="filter-checkbox">
+            <input type="checkbox" name="hours" value="15" checked>
+            15h/semana
+          </label>
+          <label class="filter-checkbox">
+            <input type="checkbox" name="hours" value="20">
+            20h/semana
+          </label>
+        </div>
+        
+        <div class="filter-group">
+          <label class="filter-label">Tecnologías</label>
+          <label class="filter-checkbox">
+            <input type="checkbox" name="tech" value="react" checked>
+            React
+          </label>
+          <label class="filter-checkbox">
+            <input type="checkbox" name="tech" value="vue">
+            Vue.js
+          </label>
+          <label class="filter-checkbox">
+            <input type="checkbox" name="tech" value="angular">
+            Angular
+          </label>
+          <label class="filter-checkbox">
+            <input type="checkbox" name="tech" value="node">
+            Node.js
+          </label>
+          <label class="filter-checkbox">
+            <input type="checkbox" name="tech" value="python">
+            Python
+          </label>
+        </div>
+        
+        <button class="btn btn-primary w-full" onclick="applyFilters()">Aplicar filtros</button>
+        <button class="btn btn-secondary w-full mt-2 md:hidden" onclick="closeFilters()">Cerrar</button>
+      </aside>
+      
+      <!-- Projects List -->
+      <div class="projects-content">
+        <div class="projects-header">
+          <div class="search-box">
+            <input type="text" class="form-input" placeholder="Buscar proyectos..." id="searchInput" onkeyup="filterProjects()">
+            <button class="btn btn-primary">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+              </svg>
+            </button>
+          </div>
+          
+          <div class="flex items-center gap-4">
+            <button class="btn btn-secondary mobile-filter-btn" onclick="openFilters()">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/>
+              </svg>
+              Filtros
+            </button>
+            
+            <select class="form-select" id="sortSelect" onchange="sortProjects()" style="width: auto;">
+              <option value="match">Match score</option>
+              <option value="recent">Más recientes</option>
+              <option value="duration">Duración</option>
+            </select>
+            
+            <div class="view-toggle">
+              <button class="active" onclick="setView('grid')" id="gridViewBtn">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              </button>
+              <button onclick="setView('list')" id="listViewBtn">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <p class="text-sm text-gray-500 mb-4"><span id="resultsCount">5</span> proyectos encontrados</p>
+        
+        <!-- Grid View -->
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Projects will be loaded via JS -->
+        </div>
+        
+        <!-- List View (hidden by default) -->
+        <div class="projects-list hidden" id="projectsList">
+          <!-- Projects will be loaded via JS -->
+        </div>
+        
+        <!-- Pagination -->
+        <div class="pagination">
+          <button disabled>← Anterior</button>
+          <button class="active">1</button>
+          <button>2</button>
+          <button>Siguiente →</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../../js/mockdata.js"></script>
+  <script>
+    let currentView = 'grid';
+    let projects = [];
+    
+    // Load projects
+    function loadProjects() {
+      const currentUser = getCurrentUser() || MOCK_DATA.users.juniors[0];
+      const userApplications = getApplicationsByJuniorId(currentUser.id);
+      const appliedProjectIds = userApplications.map(a => a.projectId);
+      
+      projects = MOCK_DATA.projects
+        .filter(p => p.status === 'open')
+        .map(project => ({
+          ...project,
+          company: getCompanyById(project.companyId),
+          matchScore: calculateMatchScore(currentUser.skills || ['React', 'JavaScript', 'CSS'], project.skillsRequired),
+          hasApplied: appliedProjectIds.includes(project.id)
+        }))
+        .sort((a, b) => b.matchScore - a.matchScore);
+      
+      renderProjects();
+    }
+    
+    function renderProjects() {
+      const gridContainer = document.getElementById('projectsGrid');
+      const listContainer = document.getElementById('projectsList');
+      
+      document.getElementById('resultsCount').textContent = projects.length;
+      
+      // Grid view
+      gridContainer.innerHTML = projects.map(project => `
+        <div class="project-card card-hover relative" onclick="window.location.href='proyecto-detalle.html?id=${project.id}'">
+          ${project.hasApplied ? '<span class="applied-badge">✓ Aplicado</span>' : ''}
+          <span class="match-badge" style="top: ${project.hasApplied ? '48px' : '16px'};">${project.matchScore}% match</span>
+          <div class="project-card-header">
+            <div class="project-card-logo">${project.company?.avatar || 'NA'}</div>
+            <div>
+              <div class="project-card-title">${project.title}</div>
+              <div class="project-card-company">${project.company?.companyName || 'Empresa'}</div>
+            </div>
+          </div>
+          <div class="project-card-body">
+            <p class="text-sm text-gray-600 mb-4">${project.description.substring(0, 120)}...</p>
+            <div class="project-card-tags">
+              ${project.skillsRequired.slice(0, 3).map(skill => `<span class="tag">${skill}</span>`).join('')}
+              ${project.skillsRequired.length > 3 ? `<span class="tag">+${project.skillsRequired.length - 3}</span>` : ''}
+            </div>
+          </div>
+          <div class="project-card-footer">
+            <div class="project-card-meta">
+              <span>📅 ${project.durationMonths} meses</span>
+              <span>⏰ ${project.hoursPerWeek}h/sem</span>
+            </div>
+            <span class="badge ${getAreaBadgeClass(project.area)}">${getAreaLabel(project.area)}</span>
+          </div>
+        </div>
+      `).join('');
+      
+      // List view
+      listContainer.innerHTML = projects.map(project => `
+        <div class="project-card-list" onclick="window.location.href='proyecto-detalle.html?id=${project.id}'">
+          <div class="project-logo">${project.company?.avatar || 'NA'}</div>
+          <div class="project-content">
+            <div class="flex items-center gap-2">
+              <h3 class="project-title">${project.title}</h3>
+              ${project.hasApplied ? '<span class="badge badge-primary">Aplicado</span>' : ''}
+            </div>
+            <p class="project-company">${project.company?.companyName || 'Empresa'}</p>
+            <p class="project-description">${project.description}</p>
+            <div class="project-card-tags mb-3">
+              ${project.skillsRequired.slice(0, 5).map(skill => `<span class="tag">${skill}</span>`).join('')}
+            </div>
+            <div class="project-meta">
+              <span>📅 ${project.durationMonths} meses</span>
+              <span>⏰ ${project.hoursPerWeek}h/semana</span>
+              <span>🏷️ ${getAreaLabel(project.area)}</span>
+            </div>
+          </div>
+          <div class="project-actions">
+            <div class="match-score">
+              <div class="match-score-value">${project.matchScore}%</div>
+              <div class="match-score-label">match</div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="event.stopPropagation(); window.location.href='proyecto-detalle.html?id=${project.id}'">
+              Ver detalles
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+    
+    function setView(view) {
+      currentView = view;
+      
+      if (view === 'grid') {
+        document.getElementById('projectsGrid').classList.remove('hidden');
+        document.getElementById('projectsList').classList.add('hidden');
+        document.getElementById('gridViewBtn').classList.add('active');
+        document.getElementById('listViewBtn').classList.remove('active');
+      } else {
+        document.getElementById('projectsGrid').classList.add('hidden');
+        document.getElementById('projectsList').classList.remove('hidden');
+        document.getElementById('gridViewBtn').classList.remove('active');
+        document.getElementById('listViewBtn').classList.add('active');
+      }
+    }
+    
+    function filterProjects() {
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      const filtered = projects.filter(p => 
+        p.title.toLowerCase().includes(query) ||
+        p.description.toLowerCase().includes(query) ||
+        p.skillsRequired.some(s => s.toLowerCase().includes(query))
+      );
+      
+      // Re-render with filtered projects
+      const temp = projects;
+      projects = filtered;
+      renderProjects();
+      projects = temp;
+    }
+    
+    function sortProjects() {
+      const sortBy = document.getElementById('sortSelect').value;
+      
+      switch (sortBy) {
+        case 'match':
+          projects.sort((a, b) => b.matchScore - a.matchScore);
+          break;
+        case 'recent':
+          projects.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+          break;
+        case 'duration':
+          projects.sort((a, b) => a.durationMonths - b.durationMonths);
+          break;
+      }
+      
+      renderProjects();
+    }
+    
+    function applyFilters() {
+      // In a real app, this would filter based on selected checkboxes
+      showToast('Filtros aplicados', 'success');
+      closeFilters();
+    }
+    
+    function clearFilters() {
+      document.querySelectorAll('.filters-sidebar input[type="checkbox"]').forEach(cb => cb.checked = false);
+      showToast('Filtros limpiados', 'info');
+    }
+    
+    function openFilters() {
+      document.getElementById('filtersSidebar').classList.add('active');
+    }
+    
+    function closeFilters() {
+      document.getElementById('filtersSidebar').classList.remove('active');
+    }
+    
+    // Initialize
+    loadProjects();
+  </script>
+</body>
+</html>

@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Apprenticeship - NoJuniors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <style>
+    .apprenticeship-header {
+      background: linear-gradient(135deg, var(--primary-600), var(--secondary-600));
+      border-radius: var(--radius-2xl);
+      padding: var(--space-8);
+      color: white;
+      margin-bottom: var(--space-8);
+    }
+    
+    .apprenticeship-header h1 {
+      color: white;
+      margin-bottom: var(--space-2);
+    }
+    
+    .apprenticeship-company {
+      opacity: 0.9;
+      margin-bottom: var(--space-4);
+    }
+    
+    .apprenticeship-dates {
+      display: flex;
+      gap: var(--space-6);
+      font-size: var(--text-sm);
+      opacity: 0.9;
+    }
+    
+    .progress-overview {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-4);
+      margin-bottom: var(--space-8);
+    }
+    
+    @media (max-width: 1024px) {
+      .progress-overview {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (max-width: 640px) {
+      .progress-overview {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .progress-card {
+      background: white;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--gray-200);
+      padding: var(--space-6);
+      text-align: center;
+    }
+    
+    .progress-card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto var(--space-3);
+      font-size: 24px;
+    }
+    
+    .progress-card-icon.primary { background: var(--primary-100); }
+    .progress-card-icon.success { background: var(--success-100); }
+    .progress-card-icon.warning { background: var(--warning-100); }
+    .progress-card-icon.secondary { background: var(--secondary-100); }
+    
+    .progress-card-value {
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      margin-bottom: var(--space-1);
+    }
+    
+    .progress-card-label {
+      font-size: var(--text-sm);
+      color: var(--gray-600);
+    }
+    
+    .apprenticeship-layout {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: var(--space-8);
+    }
+    
+    @media (max-width: 1200px) {
+      .apprenticeship-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .section-card {
+      background: white;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--gray-200);
+      padding: var(--space-6);
+      margin-bottom: var(--space-6);
+    }
+    
+    .section-title {
+      font-size: var(--text-lg);
+      font-weight: 600;
+      margin-bottom: var(--space-4);
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+    
+    .milestone-card {
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      margin-bottom: var(--space-3);
+    }
+    
+    .milestone-card:last-child {
+      margin-bottom: 0;
+    }
+    
+    .milestone-card.completed {
+      border-color: var(--success-300);
+      background: var(--success-50);
+    }
+    
+    .milestone-card.current {
+      border-color: var(--primary-400);
+      background: var(--primary-50);
+      box-shadow: 0 0 0 3px var(--primary-100);
+    }
+    
+    .milestone-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-2);
+    }
+    
+    .milestone-title {
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+    
+    .milestone-status {
+      font-size: var(--text-xs);
+      padding: var(--space-1) var(--space-2);
+      border-radius: var(--radius-full);
+    }
+    
+    .milestone-status.completed {
+      background: var(--success-100);
+      color: var(--success-700);
+    }
+    
+    .milestone-status.current {
+      background: var(--primary-100);
+      color: var(--primary-700);
+    }
+    
+    .milestone-status.pending {
+      background: var(--gray-100);
+      color: var(--gray-600);
+    }
+    
+    .milestone-description {
+      font-size: var(--text-sm);
+      color: var(--gray-600);
+      margin-bottom: var(--space-3);
+    }
+    
+    .milestone-progress {
+      margin-bottom: var(--space-2);
+    }
+    
+    .milestone-dates {
+      font-size: var(--text-xs);
+      color: var(--gray-500);
+    }
+    
+    .time-log-form {
+      background: var(--gray-50);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      margin-bottom: var(--space-6);
+    }
+    
+    .time-log-form h4 {
+      margin-bottom: var(--space-3);
+    }
+    
+    .time-log-quick {
+      display: flex;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-3);
+    }
+    
+    .time-log-quick button {
+      padding: var(--space-2) var(--space-3);
+      border: 1px solid var(--gray-300);
+      background: white;
+      border-radius: var(--radius-md);
+      font-size: var(--text-sm);
+      cursor: pointer;
+    }
+    
+    .time-log-quick button:hover {
+      border-color: var(--primary-500);
+      background: var(--primary-50);
+    }
+    
+    .time-log-list {
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    
+    .time-log-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-3);
+      border-bottom: 1px solid var(--gray-100);
+    }
+    
+    .time-log-item:last-child {
+      border-bottom: none;
+    }
+    
+    .time-log-date {
+      font-size: var(--text-sm);
+      color: var(--gray-600);
+    }
+    
+    .time-log-hours {
+      font-weight: 600;
+      color: var(--primary-600);
+    }
+    
+    .mentor-card {
+      display: flex;
+      gap: var(--space-4);
+      padding: var(--space-4);
+      background: var(--gray-50);
+      border-radius: var(--radius-lg);
+      margin-bottom: var(--space-4);
+    }
+    
+    .mentor-avatar {
+      width: 56px;
+      height: 56px;
+      background: var(--primary-100);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--primary-700);
+    }
+    
+    .mentor-info h4 {
+      margin-bottom: var(--space-1);
+    }
+    
+    .mentor-info p {
+      font-size: var(--text-sm);
+      color: var(--gray-600);
+    }
+    
+    .next-meeting {
+      background: var(--primary-50);
+      border: 1px solid var(--primary-200);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+    }
+    
+    .next-meeting h4 {
+      color: var(--primary-700);
+      margin-bottom: var(--space-2);
+      font-size: var(--text-sm);
+    }
+    
+    .next-meeting p {
+      font-size: var(--text-sm);
+    }
+    
+    .chat-preview {
+      max-height: 300px;
+      overflow-y: auto;
+      margin-bottom: var(--space-4);
+    }
+    
+    .chat-message {
+      display: flex;
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+    }
+    
+    .chat-message.sent {
+      flex-direction: row-reverse;
+    }
+    
+    .chat-avatar {
+      width: 36px;
+      height: 36px;
+      background: var(--primary-100);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--text-xs);
+      font-weight: 600;
+      color: var(--primary-700);
+      flex-shrink: 0;
+    }
+    
+    .chat-bubble {
+      max-width: 70%;
+      padding: var(--space-3);
+      border-radius: var(--radius-lg);
+      background: var(--gray-100);
+    }
+    
+    .chat-message.sent .chat-bubble {
+      background: var(--primary-600);
+      color: white;
+    }
+    
+    .chat-bubble p {
+      font-size: var(--text-sm);
+      margin-bottom: var(--space-1);
+    }
+    
+    .chat-time {
+      font-size: var(--text-xs);
+      opacity: 0.7;
+    }
+    
+    .no-apprenticeship {
+      text-align: center;
+      padding: var(--space-16);
+    }
+    
+    .no-apprenticeship svg {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto var(--space-6);
+      opacity: 0.3;
+    }
+    
+    .no-apprenticeship h2 {
+      margin-bottom: var(--space-3);
+    }
+    
+    .no-apprenticeship p {
+      color: var(--gray-600);
+      margin-bottom: var(--space-6);
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <button class="btn-icon btn-ghost" onclick="toggleSidebar()">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+        <a href="dashboard.html" class="navbar-brand">NoJuniors</a>
+      </div>
+      
+      <div class="flex items-center gap-4">
+        <div class="dropdown">
+          <button class="flex items-center gap-2" onclick="toggleDropdown(event)">
+            <div class="avatar">MG</div>
+            <span class="text-sm font-medium hidden md:inline">María García</span>
+          </button>
+          <div class="dropdown-menu">
+            <a href="perfil.html" class="dropdown-item">Mi perfil</a>
+            <a href="certificados.html" class="dropdown-item">Certificados</a>
+            <div class="dropdown-divider"></div>
+            <a href="#" class="dropdown-item" onclick="logout()">Cerrar sesión</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <li class="sidebar-section">Principal</li>
+      <li><a href="dashboard.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </a></li>
+      <li><a href="proyectos.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        Explorar proyectos
+      </a></li>
+      <li><a href="aplicaciones.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+        Mis aplicaciones
+      </a></li>
+      <li class="sidebar-section">Apprenticeship</li>
+      <li><a href="apprenticeship.html" class="sidebar-link active">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+        Mi apprenticeship
+      </a></li>
+      <li class="sidebar-section">Cuenta</li>
+      <li><a href="perfil.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Mi perfil
+      </a></li>
+      <li><a href="certificados.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+        Certificados
+      </a></li>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Active Apprenticeship View -->
+    <div id="activeApprenticeship">
+      <!-- Header -->
+      <div class="apprenticeship-header">
+        <div class="flex justify-between items-start flex-wrap gap-4">
+          <div>
+            <span class="badge badge-success mb-2">Apprenticeship activo</span>
+            <h1>Desarrollo Frontend Dashboard</h1>
+            <p class="apprenticeship-company">Tech Startup SL</p>
+            <div class="apprenticeship-dates">
+              <span>📅 Inicio: 1 Feb 2024</span>
+              <span>🏁 Fin estimado: 31 May 2024</span>
+              <span>⏰ 15h/semana</span>
+            </div>
+          </div>
+          <div class="text-right">
+            <div style="font-size: 48px; font-weight: 700;">65%</div>
+            <div style="opacity: 0.9; font-size: 14px;">completado</div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Progress Overview -->
+      <div class="progress-overview">
+        <div class="progress-card">
+          <div class="progress-card-icon primary">⏱️</div>
+          <div class="progress-card-value">87h</div>
+          <div class="progress-card-label">Horas registradas</div>
+        </div>
+        <div class="progress-card">
+          <div class="progress-card-icon success">✓</div>
+          <div class="progress-card-value">2/4</div>
+          <div class="progress-card-label">Milestones completados</div>
+        </div>
+        <div class="progress-card">
+          <div class="progress-card-icon warning">📅</div>
+          <div class="progress-card-value">8</div>
+          <div class="progress-card-label">Semanas restantes</div>
+        </div>
+        <div class="progress-card">
+          <div class="progress-card-icon secondary">⭐</div>
+          <div class="progress-card-value">4.8</div>
+          <div class="progress-card-label">Valoración actual</div>
+        </div>
+      </div>
+      
+      <!-- Main Layout -->
+      <div class="apprenticeship-layout">
+        <!-- Left Column -->
+        <div>
+          <!-- Milestones -->
+          <div class="section-card">
+            <h2 class="section-title">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 6v6l4 2"/></svg>
+              Milestones del proyecto
+            </h2>
+            
+            <div class="milestone-card completed">
+              <div class="milestone-header">
+                <span class="milestone-title">✓ Onboarding y setup</span>
+                <span class="milestone-status completed">Completado</span>
+              </div>
+              <p class="milestone-description">Configuración del entorno, acceso a repositorios y familiarización con el proyecto.</p>
+              <div class="milestone-dates">1 Feb - 14 Feb 2024</div>
+            </div>
+            
+            <div class="milestone-card completed">
+              <div class="milestone-header">
+                <span class="milestone-title">✓ Desarrollo de componentes base</span>
+                <span class="milestone-status completed">Completado</span>
+              </div>
+              <p class="milestone-description">Crear la biblioteca de componentes UI siguiendo el design system.</p>
+              <div class="milestone-progress">
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width: 100%"></div>
+                </div>
+              </div>
+              <div class="milestone-dates">15 Feb - 14 Mar 2024</div>
+            </div>
+            
+            <div class="milestone-card current">
+              <div class="milestone-header">
+                <span class="milestone-title">🔄 Integración con API</span>
+                <span class="milestone-status current">En progreso</span>
+              </div>
+              <p class="milestone-description">Conectar los componentes con el backend y gestionar el estado.</p>
+              <div class="milestone-progress">
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width: 45%"></div>
+                </div>
+              </div>
+              <div class="milestone-dates">15 Mar - 11 Abr 2024 · 45% completado</div>
+            </div>
+            
+            <div class="milestone-card">
+              <div class="milestone-header">
+                <span class="milestone-title">Testing y documentación</span>
+                <span class="milestone-status pending">Pendiente</span>
+              </div>
+              <p class="milestone-description">Escribir tests, documentar componentes y preparar la entrega final.</p>
+              <div class="milestone-dates">12 Abr - 31 May 2024</div>
+            </div>
+          </div>
+          
+          <!-- Time Tracking -->
+          <div class="section-card">
+            <h2 class="section-title">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Registro de horas
+            </h2>
+            
+            <div class="time-log-form">
+              <h4>Registrar horas de hoy</h4>
+              <div class="time-log-quick">
+                <button onclick="logTime(1)">+1h</button>
+                <button onclick="logTime(2)">+2h</button>
+                <button onclick="logTime(3)">+3h</button>
+                <button onclick="logTime(4)">+4h</button>
+              </div>
+              <div class="flex gap-2">
+                <input type="number" class="form-input" placeholder="Horas" min="0.5" max="8" step="0.5" id="customHours">
+                <input type="text" class="form-input" placeholder="Descripción (opcional)" id="hoursDescription">
+                <button class="btn btn-primary" onclick="logCustomTime()">Registrar</button>
+              </div>
+            </div>
+            
+            <h4 class="mb-3">Registro reciente</h4>
+            <div class="time-log-list">
+              <div class="time-log-item">
+                <div>
+                  <div class="text-sm font-medium">Hoy</div>
+                  <div class="time-log-date">Integración endpoint usuarios</div>
+                </div>
+                <span class="time-log-hours">3h</span>
+              </div>
+              <div class="time-log-item">
+                <div>
+                  <div class="text-sm font-medium">Ayer</div>
+                  <div class="time-log-date">Componente de tabla paginada</div>
+                </div>
+                <span class="time-log-hours">4h</span>
+              </div>
+              <div class="time-log-item">
+                <div>
+                  <div class="text-sm font-medium">Lunes, 18 Mar</div>
+                  <div class="time-log-date">Setup React Query</div>
+                </div>
+                <span class="time-log-hours">3h</span>
+              </div>
+              <div class="time-log-item">
+                <div>
+                  <div class="text-sm font-medium">Viernes, 15 Mar</div>
+                  <div class="time-log-date">Review de componentes</div>
+                </div>
+                <span class="time-log-hours">2h</span>
+              </div>
+            </div>
+            <button class="btn btn-secondary w-full mt-4">Ver historial completo</button>
+          </div>
+        </div>
+        
+        <!-- Right Column -->
+        <div>
+          <!-- Mentor -->
+          <div class="section-card">
+            <h2 class="section-title">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Tu mentor
+            </h2>
+            
+            <div class="mentor-card">
+              <div class="mentor-avatar">CR</div>
+              <div class="mentor-info">
+                <h4>Carlos Rodríguez</h4>
+                <p>Tech Lead @ Tech Startup</p>
+                <p>5 años de experiencia en React</p>
+              </div>
+            </div>
+            
+            <div class="next-meeting">
+              <h4>📅 Próxima mentoría</h4>
+              <p><strong>Jueves, 21 Mar 2024</strong></p>
+              <p>10:00 - 10:30 AM</p>
+              <p class="mt-2">Tema: Review de integración API</p>
+            </div>
+            
+            <div class="flex gap-2 mt-4">
+              <button class="btn btn-secondary btn-sm flex-1">Reagendar</button>
+              <a href="https://meet.google.com" target="_blank" class="btn btn-primary btn-sm flex-1">Unirse al meet</a>
+            </div>
+          </div>
+          
+          <!-- Chat -->
+          <div class="section-card">
+            <h2 class="section-title">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              Chat con mentor
+            </h2>
+            
+            <div class="chat-preview">
+              <div class="chat-message">
+                <div class="chat-avatar">CR</div>
+                <div class="chat-bubble">
+                  <p>Hola María, ¿cómo va la integración con el endpoint de usuarios?</p>
+                  <span class="chat-time">10:30 AM</span>
+                </div>
+              </div>
+              <div class="chat-message sent">
+                <div class="chat-avatar">MG</div>
+                <div class="chat-bubble">
+                  <p>¡Bien! Ya tengo el GET funcionando, ahora estoy con el POST para crear usuarios.</p>
+                  <span class="chat-time">10:35 AM</span>
+                </div>
+              </div>
+              <div class="chat-message">
+                <div class="chat-avatar">CR</div>
+                <div class="chat-bubble">
+                  <p>Perfecto! Recuerda usar el hook de React Query que configuramos. Si tienes dudas, coméntame en la daily de mañana 👍</p>
+                  <span class="chat-time">10:38 AM</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="flex gap-2">
+              <input type="text" class="form-input" placeholder="Escribe un mensaje...">
+              <button class="btn btn-primary">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Quick Actions -->
+          <div class="section-card">
+            <h2 class="section-title">Acciones rápidas</h2>
+            <div class="flex flex-col gap-2">
+              <button class="btn btn-secondary w-full justify-start">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                Ver documentación del proyecto
+              </button>
+              <button class="btn btn-secondary w-full justify-start">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                Ir al repositorio
+              </button>
+              <button class="btn btn-secondary w-full justify-start">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                Configuración del proyecto
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- No Apprenticeship View (hidden by default) -->
+    <div id="noApprenticeship" class="hidden">
+      <div class="no-apprenticeship">
+        <svg fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24">
+          <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+        </svg>
+        <h2>Aún no tienes un apprenticeship activo</h2>
+        <p>Cuando seas aceptada en un proyecto, aquí podrás ver tu progreso, registrar horas y comunicarte con tu mentor.</p>
+        <div class="flex gap-3 justify-center">
+          <a href="proyectos.html" class="btn btn-primary">Explorar proyectos</a>
+          <a href="aplicaciones.html" class="btn btn-secondary">Ver mis aplicaciones</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../../js/mockdata.js"></script>
+  <script>
+    // Check if user has active apprenticeship
+    const currentUser = getCurrentUser() || MOCK_DATA.users.juniors[0];
+    const hasActiveApprenticeship = MOCK_DATA.apprenticeships.some(
+      a => a.juniorId === currentUser.id && a.status === 'active'
+    );
+    
+    // For demo, always show active apprenticeship
+    // In real app: toggle visibility based on hasActiveApprenticeship
+    
+    function logTime(hours) {
+      showToast(`${hours}h registradas correctamente`, 'success');
+    }
+    
+    function logCustomTime() {
+      const hours = document.getElementById('customHours').value;
+      const description = document.getElementById('hoursDescription').value;
+      
+      if (!hours || hours <= 0) {
+        showToast('Introduce un número válido de horas', 'error');
+        return;
+      }
+      
+      showToast(`${hours}h registradas: ${description || 'Sin descripción'}`, 'success');
+      document.getElementById('customHours').value = '';
+      document.getElementById('hoursDescription').value = '';
+    }
+  </script>
+</body>
+</html>

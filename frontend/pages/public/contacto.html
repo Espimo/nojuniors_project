@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto - NoJuniors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <style>
+    .page-header {
+      background: linear-gradient(135deg, var(--primary-50), var(--secondary-50));
+      padding: var(--space-16) 0;
+      text-align: center;
+    }
+    
+    .section {
+      padding: var(--space-16) 0;
+    }
+    
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-12);
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    
+    @media (max-width: 768px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .contact-info h3 {
+      margin-bottom: var(--space-6);
+    }
+    
+    .contact-method {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-4);
+      margin-bottom: var(--space-6);
+      padding: var(--space-4);
+      background: white;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--gray-200);
+    }
+    
+    .contact-method-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--primary-100), var(--secondary-100));
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    
+    .contact-method-icon svg {
+      width: 24px;
+      height: 24px;
+      color: var(--primary-600);
+    }
+    
+    .contact-method-title {
+      font-weight: 600;
+      margin-bottom: var(--space-1);
+    }
+    
+    .contact-method-text {
+      color: var(--gray-600);
+      font-size: var(--text-sm);
+    }
+    
+    .contact-method-link {
+      color: var(--primary-600);
+      font-weight: 500;
+    }
+    
+    .contact-form {
+      background: white;
+      padding: var(--space-8);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--gray-200);
+    }
+    
+    .social-links {
+      display: flex;
+      gap: var(--space-4);
+      margin-top: var(--space-8);
+    }
+    
+    .social-link {
+      width: 48px;
+      height: 48px;
+      background: white;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--gray-200);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gray-600);
+      transition: all var(--transition-fast);
+    }
+    
+    .social-link:hover {
+      background: var(--primary-50);
+      border-color: var(--primary-300);
+      color: var(--primary-600);
+    }
+    
+    .success-message {
+      display: none;
+      text-align: center;
+      padding: var(--space-8);
+    }
+    
+    .success-message.show {
+      display: block;
+    }
+    
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto var(--space-4);
+      background: var(--success-100);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .success-icon svg {
+      width: 32px;
+      height: 32px;
+      color: var(--success-600);
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container flex items-center justify-between">
+      <a href="../../index.html" class="navbar-brand">NoJuniors</a>
+      
+      <button class="navbar-toggle" onclick="toggleNavbar()">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+      
+      <ul class="navbar-nav">
+        <li><a href="como-funciona.html" class="navbar-link">Cómo funciona</a></li>
+        <li><a href="precios.html" class="navbar-link">Precios</a></li>
+        <li><a href="faq.html" class="navbar-link">FAQ</a></li>
+        <li><a href="contacto.html" class="navbar-link active">Contacto</a></li>
+        <li><a href="../auth/login.html" class="btn btn-secondary">Iniciar sesión</a></li>
+        <li><a href="../auth/registro.html" class="btn btn-primary">Regístrate</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <h1 class="mb-4">Contacta con nosotros</h1>
+      <p class="text-lg text-gray-600" style="max-width: 600px; margin: 0 auto;">
+        ¿Tienes preguntas? Estamos aquí para ayudarte. Elige el canal que mejor te convenga.
+      </p>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="section">
+    <div class="container">
+      <div class="contact-grid">
+        <!-- Contact Info -->
+        <div class="contact-info">
+          <h3>Otras formas de contactarnos</h3>
+          
+          <div class="contact-method">
+            <div class="contact-method-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="contact-method-title">Email</div>
+              <div class="contact-method-text">Para consultas generales</div>
+              <a href="mailto:hola@nojuniors.es" class="contact-method-link">hola@nojuniors.es</a>
+            </div>
+          </div>
+          
+          <div class="contact-method">
+            <div class="contact-method-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="contact-method-title">Soporte</div>
+              <div class="contact-method-text">Para usuarios registrados</div>
+              <a href="mailto:soporte@nojuniors.es" class="contact-method-link">soporte@nojuniors.es</a>
+            </div>
+          </div>
+          
+          <div class="contact-method">
+            <div class="contact-method-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+              </svg>
+            </div>
+            <div>
+              <div class="contact-method-title">Empresas</div>
+              <div class="contact-method-text">Para partnerships y B2B</div>
+              <a href="mailto:empresas@nojuniors.es" class="contact-method-link">empresas@nojuniors.es</a>
+            </div>
+          </div>
+          
+          <div class="contact-method">
+            <div class="contact-method-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div>
+              <div class="contact-method-title">Ubicación</div>
+              <div class="contact-method-text">100% remoto, pero basados en</div>
+              <span class="contact-method-link">Madrid, España</span>
+            </div>
+          </div>
+          
+          <h4 class="mt-8 mb-4">Síguenos en redes</h4>
+          <div class="social-links">
+            <a href="#" class="social-link" title="Twitter">
+              <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+              </svg>
+            </a>
+            <a href="#" class="social-link" title="LinkedIn">
+              <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+              </svg>
+            </a>
+            <a href="#" class="social-link" title="Instagram">
+              <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+        
+        <!-- Contact Form -->
+        <div class="contact-form">
+          <div id="form-content">
+            <h3 class="mb-6">Envíanos un mensaje</h3>
+            
+            <form id="contactForm" onsubmit="handleSubmit(event)">
+              <div class="form-group">
+                <label class="form-label" for="name">Nombre completo *</label>
+                <input type="text" id="name" class="form-input" placeholder="Tu nombre" required>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label" for="email">Email *</label>
+                <input type="email" id="email" class="form-input" placeholder="tu@email.com" required>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label" for="type">¿Quién eres? *</label>
+                <select id="type" class="form-select" required>
+                  <option value="">Selecciona una opción</option>
+                  <option value="junior">Soy estudiante/junior</option>
+                  <option value="empresa">Represento a una empresa</option>
+                  <option value="universidad">Represento a una universidad</option>
+                  <option value="otro">Otro</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label" for="subject">Asunto *</label>
+                <input type="text" id="subject" class="form-input" placeholder="¿Sobre qué quieres hablar?" required>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label" for="message">Mensaje *</label>
+                <textarea id="message" class="form-textarea" placeholder="Cuéntanos más detalles..." required></textarea>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-checkbox">
+                  <input type="checkbox" required>
+                  <span class="text-sm text-gray-600">Acepto la <a href="privacidad.html" class="text-primary">política de privacidad</a></span>
+                </label>
+              </div>
+              
+              <button type="submit" class="btn btn-primary w-full">Enviar mensaje</button>
+            </form>
+          </div>
+          
+          <div id="success-message" class="success-message">
+            <div class="success-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M5 13l4 4L19 7"/>
+              </svg>
+            </div>
+            <h3 class="mb-2">¡Mensaje enviado!</h3>
+            <p class="text-gray-600 mb-6">Gracias por contactarnos. Te responderemos lo antes posible, normalmente en menos de 24 horas.</p>
+            <button onclick="resetForm()" class="btn btn-secondary">Enviar otro mensaje</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <p class="text-sm">© 2024 NoJuniors. Todos los derechos reservados.</p>
+        <div class="flex gap-4">
+          <a href="terminos.html" class="footer-link text-sm">Términos</a>
+          <a href="privacidad.html" class="footer-link text-sm">Privacidad</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../js/mockdata.js"></script>
+  <script>
+    function handleSubmit(event) {
+      event.preventDefault();
+      
+      // Simulate form submission
+      document.getElementById('form-content').style.display = 'none';
+      document.getElementById('success-message').classList.add('show');
+    }
+    
+    function resetForm() {
+      document.getElementById('contactForm').reset();
+      document.getElementById('form-content').style.display = 'block';
+      document.getElementById('success-message').classList.remove('show');
+    }
+  </script>
+</body>
+</html>

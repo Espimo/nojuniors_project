@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de Juniors - Admin NoJuniors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/styles.css">
+  <style>
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-6);
+    }
+    
+    .filters-bar {
+      display: flex;
+      gap: var(--space-4);
+      margin-bottom: var(--space-6);
+      flex-wrap: wrap;
+    }
+    
+    .search-box {
+      flex: 1;
+      min-width: 250px;
+      position: relative;
+    }
+    
+    .search-box input {
+      width: 100%;
+      padding: var(--space-3) var(--space-4) var(--space-3) var(--space-10);
+      border: 1px solid var(--gray-300);
+      border-radius: var(--radius-lg);
+    }
+    
+    .search-box svg {
+      position: absolute;
+      left: var(--space-3);
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gray-400);
+    }
+    
+    .filter-select {
+      padding: var(--space-3) var(--space-4);
+      border: 1px solid var(--gray-300);
+      border-radius: var(--radius-lg);
+      background: white;
+      min-width: 150px;
+    }
+    
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-4);
+      margin-bottom: var(--space-6);
+    }
+    
+    @media (max-width: 1024px) {
+      .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (max-width: 640px) {
+      .stats-row {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .stat-card {
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+    
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+    
+    .stat-value {
+      font-size: var(--text-2xl);
+      font-weight: 700;
+    }
+    
+    .stat-label {
+      font-size: var(--text-sm);
+      color: var(--gray-600);
+    }
+    
+    .data-table {
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+    }
+    
+    .table-wrapper {
+      overflow-x: auto;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    
+    th, td {
+      padding: var(--space-4);
+      text-align: left;
+      border-bottom: 1px solid var(--gray-100);
+    }
+    
+    th {
+      background: var(--gray-50);
+      font-weight: 500;
+      font-size: var(--text-sm);
+      color: var(--gray-600);
+    }
+    
+    tr:hover {
+      background: var(--gray-50);
+    }
+    
+    .user-cell {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+    
+    .user-cell .avatar {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+    
+    .user-name {
+      font-weight: 500;
+    }
+    
+    .user-email {
+      font-size: var(--text-sm);
+      color: var(--gray-500);
+    }
+    
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+      padding: var(--space-1) var(--space-2);
+      border-radius: var(--radius-full);
+      font-size: var(--text-xs);
+      font-weight: 500;
+    }
+    
+    .status-badge.active {
+      background: var(--success-100);
+      color: var(--success-700);
+    }
+    
+    .status-badge.pending {
+      background: var(--warning-100);
+      color: var(--warning-700);
+    }
+    
+    .status-badge.suspended {
+      background: var(--error-100);
+      color: var(--error-700);
+    }
+    
+    .status-badge.inactive {
+      background: var(--gray-100);
+      color: var(--gray-700);
+    }
+    
+    .action-menu {
+      position: relative;
+    }
+    
+    .action-menu-content {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 100%;
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      min-width: 160px;
+      z-index: 50;
+    }
+    
+    .action-menu.open .action-menu-content {
+      display: block;
+    }
+    
+    .action-menu-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-3) var(--space-4);
+      font-size: var(--text-sm);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    
+    .action-menu-item:hover {
+      background: var(--gray-50);
+    }
+    
+    .action-menu-item.danger {
+      color: var(--error-600);
+    }
+    
+    .table-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-4);
+      border-top: 1px solid var(--gray-100);
+    }
+    
+    .pagination {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+    
+    .pagination-btn {
+      padding: var(--space-2) var(--space-3);
+      border: 1px solid var(--gray-300);
+      border-radius: var(--radius-md);
+      background: white;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .pagination-btn:hover {
+      background: var(--gray-50);
+    }
+    
+    .pagination-btn.active {
+      background: var(--primary-500);
+      color: white;
+      border-color: var(--primary-500);
+    }
+    
+    .admin-badge {
+      background: var(--error-100);
+      color: var(--error-700);
+      padding: var(--space-1) var(--space-2);
+      border-radius: var(--radius-md);
+      font-size: var(--text-xs);
+      font-weight: 600;
+    }
+    
+    /* Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .modal-overlay.open {
+      display: flex;
+    }
+    
+    .modal {
+      background: white;
+      border-radius: var(--radius-xl);
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-6);
+      border-bottom: 1px solid var(--gray-100);
+    }
+    
+    .modal-title {
+      font-size: var(--text-xl);
+      font-weight: 600;
+    }
+    
+    .modal-body {
+      padding: var(--space-6);
+    }
+    
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: var(--space-3);
+      padding: var(--space-6);
+      border-top: 1px solid var(--gray-100);
+    }
+    
+    .detail-row {
+      display: flex;
+      padding: var(--space-3) 0;
+      border-bottom: 1px solid var(--gray-100);
+    }
+    
+    .detail-label {
+      width: 140px;
+      font-weight: 500;
+      color: var(--gray-600);
+    }
+    
+    .detail-value {
+      flex: 1;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <button class="btn-icon btn-ghost" onclick="toggleSidebar()">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+        <a href="dashboard.html" class="navbar-brand">NoJuniors</a>
+        <span class="admin-badge">Admin</span>
+      </div>
+      
+      <div class="flex items-center gap-4">
+        <div class="dropdown">
+          <button class="flex items-center gap-2" onclick="toggleDropdown(event)">
+            <div class="avatar" style="background: var(--error-100); color: var(--error-700);">AD</div>
+            <span class="text-sm font-medium hidden md:inline">Admin</span>
+          </button>
+          <div class="dropdown-menu">
+            <a href="settings.html" class="dropdown-item">Configuración</a>
+            <div class="dropdown-divider"></div>
+            <a href="#" class="dropdown-item" onclick="logout()">Cerrar sesión</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <nav class="sidebar-nav">
+      <li class="sidebar-section">Principal</li>
+      <li><a href="dashboard.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </a></li>
+      
+      <li class="sidebar-section">Usuarios</li>
+      <li><a href="juniors.html" class="sidebar-link active">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Juniors
+      </a></li>
+      <li><a href="empresas.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+        Empresas
+      </a></li>
+      
+      <li class="sidebar-section">Contenido</li>
+      <li><a href="proyectos.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        Proyectos
+      </a></li>
+      <li><a href="apprenticeships.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+        Apprenticeships
+      </a></li>
+      
+      <li class="sidebar-section">Partners</li>
+      <li><a href="universidades.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        Universidades
+      </a></li>
+      
+      <li class="sidebar-section">Sistema</li>
+      <li><a href="settings.html" class="sidebar-link">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Configuración
+      </a></li>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Page Header -->
+    <div class="page-header">
+      <div>
+        <h1>Gestión de Juniors</h1>
+        <p class="text-gray-600">Administra los usuarios junior de la plataforma</p>
+      </div>
+      <button class="btn btn-primary">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Exportar CSV
+      </button>
+    </div>
+    
+    <!-- Stats Row -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-icon" style="background: var(--primary-100); color: var(--primary-600);">👨‍🎓</div>
+        <div>
+          <div class="stat-value">2,458</div>
+          <div class="stat-label">Total juniors</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background: var(--success-100); color: var(--success-600);">✓</div>
+        <div>
+          <div class="stat-value">2,102</div>
+          <div class="stat-label">Verificados</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background: var(--warning-100); color: var(--warning-600);">⏳</div>
+        <div>
+          <div class="stat-value">245</div>
+          <div class="stat-label">Pendientes</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background: var(--error-100); color: var(--error-600);">🚫</div>
+        <div>
+          <div class="stat-value">12</div>
+          <div class="stat-label">Suspendidos</div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Filters -->
+    <div class="filters-bar">
+      <div class="search-box">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" placeholder="Buscar por nombre, email o universidad..." id="searchInput" onkeyup="filterTable()">
+      </div>
+      <select class="filter-select" id="statusFilter" onchange="filterTable()">
+        <option value="">Todos los estados</option>
+        <option value="active">Activo</option>
+        <option value="pending">Pendiente</option>
+        <option value="suspended">Suspendido</option>
+      </select>
+      <select class="filter-select" id="universityFilter" onchange="filterTable()">
+        <option value="">Todas las universidades</option>
+        <option value="UCM">UCM</option>
+        <option value="UPM">UPM</option>
+        <option value="UAM">UAM</option>
+        <option value="UC3M">UC3M</option>
+        <option value="UB">UB</option>
+      </select>
+    </div>
+    
+    <!-- Data Table -->
+    <div class="data-table">
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th><input type="checkbox" onclick="toggleAllCheckboxes(this)"></th>
+              <th>Usuario</th>
+              <th>Universidad</th>
+              <th>Curso</th>
+              <th>Estado</th>
+              <th>Apprenticeships</th>
+              <th>Registro</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="juniorsTable">
+            <tr>
+              <td><input type="checkbox"></td>
+              <td>
+                <div class="user-cell">
+                  <div class="avatar" style="background: var(--primary-100); color: var(--primary-700);">MG</div>
+                  <div>
+                    <div class="user-name">María García</div>
+                    <div class="user-email">maria@ucm.es</div>
+                  </div>
+                </div>
+              </td>
+              <td>UCM</td>
+              <td>4º Informática</td>
+              <td><span class="status-badge active">✓ Activo</span></td>
+              <td>2</td>
+              <td>15 Ene 2024</td>
+              <td>
+                <div class="action-menu">
+                  <button class="btn-icon btn-ghost" onclick="toggleActionMenu(event)">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+                  </button>
+                  <div class="action-menu-content">
+                    <div class="action-menu-item" onclick="viewJunior(1)">👁️ Ver perfil</div>
+                    <div class="action-menu-item" onclick="editJunior(1)">✏️ Editar</div>
+                    <div class="action-menu-item" onclick="verifyJunior(1)">✓ Verificar</div>
+                    <div class="action-menu-item danger" onclick="suspendJunior(1)">🚫 Suspender</div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><input type="checkbox"></td>
+              <td>
+                <div class="user-cell">
+                  <div class="avatar" style="background: var(--secondary-100); color: var(--secondary-700);">CL</div>
+                  <div>
+                    <div class="user-name">Carlos López</div>
+                    <div class="user-email">carlos@upm.es</div>
+                  </div>
+                </div>
+              </td>
+              <td>UPM</td>
+              <td>3º Telecomunicaciones</td>
+              <td><span class="status-badge active">✓ Activo</span></td>
+              <td>1</td>
+              <td>22 Feb 2024</td>
+              <td>
+                <div class="action-menu">
+                  <button class="btn-icon btn-ghost" onclick="toggleActionMenu(event)">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+                  </button>
+                  <div class="action-menu-content">
+                    <div class="action-menu-item" onclick="viewJunior(2)">👁️ Ver perfil</div>
+                    <div class="action-menu-item" onclick="editJunior(2)">✏️ Editar</div>
+                    <div class="action-menu-item" onclick="verifyJunior(2)">✓ Verificar</div>
+                    <div class="action-menu-item danger" onclick="suspendJunior(2)">🚫 Suspender</div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><input type="checkbox"></td>
+              <td>
+                <div class="user-cell">
+                  <div class="avatar" style="background: var(--warning-100); color: var(--warning-700);">AS</div>
+                  <div>
+                    <div class="user-name">Ana Sánchez</div>
+                    <div class="user-email">ana@uam.es</div>
+                  </div>
+                </div>
+              </td>
+              <td>UAM</td>
+              <td>4º ADE + Derecho</td>
+              <td><span class="status-badge pending">⏳ Pendiente</span></td>
+              <td>0</td>
+              <td>5 Mar 2024</td>
+              <td>
+                <div class="action-menu">
+                  <button class="btn-icon btn-ghost" onclick="toggleActionMenu(event)">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+                  </button>
+                  <div class="action-menu-content">
+                    <div class="action-menu-item" onclick="viewJunior(3)">👁️ Ver perfil</div>
+                    <div class="action-menu-item" onclick="editJunior(3)">✏️ Editar</div>
+                    <div class="action-menu-item" onclick="verifyJunior(3)">✓ Verificar</div>
+                    <div class="action-menu-item danger" onclick="suspendJunior(3)">🚫 Suspender</div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><input type="checkbox"></td>
+              <td>
+                <div class="user-cell">
+                  <div class="avatar" style="background: var(--success-100); color: var(--success-700);">PR</div>
+                  <div>
+                    <div class="user-name">Pablo Rodríguez</div>
+                    <div class="user-email">pablo@uc3m.es</div>
+                  </div>
+                </div>
+              </td>
+              <td>UC3M</td>
+              <td>3º Ingeniería</td>
+              <td><span class="status-badge active">✓ Activo</span></td>
+              <td>3</td>
+              <td>10 Ene 2024</td>
+              <td>
+                <div class="action-menu">
+                  <button class="btn-icon btn-ghost" onclick="toggleActionMenu(event)">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+                  </button>
+                  <div class="action-menu-content">
+                    <div class="action-menu-item" onclick="viewJunior(4)">👁️ Ver perfil</div>
+                    <div class="action-menu-item" onclick="editJunior(4)">✏️ Editar</div>
+                    <div class="action-menu-item" onclick="verifyJunior(4)">✓ Verificar</div>
+                    <div class="action-menu-item danger" onclick="suspendJunior(4)">🚫 Suspender</div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><input type="checkbox"></td>
+              <td>
+                <div class="user-cell">
+                  <div class="avatar" style="background: var(--error-100); color: var(--error-700);">LM</div>
+                  <div>
+                    <div class="user-name">Lucía Martínez</div>
+                    <div class="user-email">lucia@ub.es</div>
+                  </div>
+                </div>
+              </td>
+              <td>UB</td>
+              <td>4º Diseño</td>
+              <td><span class="status-badge suspended">🚫 Suspendido</span></td>
+              <td>1</td>
+              <td>28 Nov 2023</td>
+              <td>
+                <div class="action-menu">
+                  <button class="btn-icon btn-ghost" onclick="toggleActionMenu(event)">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+                  </button>
+                  <div class="action-menu-content">
+                    <div class="action-menu-item" onclick="viewJunior(5)">👁️ Ver perfil</div>
+                    <div class="action-menu-item" onclick="editJunior(5)">✏️ Editar</div>
+                    <div class="action-menu-item" onclick="reactivateJunior(5)">✓ Reactivar</div>
+                    <div class="action-menu-item danger" onclick="deleteJunior(5)">🗑️ Eliminar</div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      
+      <div class="table-footer">
+        <div class="text-sm text-gray-600">
+          Mostrando <strong>1-5</strong> de <strong>2,458</strong> juniors
+        </div>
+        <div class="pagination">
+          <button class="pagination-btn">←</button>
+          <button class="pagination-btn active">1</button>
+          <button class="pagination-btn">2</button>
+          <button class="pagination-btn">3</button>
+          <span>...</span>
+          <button class="pagination-btn">492</button>
+          <button class="pagination-btn">→</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- View Modal -->
+  <div class="modal-overlay" id="viewModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title">Perfil de Junior</h2>
+        <button class="btn-icon btn-ghost" onclick="closeModal()">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="avatar" style="width: 80px; height: 80px; font-size: 2rem; background: var(--primary-100); color: var(--primary-700);">MG</div>
+          <div>
+            <h3 class="text-xl font-bold">María García</h3>
+            <p class="text-gray-600">maria@ucm.es</p>
+            <span class="status-badge active mt-2">✓ Activo</span>
+          </div>
+        </div>
+        
+        <div class="detail-row">
+          <div class="detail-label">Universidad</div>
+          <div class="detail-value">Universidad Complutense de Madrid</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Carrera</div>
+          <div class="detail-value">Grado en Ingeniería Informática</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Curso</div>
+          <div class="detail-value">4º año</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Habilidades</div>
+          <div class="detail-value">
+            <span class="badge badge-primary">React</span>
+            <span class="badge badge-primary">Node.js</span>
+            <span class="badge badge-primary">Python</span>
+          </div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Apprenticeships</div>
+          <div class="detail-value">2 completados</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Registro</div>
+          <div class="detail-value">15 de Enero, 2024</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">Último acceso</div>
+          <div class="detail-value">Hoy a las 14:32</div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal()">Cerrar</button>
+        <button class="btn btn-primary" onclick="editJunior(1)">Editar perfil</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../js/mockdata.js"></script>
+  <script>
+    function toggleActionMenu(event) {
+      event.stopPropagation();
+      const menu = event.target.closest('.action-menu');
+      
+      // Close all other menus
+      document.querySelectorAll('.action-menu.open').forEach(m => {
+        if (m !== menu) m.classList.remove('open');
+      });
+      
+      menu.classList.toggle('open');
+    }
+    
+    // Close menus when clicking outside
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.action-menu.open').forEach(m => m.classList.remove('open'));
+    });
+    
+    function toggleAllCheckboxes(checkbox) {
+      document.querySelectorAll('tbody input[type="checkbox"]').forEach(cb => {
+        cb.checked = checkbox.checked;
+      });
+    }
+    
+    function filterTable() {
+      // Demo filter - in real app would filter the table data
+      showToast('Filtros aplicados', 'info');
+    }
+    
+    function viewJunior(id) {
+      document.getElementById('viewModal').classList.add('open');
+    }
+    
+    function closeModal() {
+      document.getElementById('viewModal').classList.remove('open');
+    }
+    
+    function editJunior(id) {
+      showToast('Abriendo editor de perfil...', 'info');
+    }
+    
+    function verifyJunior(id) {
+      showToast('Junior verificado correctamente', 'success');
+    }
+    
+    function suspendJunior(id) {
+      if (confirm('¿Estás seguro de suspender este usuario?')) {
+        showToast('Usuario suspendido', 'warning');
+      }
+    }
+    
+    function reactivateJunior(id) {
+      showToast('Usuario reactivado', 'success');
+    }
+    
+    function deleteJunior(id) {
+      if (confirm('¿Estás seguro de eliminar este usuario? Esta acción es irreversible.')) {
+        showToast('Usuario eliminado', 'error');
+      }
+    }
+    
+    // Auto-login as admin for demo
+    const adminUser = MOCK_DATA.users.admins[0];
+    setCurrentUser(adminUser);
+  </script>
+</body>
+</html>
